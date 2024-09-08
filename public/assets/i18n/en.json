@@ -1,0 +1,17 @@
+{
+    "languages": {
+        "english": "English",
+        "spanish": "Spanish"
+    },
+    "author": "Borja Sanz Gresa",
+    "valueProposition": "I drive digital transformation with innovative solutions that optimise processes and enhance user experience, ensuring success in every project",
+    "speechBubbles": {
+        "1": "Passionate about digital transformation through innovative web solutions",
+        "2": "\"I believe in the power of technology to transform industries and improve lives\"",
+        "3": "Committed to continuous learning"
+    },
+    "sections": {
+        "areasOfExpertise": "Areas of expertise",
+        "furtherKnowledge": "Further knowledge"
+    }
+}

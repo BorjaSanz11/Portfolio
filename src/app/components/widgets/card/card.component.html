@@ -1,0 +1,20 @@
+<div [ngClass]="['card', cardClass]" [ngStyle]="cardStyle">
+    @if (!!mediaSourcePath) {
+        <div class="card-header d-flex justify-content-center">
+            <img [class]="imageClass" [style]="imageStyle" [src]="mediaSourcePath">
+        </div>
+    }
+    <div class="card-body">
+        <h5 class="card-title">{{title}}</h5>
+        <h6 class="card-subtitle mb-2 text-body-secondary">{{subtitle}}</h6>
+        <p class="card-text">{{text}}</p>
+        @for (button of buttons; track $index) {
+        <app-button [label]="button.label ?? ''" [toolTip]="button.toolTip ?? ''"
+            [buttonClass]="button.buttonClass ?? ''" [buttonStyle]="button.buttonStyle ?? ''"
+            [hoverClass]="button.hoverClass ?? ''" [icon]="button.icon ?? ''"
+            [imageSourcePath]="button.imageSourcePath ?? ''" [imageClass]="button.imageClass ?? ''"
+            [gradientColors]="button.gradientColors ?? ''" (click)="button.click?.emit($event)">
+        </app-button>
+        }
+    </div>
+</div>

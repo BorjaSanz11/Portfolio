@@ -1,0 +1,17 @@
+{
+    "languages": {
+        "english": "Inglés",
+        "spanish": "Español"
+    },
+    "author": "Borja Sanz Gresa",
+    "valueProposition": "Impulso la transformación digital con soluciones innovadoras que optimizan procesos y elevan la experiencia del usuario, garantizando el éxito en cada proyecto",
+    "speechBubbles": {
+        "1": "Apasionado de la transformación digital a través de soluciones web innovadoras",
+        "2": "\"Creo en el poder de la tecnología para transformar industrias y mejorar vidas\"",
+        "3": "Comprometido con el aprendizaje continuo"
+    },
+    "sections": {
+        "areasOfExpertise": "Áreas de especialización",
+        "furtherKnowledge": "Otros conocimientos"
+    }
+}

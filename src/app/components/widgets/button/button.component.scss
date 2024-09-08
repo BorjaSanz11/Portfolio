@@ -1,0 +1,41 @@
+button {
+    position: relative;
+    height: 3rem;
+    padding: 0 2rem;
+}
+
+/* Gradient background */
+.gradient {
+    background-size: 400%;
+    background-position: 90% 0;
+    transition: background 0.8s;
+}
+
+.gradient:hover {
+    background-position: 185% 50%;
+    cursor: pointer;
+}
+
+/* Country flag */
+.btn-flag {
+    padding: 0;
+    min-width: 20px;
+    width: 100%;
+    min-height: 15px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-flag:hover {
+    transform: scale(1.1);
+    opacity: 100% !important;
+}
+
+.flag-icon {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}

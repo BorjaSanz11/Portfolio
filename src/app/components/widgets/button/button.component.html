@@ -1,0 +1,9 @@
+<button [class]="buttonClass ?? ''" [ngClass]="{ 'gradient': !!gradientColors }" [style]="buttonStyle"
+    [ngStyle]="!!gradientColors ? { 'background-image': gradientColors } : {}"
+    (click)="click.emit($event)">
+    @if (!!imageSourcePath) { <img [ngClass]="['img-fluid', imageClass]" [src]="imageSourcePath" alt="{{ label | translate }}"> }
+    @else {
+        @if (!!icon) { <i class="{{icon}} pe-1"></i> }
+        {{ label | translate }}
+    }
+</button>

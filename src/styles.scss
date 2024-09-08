@@ -1,0 +1,87 @@
+/* Importing Bootstrap SCSS file. */
+@import 'bootstrap/scss/bootstrap';
+
+/* Font family */
+@import url('https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Lora:ital,wght@0,400..700;1,400..700&display=swap');
+
+/* --- Color set styles --- */
+@import './styles/variables';
+@import './styles/mixins';
+
+/* Background Colors */
+
+// Primary bg color
+.bg-offwhite {
+    @include bg-color($offwhite);
+    // Use for sections or components where a softer background is needed to reduce contrast and glare.
+}
+
+// Main content background and text
+.bg-white {
+    @include bg-color($white);
+    // Use for main content areas where you need a clean, bright background.
+}
+
+/* Accent Background Colors */
+
+// Accent color for highlights or buttons
+.bg-khaki {
+    @include bg-color($khaki);
+    // Use for buttons, highlighted sections, or areas where you want to draw user attention.
+}
+
+// Secondary accent color for backgrounds or subtle highlights
+.bg-moccasin {
+    @include bg-color($moccasin);
+    // Use for background panels, subtle highlights, or secondary buttons.
+}
+
+/* Primary Text Colors */
+
+// Primary text color
+.text-black {
+    @include text-color($black);
+    // Use for most text content to ensure readability against lighter backgrounds.
+}
+
+/* Accent Text Colors */
+.text-khaki {
+    @include text-color($khaki);
+    // Use for text on dark backgrounds or for accentuating specific pieces of information.
+}
+
+.text-moccasin {
+    @include text-color($moccasin);
+    // Use for text that needs to stand out on darker backgrounds or for secondary information.
+}
+
+/* Border Colors */
+.border-offwhite {
+    @include border-color($offwhite);
+    // Use for creating soft borders around components to reduce harshness.
+}
+
+.border-black {
+    @include border-color($black);
+    // Use for strong, high-contrast borders around important components or sections.
+}
+
+.border-khaki {
+    @include border-color($khaki);
+    // Use for accent borders around buttons, cards, or highlighted areas.
+}
+
+.border-moccasin {
+    @include border-color($moccasin);
+    // Use for subtle borders around panels or less prominent elements.
+}
+
+/* --- End of color set styles section --- */
+
+/* Font */
+body {
+    font-family: "Lora", serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+}

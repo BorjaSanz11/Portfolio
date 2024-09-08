@@ -1,0 +1,29 @@
+<header>
+    <app-language-selector></app-language-selector>
+</header>
+<main>
+    <!-- Section: presentation -->
+    <section class="py-4">
+        <app-presentation class="position-relative"></app-presentation>
+    </section>
+    <!-- TODO: parallax effect? -->
+    <!-- End of presentation section -->
+    <!-- Section: expertise -->
+    <section class="py-4 bg-white">
+        <div class="w-100 px-4 py-1 d-flex flex-row flex-nowrap align-items-center">
+            <i class="fa-regular fa-lightbulb fa-2x me-2"></i>
+            <div class="fs-3">{{ 'sections.areasOfExpertise' | translate }}:</div>
+        </div>
+        <app-carousel class="position-relative" [items]="carouselItems"></app-carousel>
+    </section>
+    <!-- End of expertise section -->
+    <!-- Section: knowledge -->
+    <section class="py-4">
+        <div class="w-100 px-4 py-1 d-flex flex-row flex-nowrap align-items-center">
+            <i class="fa-regular fa-lightbulb fa-2x me-2"></i>
+            <div class="fs-3">{{ 'sections.otherKnowledge' | translate }}:</div>
+        </div>
+        <app-carousel class="position-relative" [items]="carouselItems" [reverseSlideDirection]="true"></app-carousel>
+    </section>
+    <!-- End of knowledge section -->
+</main>

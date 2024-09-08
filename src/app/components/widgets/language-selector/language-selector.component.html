@@ -1,0 +1,7 @@
+<div class="btn-group btn-group-toggle" data-toggle="buttons">
+    @for (lang of languageList; track $index) {
+    <app-button buttonClass="btn btn-flag {{ lang !== language ? 'opacity-50 ' : '' }}"
+        buttonStyle="width: 32px; height: 24px" icon="fi fi-{{(getLanguage(lang).country ?? '')}} flag-icon"
+        toolTip="{{ 'languages.' + getLanguage(lang).lang |translate }}" (click)="useLanguage(lang)"></app-button>
+    }
+</div>

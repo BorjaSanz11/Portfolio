@@ -1,0 +1,39 @@
+<div class="w-100">
+    <!-- Background -->
+    <div class="position-absolute border-box">
+        <div class="position-absolute inset-0 d-flex justify-content-center">
+            <div class="position-relative bg-shape-one bg-khaki opacity-50 bg-blur"></div>
+            <div class="position-relative bg-shape-two bg-offwhite opacity-50 bg-blur"></div>
+            <div class="position-relative bg-shape-two bg-moccasin opacity-50 bg-blur"></div>
+        </div>
+    </div>
+    <!-- Author introduction -->
+    <div class="container-fluid custom-gradient">
+        <div class="d-flex justify-content-center position-relative">
+            <img #bgImage style="max-width: 35%; min-width: 260px;" class="z-2 drop-shadow image-fade-bottom"
+                src="assets/images/profile.png" alt="Profile">
+            <div #speechBubble_1
+                class="z-n1 position-absolute bg-moccasin rounded p-2 d-flex justify-content-center align-items-center text-secondary"
+                style="font-size: 0.8rem; max-width: 25vw; min-width: 120px">
+                {{ 'speechBubbles.1' | translate }}
+            </div>
+            <div #speechBubble_2
+                class="z-2 position-absolute bg-moccasin rounded p-2 d-flex justify-content-center align-items-center text-secondary"
+                style="font-size: 0.8rem; max-width: 25vw; min-width: 120px">
+                {{ 'speechBubbles.2' | translate }}
+            </div>
+            <div #speechBubble_3
+                class="z-2 position-absolute bg-moccasin rounded p-2 d-flex justify-content-center align-items-center text-secondary"
+                style="font-size: 0.8rem; max-width: 25vw; min-width: 120px">
+                {{ 'speechBubbles.3' | translate }}
+            </div>
+            <div class="z-3 d-flex justify-content-center position-absolute text-black fw-bold"
+                style="bottom: -5vh; font-size: 6vw">
+                {{ 'author' | translate }}
+            </div>
+        </div>
+        <div class="w-100 d-flex justify-content-center text-center" style="margin-top: 6vh">
+            <p class="value-proposition">{{ 'valueProposition' | translate }}</p>
+        </div>
+    </div>
+</div>
