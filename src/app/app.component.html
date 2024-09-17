@@ -14,16 +14,19 @@
             <i class="fa-regular fa-lightbulb fa-2x me-2"></i>
             <div class="fs-3">{{ 'sections.areasOfExpertise' | translate }}:</div>
         </div>
-        <app-carousel class="position-relative" [items]="carouselItems"></app-carousel>
+        <app-carousel class="position-relative" [items]="expertiseCarouselItems"></app-carousel>
+        <div class="w-100 pt-2 pe-4 d-flex justify-content-end">
+            show more
+        </div>
     </section>
     <!-- End of expertise section -->
     <!-- Section: knowledge -->
     <section class="py-4">
         <div class="w-100 px-4 py-1 d-flex flex-row flex-nowrap align-items-center">
-            <i class="fa-regular fa-lightbulb fa-2x me-2"></i>
-            <div class="fs-3">{{ 'sections.otherKnowledge' | translate }}:</div>
+            <i class="fa-solid fa-lightbulb fa-2x me-2"></i>
+            <div class="fs-3">{{ 'sections.furtherKnowledge' | translate }}:</div>
         </div>
-        <app-carousel class="position-relative" [items]="carouselItems" [reverseSlideDirection]="true"></app-carousel>
+        <app-carousel class="position-relative" [items]="furtherKnowledgeCarouselItems" [reverseSlideDirection]="true"></app-carousel>
     </section>
     <!-- End of knowledge section -->
 </main>
