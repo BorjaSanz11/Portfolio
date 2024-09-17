@@ -10,14 +10,21 @@
     <!-- End of presentation section -->
     <!-- Section: expertise -->
     <section class="py-4 bg-white">
-        <div class="w-100 px-4 py-1 d-flex flex-row flex-nowrap align-items-center">
-            <i class="fa-regular fa-lightbulb fa-2x me-2"></i>
-            <div class="fs-3">{{ 'sections.areasOfExpertise' | translate }}:</div>
+        <div class="w-100 px-4 py-1 d-flex flex-row flex-nowrap align-items-center justify-content-between">
+            <div class="d-flex flex-row flex-nowrap align-items-center">
+                <i class="fa-regular fa-lightbulb fa-2x me-2"></i>
+                <div class="fs-3">{{ 'sections.areasOfExpertise' | translate }}:</div>
+            </div>
+            <app-button label="carousel.seeLogosRelevantInfo" icon="fas fa-info-circle"
+                gradientColors="#f0e68c, #faf5e9, #ffe4b5" buttonClass="border border-dark rounded-pill"
+                (click)="this.showLogoUsageInfo = !this.showLogoUsageInfo; $event.stopPropagation();">
+            </app-button>
         </div>
         <app-carousel class="position-relative" [items]="expertiseCarouselItems"></app-carousel>
-        <div class="w-100 pt-2 pe-4 d-flex justify-content-end">
-            show more
-        </div>
+        @if (showLogoUsageInfo) {
+        <ng-container [ngTemplateOutlet]="LogoInfo"
+            [ngTemplateOutletContext]="{ items: expertiseCarouselItems }"></ng-container>
+        }
     </section>
     <!-- End of expertise section -->
     <!-- Section: knowledge -->
@@ -26,7 +33,35 @@
             <i class="fa-solid fa-lightbulb fa-2x me-2"></i>
             <div class="fs-3">{{ 'sections.furtherKnowledge' | translate }}:</div>
         </div>
-        <app-carousel class="position-relative" [items]="furtherKnowledgeCarouselItems" [reverseSlideDirection]="true"></app-carousel>
+        <app-carousel class="position-relative" [items]="furtherKnowledgeCarouselItems"
+            [reverseSlideDirection]="true"></app-carousel>
+        @if (showLogoUsageInfo) {
+        <ng-container [ngTemplateOutlet]="LogoInfo"
+            [ngTemplateOutletContext]="{ items: furtherKnowledgeCarouselItems }"></ng-container>
+        }
     </section>
     <!-- End of knowledge section -->
 </main>
+<!-- Templates definition -->
+<ng-template #LogoInfo let-items="items">
+    <div class="border-top pt-3 px-4">
+        <div class="d-flex flex-column flex-wrap">
+            @for (item of items; track $index) {
+            <div class="d-flex flex-column justify-content-center">
+                <p class="h5">{{item.label}}</p>
+                <p>
+                    <a [href]="item?.licenseLink ?? ''" target="_blank" rel="noopener noreferrer">
+                        {{ item?.attribution ?? '' }}
+                    </a>
+                </p>
+            </div>
+            }
+        </div>
+        <div class="w-100 d-flex justify-content-center">
+            <app-button label="common.close" icon="fa-solid fa-circle-xmark" gradientColors="#f0e68c, #faf5e9, #ffe4b5"
+                buttonClass="border border-dark rounded-pill"
+                (click)="this.showLogoUsageInfo = !this.showLogoUsageInfo; $event.stopPropagation();">
+            </app-button>
+        </div>
+    </div>
+</ng-template>

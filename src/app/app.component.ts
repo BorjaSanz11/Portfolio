@@ -4,7 +4,9 @@ import { ButtonComponent, CardComponent, LanguageSelectorComponent } from './com
 import { FontawesomeService } from './services';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { CarouselComponent, CarouselItem, PresentationComponent } from './sections';
+import { NgTemplateOutlet } from '@angular/common';
 
+const directives: any = [NgTemplateOutlet];
 const modules: any = [TranslateModule];
 const widgets: any = [ButtonComponent, CardComponent, LanguageSelectorComponent];
 const sections: any = [CarouselComponent, PresentationComponent];
@@ -12,11 +14,13 @@ const sections: any = [CarouselComponent, PresentationComponent];
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, ...modules, ...widgets, ...sections],
+  imports: [RouterOutlet, ...directives, ...modules, ...widgets, ...sections],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })
 export class AppComponent {
+
+  showLogoUsageInfo: boolean = false;
 
   expertiseCarouselItems: Array<CarouselItem> = [
     {

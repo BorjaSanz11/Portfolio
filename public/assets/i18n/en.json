@@ -3,6 +3,9 @@
         "english": "English",
         "spanish": "Spanish"
     },
+    "common": {
+        "close": "Close"
+    },
     "author": "Borja Sanz Gresa",
     "valueProposition": "I drive digital transformation with innovative solutions that optimise processes and enhance user experience, ensuring success in every project",
     "speechBubbles": {
@@ -13,5 +16,8 @@
     "sections": {
         "areasOfExpertise": "Areas of expertise",
         "furtherKnowledge": "Further knowledge"
+    },
+    "carousel": {
+        "seeLogosRelevantInfo": "Logo usage information"
     }
 }
