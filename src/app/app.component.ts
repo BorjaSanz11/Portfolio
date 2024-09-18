@@ -1,20 +1,22 @@
-import { Component, Renderer2 } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { ButtonComponent, CardComponent, LanguageSelectorComponent } from './components/widgets';
+import { ButtonComponent, CardComponent } from './components/widgets';
 import { FontawesomeService } from './services';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { CarouselComponent, CarouselItem, PresentationComponent } from './sections';
 import { NgTemplateOutlet } from '@angular/common';
+import { ExperienceComponent } from './sections/experience/experience.component';
+import { LanguageSelectorComponent } from './components/shared';
 
 const directives: any = [NgTemplateOutlet];
 const modules: any = [TranslateModule];
-const widgets: any = [ButtonComponent, CardComponent, LanguageSelectorComponent];
-const sections: any = [CarouselComponent, PresentationComponent];
+const components: any = [ButtonComponent, CardComponent, LanguageSelectorComponent];
+const sections: any = [CarouselComponent, PresentationComponent, ExperienceComponent];
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, ...directives, ...modules, ...widgets, ...sections],
+  imports: [RouterOutlet, ...directives, ...modules, ...components, ...sections],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })
@@ -47,6 +49,12 @@ export class AppComponent {
       attribution: 'MongoDB logo © MongoDB, Inc., used with permission under their Trademark Usage Guidelines.',
       licenseLink: 'https://www.mongodb.com/legal/trademark-usage-guidelines',
     },
+    {
+      sourcePath: 'assets/images/carousel/Bootstrap/bootstrap-logo_w60.png',
+      label: 'Bootstrap',
+      attribution: 'Bootstrap logo © Bootstrap, licensed under MIT License.',
+      licenseLink: 'https://getbootstrap.com/docs/5.3/about/license/'
+    },
   ];
 
   furtherKnowledgeCarouselItems: Array<CarouselItem> = [
@@ -67,6 +75,12 @@ export class AppComponent {
       label: 'GIT',
       attribution: 'Git logo © Git project, used under CC BY 3.0.',
       licenseLink: 'https://creativecommons.org/licenses/by/3.0/',
+    },
+    {
+      sourcePath: 'assets/images/carousel/Jira/mark-gradient-blue-jira.png',
+      label: 'Jira',
+      attribution: 'Jira logo © Atlassian, used with permission under their Trademark Guidelines.',
+      licenseLink: 'https://www.atlassian.com/legal/trademark'
     },
   ];
 

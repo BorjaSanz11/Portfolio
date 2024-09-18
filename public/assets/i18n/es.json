@@ -4,7 +4,8 @@
         "spanish": "Español"
     },
     "common": {
-        "close": "Cerrar"
+        "close": "Cerrar",
+        "present": "Presente"
     },
     "author": "Borja Sanz Gresa",
     "valueProposition": "Impulso la transformación digital con soluciones innovadoras que optimizan procesos y elevan la experiencia del usuario, garantizando el éxito en cada proyecto",
@@ -15,9 +16,36 @@
     },
     "sections": {
         "areasOfExpertise": "Áreas de especialización",
-        "furtherKnowledge": "Otros conocimientos"
+        "furtherKnowledge": "Otros conocimientos",
+        "workingExperience": "Experiencia laboral"
     },
     "carousel": {
         "seeLogosRelevantInfo": "Información de uso de los logos"
+    },
+    "experience": {
+        "fv": {
+            "title": "Desarrollador web full stack",
+            "subtitle": "Fundación Valenciaport",
+            "time": "11/2021 - presente",
+            "text": "texto"
+        },
+        "upv": {
+            "title": "Tutor de estudiantes universitarios de primer año",
+            "subtitle": "Programa Integra UPV",
+            "time": "08/2018 - 04/2019",
+            "text": "texto"
+        },
+        "ribaeduca": {
+            "title": "Profesor y monitor de educación primaria en escuela de verano",
+            "subtitle": "Ribaeduca",
+            "time": "06/2017 - 08/2017",
+            "text": "texto"
+        },
+        "freelance": {
+            "title": "Profesor particular de repaso de asignaturas de instituto y bachiller",
+            "subtitle": "",
+            "time": "2016 - 2019",
+            "text": "texto"
+        }
     }
 }

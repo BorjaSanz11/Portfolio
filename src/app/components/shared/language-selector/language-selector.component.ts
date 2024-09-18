@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { TranslateService, TranslateModule } from '@ngx-translate/core';
-import { ButtonComponent } from '../button/button.component';
+import { ButtonComponent } from '../../widgets/button/button.component';
 
 export const MAP_LANGUAGES: { code: string; country: string; lang: string; }[] = [
   { code: 'en', country: 'gb', lang: 'english' },
@@ -23,15 +23,15 @@ export class LanguageSelectorComponent {
   languageList: string[] = [];
   language: string = 'en';
 
-  constructor(private translateService: TranslateService) {
-    this.translateService.addLangs(this.languageList);
-    if (localStorage.getItem('lang')) { this.language = localStorage.getItem('lang') ?? this.translateService.getDefaultLang(); }
-    translateService.setDefaultLang(this.language);
-    this.translateService.use(this.language);
-    localStorage.setItem('lang', this.language);
-  }
+  constructor(private translateService: TranslateService) { }
 
-  ngOnInit() { this.languageList = this.languages.map((item: { code: string; country: string; lang: string; }) => item.code); }
+  ngOnInit() {
+    this.languageList = this.languages.map((item: { code: string; country: string; lang: string; }) => item.code);
+    this.translateService.addLangs(this.languageList);
+    this.translateService.setDefaultLang(this.language);
+    if (localStorage.getItem('lang')) { this.language = localStorage.getItem('lang') ?? this.translateService.getDefaultLang(); }
+    this.useLanguage(this.language);
+  }
 
   getLanguage(code: string): { code?: string, country?: string, lang?: string } {
     return this.languages.find((item: { code: string; country: string; lang: string; }) => item.code === code) ?? {};

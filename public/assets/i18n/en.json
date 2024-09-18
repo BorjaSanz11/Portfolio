@@ -4,7 +4,8 @@
         "spanish": "Spanish"
     },
     "common": {
-        "close": "Close"
+        "close": "Close",
+        "present": "Present"
     },
     "author": "Borja Sanz Gresa",
     "valueProposition": "I drive digital transformation with innovative solutions that optimise processes and enhance user experience, ensuring success in every project",
@@ -15,9 +16,36 @@
     },
     "sections": {
         "areasOfExpertise": "Areas of expertise",
-        "furtherKnowledge": "Further knowledge"
+        "furtherKnowledge": "Further knowledge",
+        "workingExperience": "Working experience"
     },
     "carousel": {
         "seeLogosRelevantInfo": "Logo usage information"
+    },
+    "experience": {
+        "fv": {
+            "title": "Full-stack web developer",
+            "subtitle": "Valenciaport foundation",
+            "time": "11/2021 - present",
+            "text": "text"
+        },
+        "upv": {
+            "title": "Tutor of first-year university students",
+            "subtitle": "Integra program UPV",
+            "time": "08/2018 - 04/2019",
+            "text": "texto"
+        },
+        "ribaeduca": {
+            "title": "Teacher and instructor of primary education in summer school",
+            "subtitle": "Ribaeduca",
+            "time": "06/2017 - 08/2017",
+            "text": "texto"
+        },
+        "freelance": {
+            "title": "Private teacher of high school and baccalaureate subjects",
+            "subtitle": "",
+            "time": "2016 - 2019",
+            "text": "texto"
+        }
     }
 }

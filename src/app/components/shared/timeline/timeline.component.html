@@ -1,0 +1,21 @@
+<div [class]="classList + ' timeline'">
+    @for (node of nodes; track $index; let even = $even) {
+    <div [ngClass]="{ 'timeline-container': true, 'left-container': !even, 'right-container': even }">
+        <div class="icon overflow-hidden d-flex justify-content-center align-items-center" style="width: 40px; height: 40px; background-color: white;">
+            @if (node.image) {
+                <img [src]="node.image" class="img-fluid object-fit-cover">
+            }
+            @else if (node.icon) {
+                <i [class]="node.icon"></i>
+            }
+        </div>
+        <div class="text-box">
+            <p class="h4">{{ (node.title ?? '') | translate }}</p>
+            <p class="h6">{{ (node.subtitle ?? '') | translate }}</p>
+            <small>{{ (node.time ?? '') | translate }}</small>
+            <p>{{ (node.text ?? '') | translate }}</p>
+            <span [ngClass]="even ? 'right-container-arrow' : 'left-container-arrow'"></span>
+        </div>
+    </div>
+    }
+</div>
