@@ -17,7 +17,9 @@
     "sections": {
         "areasOfExpertise": "Areas of expertise",
         "furtherKnowledge": "Further knowledge",
-        "workingExperience": "Working experience"
+        "workingExperience": "Working experience",
+        "projects": "Projects",
+        "aboutMe": "About me"
     },
     "carousel": {
         "seeLogosRelevantInfo": "Logo usage information"

@@ -24,6 +24,5 @@ export interface TimelineNode {
 export class TimelineComponent {
 
   @Input() nodes: TimelineNode[] = [];
-  @Input() classList?: string = '';
 
 }

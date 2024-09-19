@@ -17,7 +17,9 @@
     "sections": {
         "areasOfExpertise": "Áreas de especialización",
         "furtherKnowledge": "Otros conocimientos",
-        "workingExperience": "Experiencia laboral"
+        "workingExperience": "Experiencia laboral",
+        "projects": "Proyectos",
+        "aboutMe": "Sobre mí"
     },
     "carousel": {
         "seeLogosRelevantInfo": "Información de uso de los logos"

@@ -9,7 +9,7 @@
     <!-- TODO: parallax effect? -->
     <!-- End of presentation section -->
     <!-- Section: expertise -->
-    <section class="py-4 bg-white">
+    <section class="py-4 bg-white border-top">
         <div class="w-100 px-4 py-1 d-flex flex-row flex-nowrap align-items-center justify-content-between">
             <div class="d-flex flex-row flex-nowrap align-items-center">
                 <i class="fa-regular fa-lightbulb fa-2x me-2"></i>
@@ -29,7 +29,7 @@
     </section>
     <!-- End of expertise section -->
     <!-- Section: knowledge -->
-    <section class="py-4">
+    <section class="py-4 bg-light border-top border-bottom">
         <div class="w-100 px-4 py-1 d-flex flex-row flex-nowrap align-items-center">
             <i class="fa-solid fa-lightbulb fa-2x me-2"></i>
             <div class="fs-3">{{ 'sections.furtherKnowledge' | translate }}:</div>
@@ -43,24 +43,37 @@
     </section>
     <!-- End of knowledge section -->
     <!-- Section: working experience -->
-    <section class="py-4 border-top bg-offwhite">
+    <section class="py-4">
         <div class="w-100 px-4 py-1 d-flex flex-row flex-nowrap align-items-center">
             <i class="fa-solid fa-briefcase fa-2x me-2"></i>
             <div class="fs-3">{{ 'sections.workingExperience' | translate }}:</div>
         </div>
-        <app-experience></app-experience>
+        <div class="py-4">
+            <app-experience></app-experience>
+        </div>
     </section>
     <!-- End of working experience section -->
     <!-- Section: projects -->
+    <section class="py-4">
+        <div class="w-100 px-4 py-1 d-flex flex-row flex-nowrap align-items-center">
+            <i class="fa-solid fa-laptop-code fa-2x me-2"></i>
+            <div class="fs-3">{{ 'sections.projects' | translate }}:</div>
+        </div>
+    </section>
     <!-- End of projects section -->
-    <!-- Section: contact me -->
-    <!-- End of contact me section -->
-    <!-- Section: footer -->
-    <!-- End of footer section -->
+    <!-- Section: about me -->
+    <section class="py-4">
+        <div class="w-100 px-4 py-1 d-flex flex-row flex-nowrap align-items-center">
+            <i class="fa-solid fa-user-tie fa-flip fa-2x me-2"></i>
+            <div class="fs-3">{{ 'sections.aboutMe' | translate }}:</div>
+        </div>
+    </section>
+    <!-- End of about me section -->
 </main>
+<footer></footer>
 <!-- Templates definition -->
 <ng-template #logoInfo let-items="items">
-    <div class="border-top pt-3 px-4">
+    <div class="border-top mt-4 pt-3 px-4">
         <div class="d-flex flex-column flex-wrap">
             @for (item of items; track $index) {
             <div class="d-flex flex-column justify-content-center">
