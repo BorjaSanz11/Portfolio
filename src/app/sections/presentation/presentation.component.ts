@@ -1,13 +1,14 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { AfterViewInit, Component, ElementRef, HostListener, Renderer2, ViewChild } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
+import { CountUpDirective } from '../../directives';
 
 const modules: any = [TranslateModule];
-const directives: any = [NgTemplateOutlet];
+const directives: any = [NgTemplateOutlet, CountUpDirective];
 
-const dataFigures: Array<{ highlight?: string; description?: string; }> = [
-  { highlight: '3', description: 'presentation.yearsOfExperience' }, { highlight: '5', description: 'presentation.technologiesMastered' },
-  { highlight: '4', description: 'presentation.applicationsDeveloped' }, { highlight: '100%', description: 'presentation.customerSatisfaction' },
+const dataFigures: Array<{ highlight?: number; unit?: string; description?: string; }> = [
+  { highlight: 3, description: 'presentation.yearsOfExperience' }, { highlight: 5, description: 'presentation.technologiesMastered' },
+  { highlight: 4, description: 'presentation.applicationsDeveloped' }, { highlight: 100, unit: '%', description: 'presentation.customerSatisfaction' },
 ];
 
 @Component({
@@ -24,7 +25,7 @@ export class PresentationComponent implements AfterViewInit {
   @ViewChild('speechBubble_2') speechBubble_2!: ElementRef<HTMLDivElement>;
   @ViewChild('speechBubble_3') speechBubble_3!: ElementRef<HTMLDivElement>;
 
-  dataFigures: Array<{ highlight?: string; description?: string; }> = dataFigures;
+  dataFigures: Array<{ highlight?: number; unit?: string; description?: string; }> = dataFigures;
 
   constructor(
     private renderer: Renderer2,

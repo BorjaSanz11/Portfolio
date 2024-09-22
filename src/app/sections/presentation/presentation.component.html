@@ -46,7 +46,7 @@
                 </div>
             </div>
         </div>
-        <div class="w-100 py-2 d-flex justify-content-center">
+        <div class="w-100 py-2 d-flex justify-content-center align-items-center">
             <div class="w-75">
 
             </div>
@@ -56,7 +56,10 @@
 <!-- Templates deinition -->
  <ng-template #dataFigure let-item="item">
     <div class="d-flex flex-row align-items-center text-wrap" style="max-width: 150px;">
-        <p class="h1 pe-2">{{ item.highlight }}</p>
+        <div class="h1 pe-2 d-flex flex-row flex-nowrap justify-content-center align-items-center">
+            <div [countUp]="item.highlight" [duration]="3000"></div>
+            <p>{{ (item.unit ?? '') }}</p>
+        </div>
         <p class="h6 text-secondary">{{ item.description | translate }}</p>
     </div>
  </ng-template>
