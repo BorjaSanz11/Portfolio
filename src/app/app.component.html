@@ -1,15 +1,15 @@
 <header>
-    <app-language-selector></app-language-selector>
+    <app-navbar></app-navbar>
 </header>
-<main>
+<main data-bs-spy="scroll" data-bs-target="#header-navbar" data-bs-smooth-scroll="true" tabindex="0">
     <!-- Section: presentation -->
-    <section class="py-4">
+    <section id="presentation" class="py-4">
         <app-presentation class="position-relative"></app-presentation>
     </section>
     <!-- TODO: parallax effect? -->
     <!-- End of presentation section -->
     <!-- Section: expertise -->
-    <section class="py-4 bg-white border-top">
+    <section id="skills" class="py-4 bg-white border-top">
         <div class="w-100 px-4 py-1 d-flex flex-row flex-nowrap align-items-center justify-content-between">
             <div class="d-flex flex-row flex-nowrap align-items-center">
                 <i class="fa-regular fa-lightbulb fa-2x me-2"></i>
@@ -43,18 +43,18 @@
     </section>
     <!-- End of knowledge section -->
     <!-- Section: working experience -->
-    <section class="py-4">
+    <section id="workingExperience" class="py-4">
         <div class="w-100 px-4 py-1 d-flex flex-row flex-nowrap align-items-center">
             <i class="fa-solid fa-briefcase fa-2x me-2"></i>
             <div class="fs-3">{{ 'sections.workingExperience' | translate }}:</div>
         </div>
-        <div class="py-4">
+        <div class="py-4 w-100 d-flex justify-content-center">
             <app-experience></app-experience>
         </div>
     </section>
     <!-- End of working experience section -->
     <!-- Section: projects -->
-    <section class="py-4">
+    <section id="projects" class="py-4">
         <div class="w-100 px-4 py-1 d-flex flex-row flex-nowrap align-items-center">
             <i class="fa-solid fa-laptop-code fa-2x me-2"></i>
             <div class="fs-3">{{ 'sections.projects' | translate }}:</div>
@@ -62,7 +62,7 @@
     </section>
     <!-- End of projects section -->
     <!-- Section: about me -->
-    <section class="py-4">
+    <section id="aboutMe" class="py-4">
         <div class="w-100 px-4 py-1 d-flex flex-row flex-nowrap align-items-center">
             <i class="fa-solid fa-user-tie fa-flip fa-2x me-2"></i>
             <div class="fs-3">{{ 'sections.aboutMe' | translate }}:</div>

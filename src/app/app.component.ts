@@ -4,13 +4,14 @@ import { ButtonComponent, CardComponent } from './components/widgets';
 import { FontawesomeService } from './services';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { CarouselComponent, CarouselItem, PresentationComponent } from './sections';
-import { NgTemplateOutlet } from '@angular/common';
+import { NgClass, NgTemplateOutlet } from '@angular/common';
 import { ExperienceComponent } from './sections/experience/experience.component';
 import { LanguageSelectorComponent } from './components/shared';
+import { NavbarComponent } from './components/core';
 
-const directives: any = [NgTemplateOutlet];
+const directives: any = [NgTemplateOutlet, NgClass];
 const modules: any = [TranslateModule];
-const components: any = [ButtonComponent, CardComponent, LanguageSelectorComponent];
+const components: any = [ButtonComponent, CardComponent, LanguageSelectorComponent, NavbarComponent];
 const sections: any = [CarouselComponent, PresentationComponent, ExperienceComponent];
 
 @Component({

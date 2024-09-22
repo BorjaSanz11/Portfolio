@@ -1,0 +1,79 @@
+.border-moccasin {
+    border: 1px solid #ffe4b5
+}
+
+/* Override when button is hovered */
+.navbar-toggler:hover {
+    background-color: transparent !important;
+    /* Override Bootstrap hover background */
+    box-shadow: none !important;
+    /* Remove shadow on hover */
+}
+
+/* Override when button is active (during click) */
+.navbar-toggler:active {
+    background-color: transparent !important;
+    /* Remove active background */
+    box-shadow: none !important;
+    /* Remove shadow on active */
+    outline: none !important;
+    /* Remove focus outline */
+}
+
+/* Override when button is focused after clicking */
+.navbar-toggler:focus {
+    outline: none !important;
+    /* Remove the focus outline (border) */
+    box-shadow: none !important;
+    /* Remove any box-shadow effects */
+    background-color: transparent !important;
+    /* Keep background transparent */
+}
+
+/*
+
+Underline animation from left to right
+
+li::after {
+    content: "";
+    display: block;
+    width: 0;
+    height: 2px;
+    transition: all 0.3s;
+    background: #12c2e9;
+    background: -webkit-linear-gradient(to right, #f0e68c, #faf5e9, #ffe4b5);
+    background: linear-gradient(to right, #f0e68c, #faf5e9, #ffe4b5);
+}
+
+li:hover::after {
+    width: 100%;
+} */
+
+/* Underline animation from the center to both sides */
+li {
+    position: relative;
+    list-style-type: none;
+}
+
+li::after {
+    content: "";
+    display: block;
+    width: 0;
+    height: 2px;
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    background: #12c2e9;
+    background: -webkit-linear-gradient(to right, #f0e68c, #faf5e9, #ffe4b5);
+    background: linear-gradient(to right, #f0e68c, #faf5e9, #ffe4b5);
+    transition: width 0.3s ease;
+    transform: translateX(-50%);
+}
+
+li:hover::after {
+    width: 100%;
+}
+
+a:active {
+    color: #f0e68c;
+}
