@@ -8,6 +8,7 @@
         "present": "Present"
     },
     "author": "Borja Sanz Gresa",
+    "role": "Full-stack web developer",
     "valueProposition": "I drive digital transformation with innovative solutions that optimise processes and enhance user experience, ensuring success in every project",
     "speechBubbles": {
         "1": "Passionate about digital transformation through innovative web solutions",
@@ -22,6 +23,12 @@
         "workingExperience": "Working experience",
         "projects": "Projects",
         "aboutMe": "About me"
+    },
+    "presentation": {
+        "yearsOfExperience": "Years of experience",
+        "technologiesMastered": "Technologies mastered",
+        "applicationsDeveloped": "Web applications developed",
+        "customerSatisfaction": "Satisfied clients"
     },
     "carousel": {
         "seeLogosRelevantInfo": "Logo usage information"
