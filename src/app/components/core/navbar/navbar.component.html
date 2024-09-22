@@ -20,7 +20,7 @@
 <ng-template #navBarItem let-item="item" let-index="index">
     @if (item.name) {
         <li class="nav-item">
-            <a [id]="item.name" [ngClass]="{'nav-link': true }" href="#{{item.name.split('.')[1]}}">{{ item.name | translate }}</a>
+            <a [id]="item.name" [ngClass]="{ 'nav-link': true }" href="#{{item.name.split('.')[1]}}">{{ item.name | translate }}</a>
         </li>
     }
 </ng-template>

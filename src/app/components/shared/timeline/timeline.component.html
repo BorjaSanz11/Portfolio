@@ -13,7 +13,16 @@
             <p class="h4">{{ (node.title ?? '') | translate }}</p>
             <p class="h6">{{ (node.subtitle ?? '') | translate }}</p>
             <small>{{ (node.time ?? '') | translate }}</small>
-            <p>{{ (node.text ?? '') | translate }}</p>
+            @if (((node.text ?? '') | translate); as parts) {                
+                @if (parts | typeof:'string') {
+                    <p class="py-1">{{ parts }}</p>
+                }
+                @else {
+                    @for (textPart of ((node.text ?? '') | translate); track $index) {
+                        <p class="pt-1">{{ textPart }}</p>
+                    }
+                }
+            }
             <div [ngClass]="[even ? 'right-container-arrow' : 'left-container-arrow']"></div>
         </div>
     </div>

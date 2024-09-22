@@ -28,7 +28,8 @@
         "yearsOfExperience": "Años de experiencia",
         "technologiesMastered": "Tecnologías dominadas",
         "applicationsDeveloped": "Aplicaciones web desarrolladas",
-        "customerSatisfaction": "Clientes satisfechos"
+        "customerSatisfaction": "Clientes satisfechos",
+        "downloadCV": "Descargar CV"
     },
     "carousel": {
         "seeLogosRelevantInfo": "Información de uso de los logos"
@@ -38,25 +39,33 @@
             "title": "Desarrollador web full stack",
             "subtitle": "Fundación Valenciaport",
             "time": "11/2021 - presente",
-            "text": "texto"
+            "text": [
+                "Desarrollé y ejecuté 3 aplicaciones web escalables con MEAN stack, logrando alta satisfacción del cliente y firmando 3 acuerdos para una app de gestión de contenedores en 2025.",
+                "Automaticé despliegues con Rancher, Kubernetes y Jenkins, reduciendo tiempos y errores. Contribuí a aplicaciones con tecnologías como PrimeNG y Blockchain.",
+                "Gestioné proyectos de innovación en el sector logístico-portuario, asegurando el 75% de financiación para un proyecto de €297.857 y logrando un 100% de satisfacción del Comité de Innovación del Clúster de Valenciaport."
+            ]
         },
         "upv": {
             "title": "Tutor de estudiantes universitarios de primer año",
             "subtitle": "Programa Integra UPV",
             "time": "08/2018 - 04/2019",
-            "text": "texto"
+            "text": [
+                "Contribuí a reforzar los conceptos básicos necesarios para mejorar el rendimiento académico de otros estudiantes.",
+                "Ayudé a resolver dudas sobre la preparación de exámenes, estudio de asignaturas, y las normas del centro.",
+                "Mantuve informados a los estudiantes sobre actividades y servicios tanto del centro como de la universidad."
+            ]
         },
         "ribaeduca": {
             "title": "Profesor y monitor de educación primaria en escuela de verano",
             "subtitle": "Ribaeduca",
             "time": "06/2017 - 08/2017",
-            "text": "texto"
+            "text": "Guié a alumnos en actividades educativas y recreativas, reforzando conceptos básicos y promoviendo el trabajo en equipo. También supervisé su progreso y bienestar durante el programa."
         },
         "freelance": {
             "title": "Profesor particular de repaso de asignaturas de instituto y bachiller",
             "subtitle": "",
             "time": "2016 - 2019",
-            "text": "texto"
+            "text": "Ayudé a estudiantes de instituto y bachillerato a mejorar en asignaturas clave mediante clases personalizadas. Logré que 5 alumnos alcanzaran sus objetivos académicos, adaptando la enseñanza a sus necesidades y preparándolos eficazmente para exámenes."
         }
     }
 }
