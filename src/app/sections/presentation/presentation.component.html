@@ -36,6 +36,12 @@
         <div class="w-100 d-flex justify-content-center text-center" style="margin-top: 4vh">
             <p class="value-proposition">{{ 'valueProposition' | translate }}</p>
         </div>
+        <div class="w-100 pt-2 d-flex justify-content-center">
+            <app-button label="presentation.downloadCV" icon="fa-regular fa-circle-down"
+                gradientColors="#f0e68c, #faf5e9, #ffe4b5" buttonClass="border border-dark rounded-pill"
+                (click)="downloadCV(); $event.stopPropagation();">
+            </app-button>            
+        </div>
         <div class="w-100 py-2 d-flex justify-content-center">
             <div class="w-75 d-flex flex-column">
                 <div class="h4 text-center pt-4 pb-1">{{ 'role' | translate }}</div>
@@ -46,15 +52,18 @@
                 </div>
             </div>
         </div>
-        <div class="w-100 py-2 d-flex justify-content-center align-items-center">
-            <div class="w-75">
-
-            </div>
+        <div class="w-100 py-2 d-flex justify-content-center">
+            <ul class="wrapper">
+                @for (item of socials; track $index) {
+                    <ng-container *ngTemplateOutlet="socialMedia; context: { item: item }"></ng-container>
+                }
+            </ul>
         </div>
     </div>
 </div>
 <!-- Templates deinition -->
- <ng-template #dataFigure let-item="item">
+<!-- Data figure template -->
+<ng-template #dataFigure let-item="item">
     <div class="d-flex flex-row align-items-center text-wrap" style="max-width: 150px;">
         <div class="h1 pe-2 d-flex flex-row flex-nowrap justify-content-center align-items-center">
             <div [countUp]="item.highlight" [duration]="3000"></div>
@@ -62,4 +71,13 @@
         </div>
         <p class="h6 text-secondary">{{ item.description | translate }}</p>
     </div>
- </ng-template>
+</ng-template>
+<!-- Social media template -->
+<ng-template #socialMedia let-item="item">
+    <a [href]="item?.link ?? ''" target="_blank" rel="noopener noreferrer">
+        <li class="icon {{item?.classList ?? ''}}">
+            <span class="tooltip {{item?.classList ?? ''}}">{{ item.tooltip }}</span>
+            <span><i [class]="item.icon"></i></span>
+        </li>
+    </a>
+</ng-template>
