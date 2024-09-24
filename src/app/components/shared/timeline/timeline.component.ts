@@ -2,14 +2,17 @@ import { NgClass } from '@angular/common';
 import { Component, Input } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { TypeofPipe } from '../../../pipes';
+import { ButtonComponent } from '../../widgets';
 
 const directives: any = [NgClass];
 const modules: any = [TranslateModule]
 const pipes: any = [TypeofPipe];
+const components: any = [ButtonComponent];
 
 export interface TimelineNode {
   title?: string;
   subtitle?: string;
+  link?: string;
   time?: string;
   text?: string;
   image?: string;
@@ -19,7 +22,7 @@ export interface TimelineNode {
 @Component({
   selector: 'app-timeline',
   standalone: true,
-  imports: [...modules, ...directives, ...pipes],
+  imports: [...modules, ...directives, ...pipes, ...components],
   templateUrl: './timeline.component.html',
   styleUrl: './timeline.component.scss'
 })

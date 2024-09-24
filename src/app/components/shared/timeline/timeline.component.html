@@ -24,6 +24,15 @@
                 }
             }
             <div [ngClass]="[even ? 'right-container-arrow' : 'left-container-arrow']"></div>
+            @if (node.link) {
+                <div class="w-100 d-flex justify-content-{{even ? 'end' : 'start'}} pt-3 pb-2">
+                    <a [href]="node.link" target="_blank" rel="noopener noreferrer">
+                        <app-button label="experience.visitWebsite" icon="fa-solid fa-square-up-right"
+                            gradientColors="#f0e68c, #faf5e9, #ffe4b5" buttonClass="border border-dark rounded-pill">
+                        </app-button>
+                    </a>
+                </div>
+            }
         </div>
     </div>
     }
