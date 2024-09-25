@@ -3,16 +3,15 @@ import { RouterOutlet } from '@angular/router';
 import { ButtonComponent, CardComponent } from './components/widgets';
 import { FontawesomeService } from './services';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { CarouselComponent, CarouselItem, PresentationComponent } from './sections';
+import { AboutMeComponent, CarouselComponent, CarouselItem, ExperienceComponent, PresentationComponent } from './sections';
 import { NgClass, NgTemplateOutlet } from '@angular/common';
-import { ExperienceComponent } from './sections/experience/experience.component';
 import { LanguageSelectorComponent } from './components/shared';
 import { NavbarComponent } from './components/core';
 
 const directives: any = [NgTemplateOutlet, NgClass];
 const modules: any = [TranslateModule];
 const components: any = [ButtonComponent, CardComponent, LanguageSelectorComponent, NavbarComponent];
-const sections: any = [CarouselComponent, PresentationComponent, ExperienceComponent];
+const sections: any = [CarouselComponent, PresentationComponent, ExperienceComponent, AboutMeComponent];
 
 @Component({
   selector: 'app-root',
@@ -23,7 +22,7 @@ const sections: any = [CarouselComponent, PresentationComponent, ExperienceCompo
 })
 export class AppComponent {
 
-  showLogoUsageInfo: boolean = false;
+  hideLogoUsageInfo: boolean = true;
 
   expertiseCarouselItems: Array<CarouselItem> = [
     {

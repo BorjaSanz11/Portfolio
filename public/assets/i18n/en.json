@@ -68,5 +68,13 @@
             "text": "I helped high school students improve in key subjects through personalized classes. I helped 5 students achieve their academic goals, adapting the teaching to their needs and preparing them effectively for exams."
         },        
         "visitWebsite": "Visit web"
+    },
+    "aboutMe": {        
+        "text": [
+            "Hi there! I'm Borja, a Full-Stack Web Developer with a passion for innovation and digital transformation.",
+            "I’m based in Valencia, Spain, with over three years of hands-on experience building dynamic, responsive, and scalable web applications using the MEAN stack. My focus is on delivering high-quality, maintainable code that meets both business goals and user expectations.",
+            "My journey into web development was born out of a love for problem-solving and technology's ability to make complex processes more efficient. I've worked on several impactful projects, such as leading the development of a blockchain-based platform to streamline logistics for the Valenciaport Cluster. These experiences have given me a strong foundation in architecting solutions that are not only innovative but also scalable and reliable. I like to stay on top of the latest technologies as I'm commited to continuously learn.",
+            "Beyond coding, I’m passionate about exploring the latest tech trends, fitness, and nutrition, balancing my love for the digital world with staying active outdoors. I’m always eager to collaborate on new projects that challenge me to learn and grow!"            
+        ]
     }
 }

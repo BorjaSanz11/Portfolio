@@ -68,5 +68,13 @@
             "text": "Ayudé a estudiantes de instituto y bachillerato a mejorar en asignaturas clave mediante clases personalizadas. Logré que 5 alumnos alcanzaran sus objetivos académicos, adaptando la enseñanza a sus necesidades y preparándolos eficazmente para exámenes."
         },
         "visitWebsite": "Visitar web"
+    },
+    "aboutMe": {
+        "text": [
+            "¡Hola! Soy Borja, desarrollador web full stack apasionado por la innovación y la transformación digital.",
+            "Soy de Valencia, España, y cuento con más de tres años de experiencia desarrollando aplicaciones web dinámicas, adaptables y escalables usando el stack MEAN. Mi enfoque es entregar código de alta calidad y mantenible que cumpla tanto con los objetivos de negocio como con las expectativas de los usuarios.",
+            "Mi carrera en el desarrollo web nació de un amor por la resolución de problemas y la capacidad de la tecnología para hacer que los procesos complejos sean más eficientes. He trabajado en varios proyectos de gran impacto, como liderar el desarrollo de una plataforma basada en blockchain para agilizar la logística del clúster del puerto de Valencia. Estas experiencias me han dado una base sólida en la arquitectura de soluciones que no sólo son innovadoras, sino también escalables y fiables. Me gusta estar al tanto de las últimas tecnologías, ya que me comprometo a aprender continuamente.",
+            "Más allá de la programación, me apasiona explorar las últimas tendencias tecnológicas y, el mundo del deporte y la nutrición, equilibrando mi inquietud por el mundo digital con mantenerme activo al aire libre. ¡Siempre estoy ansioso por colaborar en nuevos proyectos que me desafíen a aprender y crecer!"
+        ]
     }
 }

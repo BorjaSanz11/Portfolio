@@ -1,0 +1,17 @@
+<div class="p-4 d-flex flex-column flex-md-row flex-nowrap align-items-center justify-content-center">
+    <div class="p-3 w-100 d-flex justify-content-center">
+        <img src="assets/images/aboutMe.jpg" class="img-fluid rounded-circle border-moccasin p-2"
+            style="max-width: 500px; width: 100%; aspect-ratio: 1 / 1;" alt="About me">
+    </div>
+    <div class="px-2 w-100">
+        @if (('aboutMe.text' | translate); as content) {
+            @if (content | typeof:'string') {
+                <p class="w-100 text-wrap">{{ content }}</p>
+            } @else {
+                @for (item of content; track $index) {
+                    <p class="w-100 text-wrap">{{ item }}</p>
+                }
+            }
+        }
+    </div>
+</div>
