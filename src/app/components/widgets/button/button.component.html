@@ -1,4 +1,4 @@
-<button [class]="buttonClass ?? ''" [ngClass]="{ 'gradient': !!gradientColors }" [style]="buttonStyle"
+<button [ngClass]="[!!gradientColors ? 'gradient' : '', buttonClass, 'overflow-hidden text-wrap']" [style]="buttonStyle"
     [ngStyle]="!!gradientColors ? { 'background-image': gradientColors } : {}"
     (click)="click.emit($event)">
     @if (!!imageSourcePath) { <img [ngClass]="['img-fluid', imageClass]" [src]="imageSourcePath" alt="{{ label | translate }}"> }
