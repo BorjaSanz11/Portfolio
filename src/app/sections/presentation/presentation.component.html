@@ -13,21 +13,23 @@
         <div class="d-flex justify-content-center position-relative">
             <img #bgImage style="max-width: 35%; min-width: 260px;" class="z-2 drop-shadow image-fade-bottom"
                 src="assets/images/profile.png" alt="Profile">
-            <div #speechBubble_1
-                class="z-n1 position-absolute bg-moccasin rounded p-2 d-flex justify-content-center align-items-center text-secondary"
-                style="font-size: 0.8rem; max-width: 25vw; min-width: 120px">
-                {{ 'speechBubbles.1' | translate }}
-            </div>
-            <div #speechBubble_2
-                class="z-2 position-absolute bg-moccasin rounded p-2 d-flex justify-content-center align-items-center text-secondary"
-                style="font-size: 0.8rem; max-width: 25vw; min-width: 120px">
-                {{ 'speechBubbles.2' | translate }}
-            </div>
-            <div #speechBubble_3
-                class="z-2 position-absolute bg-moccasin rounded p-2 d-flex justify-content-center align-items-center text-secondary"
-                style="font-size: 0.8rem; max-width: 25vw; min-width: 120px">
-                {{ 'speechBubbles.3' | translate }}
-            </div>
+            @if (screenWidth > 768) {
+                <div #speechBubble_1
+                    class="z-n1 position-absolute bg-moccasin rounded p-2 d-flex justify-content-center align-items-center text-secondary"
+                    style="font-size: 0.8rem; max-width: 25vw; min-width: 120px">
+                    {{ 'speechBubbles.1' | translate }}
+                </div>
+                <div #speechBubble_2
+                    class="z-2 position-absolute bg-moccasin rounded p-2 d-flex justify-content-center align-items-center text-secondary"
+                    style="font-size: 0.8rem; max-width: 25vw; min-width: 120px">
+                    {{ 'speechBubbles.2' | translate }}
+                </div>
+                <div #speechBubble_3
+                    class="z-2 position-absolute bg-moccasin rounded p-2 d-flex justify-content-center align-items-center text-secondary"
+                    style="font-size: 0.8rem; max-width: 25vw; min-width: 120px">
+                    {{ 'speechBubbles.3' | translate }}
+                </div>
+            }
             <div class="z-3 d-flex justify-content-center position-absolute text-black fw-bold"
                 style="bottom: -5vh; font-size: 6vw">
                 {{ 'author' | translate }}
@@ -53,11 +55,9 @@
             </div>
         </div>
         <div class="w-100 py-2 d-flex justify-content-center">
-            <ul class="wrapper">
-                @for (item of socials; track $index) {
-                    <ng-container *ngTemplateOutlet="socialMedia; context: { item: item }"></ng-container>
-                }
-            </ul>
+            @for (item of socials; track $index) {
+                <app-circular-button [link]="item.link" [classList]="item.classList" [icon]="item.icon" [tooltip]="item.tooltip" [image]="item.image"></app-circular-button>
+            }
         </div>
     </div>
 </div>
@@ -71,13 +71,4 @@
         </div>
         <p class="h6 text-secondary">{{ item.description | translate }}</p>
     </div>
-</ng-template>
-<!-- Social media template -->
-<ng-template #socialMedia let-item="item">
-    <a [href]="item?.link ?? ''" target="_blank" rel="noopener noreferrer">
-        <li class="icon {{item?.classList ?? ''}}">
-            <span class="tooltip {{item?.classList ?? ''}}">{{ item.tooltip }}</span>
-            <span><i [class]="item.icon"></i></span>
-        </li>
-    </a>
 </ng-template>

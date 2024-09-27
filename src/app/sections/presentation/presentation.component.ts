@@ -2,18 +2,18 @@ import { NgTemplateOutlet } from '@angular/common';
 import { AfterViewInit, Component, ElementRef, HostListener, Renderer2, ViewChild } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { CountUpDirective } from '../../directives';
-import { ButtonComponent } from '../../components/widgets';
+import { ButtonComponent, CircularButtonComponent } from '../../components/widgets';
 
 const modules: any = [TranslateModule];
 const directives: any = [NgTemplateOutlet, CountUpDirective];
-const components: any = [ButtonComponent];
+const components: any = [ButtonComponent, CircularButtonComponent];
 
 const dataFigures: Array<{ highlight?: number; unit?: string; description?: string; }> = [
   { highlight: 3, description: 'presentation.yearsOfExperience' }, { highlight: 5, description: 'presentation.technologiesMastered' },
   { highlight: 4, description: 'presentation.applicationsDeveloped' }, { highlight: 100, unit: '%', description: 'presentation.customerSatisfaction' },
 ];
 
-const socials: Array<{ icon: string; tooltip?: string; link?: string; classList?: string }> = [
+const socials: Array<CircularButtonComponent> = [
   { tooltip: 'LinkedIn', icon: 'fab fa-linkedin fa-2x', classList: 'bg-white text-primary', link: 'https://www.linkedin.com/in/borjasanzgresa/' },
   { tooltip: 'GitHub', icon: 'fab fa-github fa-2x', classList: 'bg-white text-dark', link: 'https://github.com/BorjaSanz11' },
 ];
@@ -32,13 +32,11 @@ export class PresentationComponent implements AfterViewInit {
   @ViewChild('speechBubble_2') speechBubble_2!: ElementRef<HTMLDivElement>;
   @ViewChild('speechBubble_3') speechBubble_3!: ElementRef<HTMLDivElement>;
 
+  screenWidth: number = 0;
   dataFigures: Array<{ highlight?: number; unit?: string; description?: string; }> = dataFigures;
-  socials: Array<{ icon: string; tooltip?: string; link?: string; classList?: string; }> = socials;
+  socials: Array<CircularButtonComponent> = socials;
 
-  constructor(
-    private renderer: Renderer2,
-  ) {
-  }
+  constructor(private renderer: Renderer2) { this.screenWidth = window.innerWidth; }
 
   ngAfterViewInit(): void {
     // Ensure the bubbles are positioned after the image is fully loaded
@@ -48,9 +46,13 @@ export class PresentationComponent implements AfterViewInit {
   }
 
   @HostListener('window:resize', ['$event'])
-  onResize(event: Event) { this.updateSpeechBubblePositions(); }
+  onResize(event: Event) {
+    this.screenWidth = window.innerWidth;
+    this.updateSpeechBubblePositions();
+  }
 
   updateSpeechBubblePositions(): void {
+    if (this.screenWidth < 768) { return; }
     if (this.bgImage?.nativeElement && this.speechBubble_1?.nativeElement && this.speechBubble_2?.nativeElement && this.speechBubble_3?.nativeElement) {
       const imageRect: DOMRect = this.bgImage.nativeElement.getBoundingClientRect();
       // Bubble 1 - Left-hand side, first third vertically
