@@ -3,7 +3,7 @@ import { RouterOutlet } from '@angular/router';
 import { ButtonComponent, CardComponent } from './components/widgets';
 import { FontawesomeService } from './services';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { AboutMeComponent, CarouselComponent, CarouselItem, ExperienceComponent, PresentationComponent } from './sections';
+import { AboutMeComponent, CarouselComponent, CarouselItem, ExperienceComponent, PresentationComponent, ProjectsComponent } from './sections';
 import { NgClass, NgTemplateOutlet } from '@angular/common';
 import { LanguageSelectorComponent } from './components/shared';
 import { NavbarComponent } from './components/core';
@@ -11,7 +11,7 @@ import { NavbarComponent } from './components/core';
 const directives: any = [NgTemplateOutlet, NgClass];
 const modules: any = [TranslateModule];
 const components: any = [ButtonComponent, CardComponent, LanguageSelectorComponent, NavbarComponent];
-const sections: any = [CarouselComponent, PresentationComponent, ExperienceComponent, AboutMeComponent];
+const sections: any = [PresentationComponent, CarouselComponent, ExperienceComponent, ProjectsComponent, AboutMeComponent];
 
 @Component({
   selector: 'app-root',

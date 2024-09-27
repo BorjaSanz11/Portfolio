@@ -69,6 +69,32 @@
         },
         "visitWebsite": "Visitar web"
     },
+    "projects": {
+        "vigia": {
+            "title": "VIGÍA",
+            "subtitle": "Validación, Intercambio y Gestión de Información de Actividades logísticas y empresariales",
+            "text": [
+                "VIGIA es una innovadora plataforma basada en blockchain diseñada para agilizar, validar y gestionar la documentación de las actividades logísticas y empresariales dentro del sector portuario. Desarrollada utilizando la versátil pila MEAN (MongoDB, Express.js, Angular y Node.js) y mejorada por Hyperledger Fabric, esta plataforma proporciona una solución segura y descentralizada para gestionar los complejos requisitos de acceso en puertos e instalaciones logísticas.",
+                "Los logros clave del proyecto incluyen la integración de la validación de datos en tiempo real a través de API externas (como la base de datos nacional REAT) y el aprovechamiento de RPA (Robotic Process Automation) para automatizar el procesamiento de documentos, lo que reduce significativamente los gastos administrativos.",
+                "Este proyecto no solo demuestra mi experiencia en tecnologías de desarrollo web modernas, sino también su capacidad para ofrecer soluciones escalables, seguras y centradas en el usuario para desafíos logísticos complejos."
+            ]
+        },
+        "bolsa": {
+            "title": "Bolsa de cargas",
+            "text": [
+                "La bolsa de cargas es una solución digital única diseñada para optimizar los traslados de contenedores entre instalaciones logísticas. Desarrollada utilizando el stack MEAN (MongoDB, Express.js, Angular, Node.js). Cuenta con una continua integración y despliegue facilitando atender la demanda cambiante del sector. La plataforma agiliza las operaciones de las empresas de logística, permitiendo a los transportistas ver y reservar los traslados disponibles en tiempo real, directamente desde cualquier dispositivo.",
+                "Los principales logros incluyen la implementación de un diseño web responsivo tanto para los administradores que gestionan dentro de una oficina como para los usuarios móviles (conductores), una interfaz de usuario intuitiva y un sólido sistema de control de acceso basado en roles para garantizar la integridad de los datos. Además, la aplicación integra notificaciones automáticas, lo que reduce los esfuerzos de coordinación manual, y contribuye a la sostenibilidad medioambiental al minimizar los desplazamientos de vehículos sin carga dentro de las instalaciones portuarias. Este proyecto pone de manifiesto mi capacidad para desarrollar soluciones centradas en el usuario y eficientes para el sector logístico."
+            ]
+        },
+        "seamless": {
+            "title": "SEAMLESS",
+            "subtitle": "Seguro, eficiente y autónomo: biblioteca multimodal de soluciones europeas para el transporte marítimo de corta distancia e interior",
+            "text": [
+                "ModalNET, parte del proyecto europeo SEAMLESS, es una plataforma revolucionaria para gestionar de forma segura y eficiente la logística multimodal en el transporte marítimo y fluvial de corta distancia. La plataforma implementa funciones clave como  la gestión de servicios de buque, la planificación de itinerarios de mercancías, la gestión de bookings (envíos), el seguimiento de eventos y la automatización de la admisión y entrega de mercancías.",
+                "La plataforma se caracteriza por su arquitectura segura y su capacidad para integrar en tiempo real múltiples modos de transporte, optimizando operaciones portuarias y mejorando la trazabilidad de las mercancías. Este proyecto refleja mi experiencia en el desarrollo de soluciones avanzadas y adaptables a las complejidades de la cadena logística europea."
+            ]
+        }
+    },
     "aboutMe": {
         "text": [
             "¡Hola! Soy Borja, desarrollador web full stack apasionado por la innovación y la transformación digital.",

@@ -1,0 +1,8 @@
+<div class="w-100 p-4">
+    @for (card of cards; track $index) {
+        <div class="my-3">
+            <app-card [buttons]="card.buttons" [cardClass]="card.cardClass" [cardStyle]="card.cardStyle" [subtitle]="card.subtitle" [text]="card.text"
+                [title]="card.title" [media]="card.media"></app-card>
+        </div>
+    }
+</div>

@@ -21,10 +21,6 @@ export class ButtonComponent {
    */
   @Input() label: string = '';
   /**
-   * Text to show in the popover when hovering over the button
-   */
-  @Input() toolTip?: string = '';
-  /**
    * Styling classes for the button
    */
   @Input() buttonClass?: string = '';

@@ -1,0 +1,14 @@
+<div class="wrapper">
+    <a [href]="link ?? ''" target="_blank" rel="noopener noreferrer">
+        <li class="icon {{classList ?? ''}}">
+            <span class="tooltip {{classList ?? ''}}">{{ (tooltip ?? '') | translate }}</span>
+            <span>
+                @if (!!icon) {
+                    <i [class]="icon"></i>
+                } @else {
+                    <img class="img-fluid" [src]="image" alt="{{ (tooltip ?? '') | translate }}" style="width: 100%; height: auto;">
+                }
+            </span>
+        </li>
+    </a>
+</div>

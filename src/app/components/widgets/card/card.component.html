@@ -1,20 +1,69 @@
-<div [ngClass]="['card', cardClass]" [ngStyle]="cardStyle">
-    @if (!!mediaSourcePath) {
-        <div class="card-header d-flex justify-content-center">
-            <img [class]="imageClass" [style]="imageStyle" [src]="mediaSourcePath">
+<div [ngClass]="['card w-100 overflow-hidden', cardClass ?? '']" [ngStyle]="cardStyle ?? {}">
+    <div class="row g-0">
+        @if (!!media) {
+        <div #mediaContainer
+            class="col-md-4 d-flex justify-content-center {{ media.type.includes('image') ? 'border' : '' }}">
+            <div class="ratio ratio-16x9">
+                @switch (media.type) {
+                    @case ('image') {
+                        <div class="d-flex align-items-center justify-content-center p-4">
+                            <img [ngClass]="[media.classList ?? '', 'img-fluid']" [src]="media.path ?? ''" [alt]="media.altText" style="width: 100%; height: auto;">
+                        </div>
+                    }
+                    @case ('video') {
+                        <youtube-player [videoId]="media.path" [width]="mediaContainerSize.width" [height]="mediaContainerSize.height"></youtube-player>
+                    }
+                }
+            </div>
         </div>
-    }
-    <div class="card-body">
-        <h5 class="card-title">{{title}}</h5>
-        <h6 class="card-subtitle mb-2 text-body-secondary">{{subtitle}}</h6>
-        <p class="card-text">{{text}}</p>
-        @for (button of buttons; track $index) {
-        <app-button [label]="button.label ?? ''" [toolTip]="button.toolTip ?? ''"
-            [buttonClass]="button.buttonClass ?? ''" [buttonStyle]="button.buttonStyle ?? ''"
-            [hoverClass]="button.hoverClass ?? ''" [icon]="button.icon ?? ''"
-            [imageSourcePath]="button.imageSourcePath ?? ''" [imageClass]="button.imageClass ?? ''"
-            [gradientColors]="button.gradientColors ?? ''" (click)="button.click?.emit($event)">
-        </app-button>
         }
+        <div [ngClass]="!!media?.path ? { 'col-md-8': true } : { 'col-md-12': true }">
+            <div class="card-body" [ngStyle]="{ 'max-height': mediaContainerSize.height }">
+                <div #headingContainer>
+                    <h4 class="card-title p-2 text-moccasin">{{ (title ?? '') | translate }}</h4>
+                    @if (!!subtitle) {
+                        <h6 class="card-subtitle p-2 text-body-secondary">{{ subtitle | translate }}</h6>
+                    }
+                </div>
+                <div #textContainer
+                    class="card-text mt-2 px-2 text-wrap"
+                    [ngStyle]="{ 'max-height': mediaContainerSize.height - headingContainerSize.height - techsContainerSize.height - 1, overflow: 'hidden',
+                        '-webkit-line-clamp': lineNumber, 'text-overflow': 'ellipsis', '-webkit-box-orient': 'vertical', display: '-webkit-box' }">
+                    @if (((text ?? '') | translate); as parts) {
+                        @if (parts | typeof:'string') {
+                            <p class="py-1">{{ parts }}</p>
+                        } @else {
+                            @for (textPart of ((text ?? '') | translate); track $index) {
+                            <p class="pt-1">{{ textPart }}</p>
+                            }
+                        }
+                    }
+                </div>
+                <div #techsContainer
+                    class="w-100 d-flex flex-row flex-wrap align-items-center justify-content-end pe-5">
+                    @for (button of buttons; track $index) {
+                        <div style="width: 40px; height: auto;">
+                            <ng-container *ngTemplateOutlet="Button; context: { button: button }"></ng-container>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
     </div>
 </div>
+<!-- Templates definition -->
+<ng-template #Button let-button="button">
+    @if (button?.label || button?.imageSourcePath || button?.gradientColors) {
+    <app-button [label]="button.label ?? ''" [buttonClass]="button.buttonClass ?? ''"
+        [buttonStyle]="button.buttonStyle ?? ''" [hoverClass]="button.hoverClass ?? ''" [icon]="button.icon ?? ''"
+        [imageSourcePath]="button.imageSourcePath ?? ''" [imageClass]="button.imageClass ?? ''"
+        [gradientColors]="button.gradientColors ?? ''" (click)="button.click?.emit($event)">
+    </app-button>
+    } @else {
+    <ng-container *ngTemplateOutlet="CircularButton; context: { button: button }"></ng-container>
+    }
+</ng-template>
+<ng-template #CircularButton let-button="button">
+    <app-circular-button [link]="button.link" [classList]="button.classList" [icon]="button.icon"
+        [tooltip]="button.tooltip" [image]="button.image"></app-circular-button>
+</ng-template>
