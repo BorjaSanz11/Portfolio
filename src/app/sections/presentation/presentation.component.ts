@@ -1,5 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, Renderer2, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, NgZone, OnDestroy, OnInit, Renderer2, ViewChild } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { CountUpDirective } from '../../directives';
 import { ButtonComponent, CircularButtonComponent } from '../../components/widgets';
@@ -9,8 +9,10 @@ const directives: any = [NgTemplateOutlet, CountUpDirective];
 const components: any = [ButtonComponent, CircularButtonComponent];
 
 const dataFigures: Array<{ highlight?: number; unit?: string; description?: string; }> = [
-  { highlight: 3, description: 'presentation.yearsOfExperience' }, { highlight: 5, description: 'presentation.technologiesMastered' },
-  { highlight: 4, description: 'presentation.applicationsDeveloped' }, { highlight: 100, unit: '%', description: 'presentation.customerSatisfaction' },
+  { highlight: 3, description: 'presentation.yearsOfExperience' },
+  { highlight: 5, description: 'presentation.technologiesMastered' },
+  { highlight: 4, description: 'presentation.applicationsDeveloped' },
+  { highlight: 100, unit: '%', description: 'presentation.customerSatisfaction' },
 ];
 
 const socials: Array<CircularButtonComponent> = [
@@ -36,22 +38,30 @@ export class PresentationComponent implements OnInit, AfterViewInit, OnDestroy {
   dataFigures: Array<{ highlight?: number; unit?: string; description?: string; }> = dataFigures;
   socials: Array<CircularButtonComponent> = socials;
 
-  constructor(private renderer: Renderer2) { this.screenWidth = window.innerWidth; }
+  constructor(private renderer: Renderer2, private ngZone: NgZone) { this.screenWidth = window.innerWidth; }
 
   ngOnInit(): void { window.addEventListener('resize', this.onResize.bind(this)); }
 
   ngAfterViewInit(): void {
-    // Ensure the bubbles are positioned after the image is fully loaded
-    this.bgImage.nativeElement.onload = (): void => this.onResize();
-    // In case the image is cached and doesn't trigger the load event
-    if (this.bgImage.nativeElement.complete) { this.onResize(); }
+    this.bgImage.nativeElement.onload = (): void => {
+      this.ngZone.runOutsideAngular(() => {
+        setTimeout(() => this.onResize(), 0);
+      });
+    };
+    if (this.bgImage.nativeElement.complete) {
+      this.ngZone.runOutsideAngular(() => {
+        setTimeout(() => this.onResize(), 0);
+      });
+    }
   }
 
   ngOnDestroy(): void { window.removeEventListener('resize', this.onResize); }
 
   onResize(): void {
-    this.screenWidth = window.innerWidth;
-    this.updateSpeechBubblePositions();
+    this.ngZone.runOutsideAngular(() => {
+      this.screenWidth = window.innerWidth;
+      this.updateSpeechBubblePositions();
+    });
   }
 
   updateSpeechBubblePositions(): void {
@@ -82,9 +92,8 @@ export class PresentationComponent implements OnInit, AfterViewInit, OnDestroy {
     }
   }
 
-  downloadCV() {
+  downloadCV(): void {
     const assetPath: string = `assets/files/CV_2024_FullStack_${localStorage.getItem('lang')?.toUpperCase() ?? 'EN'}.pdf`;
     window.open(assetPath, '_blank');
   }
-
 }
