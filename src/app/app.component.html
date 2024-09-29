@@ -1,12 +1,11 @@
 <header>
-    <app-navbar></app-navbar>
+    <app-navbar #navbar></app-navbar>
 </header>
 <main data-bs-spy="scroll" data-bs-target="#header-navbar" data-bs-smooth-scroll="true" tabindex="0">
     <!-- Section: presentation -->
-    <section id="presentation" class="py-4">
+    <section id="presentation" [ngStyle]="{ 'padding-top': navbarHeight + 10 + 'px' }">
         <app-presentation class="position-relative"></app-presentation>
     </section>
-    <!-- TODO: parallax effect? -->
     <!-- End of presentation section -->
     <!-- Section: expertise -->
     <section id="skills" class="py-4 bg-white border-top">
@@ -68,7 +67,9 @@
     </section>
     <!-- End of about me section -->
 </main>
-<footer></footer>
+<footer>
+    <app-footer></app-footer>
+</footer>
 <!-- Templates definition -->
 <ng-template #logoInfo let-items="items">
     <div class="border-top mt-4 pt-3 px-4">

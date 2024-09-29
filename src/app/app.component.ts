@@ -1,16 +1,16 @@
-import { Component } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, ViewChild } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { ButtonComponent, CardComponent } from './components/widgets';
 import { FontawesomeService } from './services';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { AboutMeComponent, CarouselComponent, CarouselItem, ExperienceComponent, PresentationComponent, ProjectsComponent } from './sections';
-import { NgClass, NgTemplateOutlet } from '@angular/common';
+import { NgClass, NgStyle, NgTemplateOutlet } from '@angular/common';
 import { LanguageSelectorComponent } from './components/shared';
-import { NavbarComponent } from './components/core';
+import { FooterComponent, NavbarComponent } from './components/core';
 
-const directives: any = [NgTemplateOutlet, NgClass];
+const directives: any = [NgTemplateOutlet, NgClass, NgStyle];
 const modules: any = [TranslateModule];
-const components: any = [ButtonComponent, CardComponent, LanguageSelectorComponent, NavbarComponent];
+const components: any = [ButtonComponent, CardComponent, LanguageSelectorComponent, NavbarComponent, FooterComponent];
 const sections: any = [PresentationComponent, CarouselComponent, ExperienceComponent, ProjectsComponent, AboutMeComponent];
 
 @Component({
@@ -20,9 +20,12 @@ const sections: any = [PresentationComponent, CarouselComponent, ExperienceCompo
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })
-export class AppComponent {
+export class AppComponent implements AfterViewInit {
+  
+  @ViewChild('navbar') navbar!: ElementRef;
 
   hideLogoUsageInfo: boolean = true;
+  navbarHeight: number = 30;
 
   expertiseCarouselItems: Array<CarouselItem> = [
     {
@@ -86,7 +89,13 @@ export class AppComponent {
 
   constructor(
     public translateService: TranslateService,
-    private fontawesomeService: FontawesomeService,
+    private fontawesomeService: FontawesomeService, // It allows to use font awesome across the web (do not remove)
   ) { }
+
+  ngAfterViewInit(): void {
+    if (this.navbar?.nativeElement) {
+      this.navbarHeight = this.navbar.nativeElement.offsetHeight;
+    }
+  }
 
 }

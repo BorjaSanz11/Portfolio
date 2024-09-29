@@ -1,0 +1,33 @@
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { TranslateModule } from '@ngx-translate/core';
+import { CircularButtonComponent } from '../../widgets';
+
+const modules: any = [TranslateModule];
+const components: any = [CircularButtonComponent];
+
+const socials: Array<CircularButtonComponent> = [
+  { tooltip: 'LinkedIn', icon: 'fab fa-linkedin fa-2x', classList: 'bg-offwhite text-primary border border-primary', link: 'https://www.linkedin.com/in/borjasanzgresa/' },
+  { tooltip: 'GitHub', icon: 'fab fa-github fa-2x', classList: 'bg-offwhite text-dark border border-dark', link: 'https://github.com/BorjaSanz11' },
+];
+
+@Component({
+  selector: 'app-footer',
+  standalone: true,
+  imports: [...modules, ...components],
+  templateUrl: './footer.component.html',
+  styleUrl: './footer.component.scss'
+})
+export class FooterComponent implements OnInit, OnDestroy {
+
+  socials: Array<CircularButtonComponent> = socials;
+  screenWidth: number = 0;
+
+  constructor() { this.screenWidth = window.innerWidth; }
+
+  ngOnInit(): void { window.addEventListener('resize', this.onResize.bind(this)); }
+
+  ngOnDestroy(): void { window.removeEventListener('resize', this.onResize); }
+
+  onResize(): void { this.screenWidth = window.innerWidth; }
+
+}
