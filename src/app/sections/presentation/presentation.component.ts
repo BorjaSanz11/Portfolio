@@ -1,5 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { AfterViewInit, Component, ElementRef, HostListener, Renderer2, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, Renderer2, ViewChild } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { CountUpDirective } from '../../directives';
 import { ButtonComponent, CircularButtonComponent } from '../../components/widgets';
@@ -25,7 +25,7 @@ const socials: Array<CircularButtonComponent> = [
   templateUrl: './presentation.component.html',
   styleUrl: './presentation.component.scss'
 })
-export class PresentationComponent implements AfterViewInit {
+export class PresentationComponent implements OnInit, AfterViewInit, OnDestroy {
 
   @ViewChild('bgImage') bgImage!: ElementRef<HTMLImageElement>;
   @ViewChild('speechBubble_1') speechBubble_1!: ElementRef<HTMLDivElement>;
@@ -38,15 +38,18 @@ export class PresentationComponent implements AfterViewInit {
 
   constructor(private renderer: Renderer2) { this.screenWidth = window.innerWidth; }
 
+  ngOnInit(): void { window.addEventListener('resize', this.onResize.bind(this)); }
+
   ngAfterViewInit(): void {
     // Ensure the bubbles are positioned after the image is fully loaded
-    this.bgImage.nativeElement.onload = (): void => this.updateSpeechBubblePositions();
+    this.bgImage.nativeElement.onload = (): void => this.onResize();
     // In case the image is cached and doesn't trigger the load event
-    if (this.bgImage.nativeElement.complete) { this.updateSpeechBubblePositions(); }
+    if (this.bgImage.nativeElement.complete) { this.onResize(); }
   }
 
-  @HostListener('window:resize', ['$event'])
-  onResize(event: Event) {
+  ngOnDestroy(): void { window.removeEventListener('resize', this.onResize); }
+
+  onResize(): void {
     this.screenWidth = window.innerWidth;
     this.updateSpeechBubblePositions();
   }
@@ -58,7 +61,7 @@ export class PresentationComponent implements AfterViewInit {
       // Bubble 1 - Left-hand side, first third vertically
       const bubble1Position = {
         top: `${imageRect.top + (imageRect.height / 3) * 0.8 - (this.speechBubble_1.nativeElement.offsetHeight / 2)}px`,
-        left: `${imageRect.left - (this.speechBubble_1.nativeElement.offsetWidth / 2.25)}px`,
+        left: `${imageRect.left - (this.speechBubble_1.nativeElement.offsetWidth / 2)}px`,
       };
       // Bubble 2 - Right-hand side, second third vertically
       const bubble2Position = {
@@ -67,7 +70,7 @@ export class PresentationComponent implements AfterViewInit {
       };
       // Bubble 3 - Left-hand side, third third vertically
       const bubble3Position = {
-        top: `${imageRect.top + ((imageRect.height / 3) * 2.2) - this.speechBubble_3.nativeElement.offsetHeight / 2}px`,
+        top: `${imageRect.top + ((imageRect.height / 3) * 1.8) - this.speechBubble_3.nativeElement.offsetHeight / 2}px`,
         left: `${imageRect.left - (this.speechBubble_3.nativeElement.offsetWidth / 2.5)}px`,
       };
       this.renderer.setStyle(this.speechBubble_1.nativeElement, 'top', bubble1Position.top);
@@ -83,5 +86,5 @@ export class PresentationComponent implements AfterViewInit {
     const assetPath: string = `assets/files/CV_2024_FullStack_${localStorage.getItem('lang')?.toUpperCase() ?? 'EN'}.pdf`;
     window.open(assetPath, '_blank');
   }
-  
+
 }
