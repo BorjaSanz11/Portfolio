@@ -1,8 +1,16 @@
-<div [ngClass]="['card w-100 overflow-hidden', cardClass ?? '']" [ngStyle]="cardStyle ?? {}">
+<div [ngClass]="['card w-100 overflow-hidden border-moccasin', cardClass ?? '']" [ngStyle]="cardStyle ?? {}">
     <div class="row g-0">
+        <div class="card-header p-2 bg-card-header">
+            @if (!!title) {
+                <h4 class="card-title py-1">{{ title | translate }}</h4>
+            }
+            @if (!!subtitle) {
+                <h6 class="card-subtitle text-body-secondary py-1">{{ subtitle | translate }}</h6>
+            }
+        </div>
         @if (!!media) {
         <div #mediaContainer
-            class="col-md-4 d-flex justify-content-center {{ media.type.includes('image') ? 'border' : '' }}">
+            class="col-md-4 d-flex justify-content-center align-items-center">
             <div class="ratio ratio-16x9">
                 @switch (media.type) {
                     @case ('image') {
@@ -11,43 +19,48 @@
                         </div>
                     }
                     @case ('video') {
-                        <youtube-player [videoId]="media.path" [width]="mediaContainerSize.width" [height]="mediaContainerSize.height"></youtube-player>
+                        <youtube-player [disablePlaceholder]="true" [videoId]="media.path" [width]="mediaContainerSize.width" [height]="mediaContainerSize.height"></youtube-player>
                     }
                 }
             </div>
         </div>
         }
-        <div [ngClass]="!!media?.path ? { 'col-md-8': true } : { 'col-md-12': true }">
-            <div class="card-body" [ngStyle]="{ 'max-height': mediaContainerSize.height }">
-                <div #headingContainer>
-                    <h4 class="card-title p-2 text-moccasin">{{ (title ?? '') | translate }}</h4>
-                    @if (!!subtitle) {
-                        <h6 class="card-subtitle p-2 text-body-secondary">{{ subtitle | translate }}</h6>
-                    }
-                </div>
-                <div #textContainer
-                    class="card-text mt-2 px-2 text-wrap"
-                    [ngStyle]="{ 'max-height': mediaContainerSize.height - headingContainerSize.height - techsContainerSize.height - 1, overflow: 'hidden',
-                        '-webkit-line-clamp': lineNumber, 'text-overflow': 'ellipsis', '-webkit-box-orient': 'vertical', display: '-webkit-box' }">
-                    @if (((text ?? '') | translate); as parts) {
-                        @if (parts | typeof:'string') {
-                            <p class="py-1">{{ parts }}</p>
-                        } @else {
-                            @for (textPart of ((text ?? '') | translate); track $index) {
-                            <p class="pt-1">{{ textPart }}</p>
-                            }
+        <div [ngClass]="!!media?.path ? { 'col-md-8': true } : { 'col-md-12': true }" class="card-body border-moccasin border-end-0 border-top-0 border-bottom-0">               
+            <p class="card-text text-wrap text-break" [ngStyle]="showMoreText ? {} : {
+                'max-height': mediaContainerSize.height - 32, overflow: 'hidden',
+                '-webkit-line-clamp': lineNumber, 'text-overflow': 'ellipsis', '-webkit-box-orient': 'vertical', display: '-webkit-box',
+            }">
+                @if (((text ?? '') | translate); as parts) {
+                    @if (parts | typeof:'string') {
+                        {{ parts }}
+                    } @else {
+                        @for (textPart of ((text ?? '') | translate); track $index) {
+                            {{ textPart }}<br />
                         }
                     }
-                </div>
-                <div #techsContainer
-                    class="w-100 d-flex flex-row flex-wrap align-items-center justify-content-end pe-5">
-                    @for (button of buttons; track $index) {
-                        <div style="width: 40px; height: auto;">
+                }
+            </p>
+        </div>
+        <div #techsContainer
+                    class="card-footer bg-card-footer w-100 d-flex flex-row flex-wrap align-items-center p-2">                    
+                    <div class="p-2">
+                        @for (button of buttons; track $index) {
                             <ng-container *ngTemplateOutlet="Button; context: { button: button }"></ng-container>
-                        </div>
-                    }
-                </div>
-            </div>
+                        }
+                    </div>
+                    <div class="flex-grow-1 d-flex justify-content-end p-2">
+                        @if (showMoreText) {
+                            <app-button label="projects.showLess"
+                                gradientColors="#f0e68c, #faf5e9, #ffe4b5" buttonClass="border border-dark rounded-pill"
+                                icon="fa-solid fa-chevron-up"
+                                (click)="showMoreText = !showMoreText; $event.stopPropagation()"></app-button>
+                        } @else {
+                            <app-button label="projects.showMore"                            
+                                gradientColors="#f0e68c, #faf5e9, #ffe4b5" buttonClass="border border-dark rounded-pill"
+                                icon="fa-solid fa-chevron-down fa-bounce"
+                                (click)="showMoreText = !showMoreText; $event.stopPropagation()"></app-button>
+                        }
+                    </div>
         </div>
     </div>
 </div>

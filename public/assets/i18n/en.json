@@ -76,7 +76,7 @@
             "text": [
                 "VIGIA is an innovative blockchain-based platform designed to streamline, validate, and manage documentation for logistic and business activities within the port sector. Developed using the versatile MEAN stack (MongoDB, Express.js, Angular, and Node.js) and enhanced by Hyperledger Fabric, this platform provides a secure and decentralized solution for managing complex access requirements in ports and logistics installations.",
                 "Key achievements in the project include integrating real-time data validation through external APIs (such as the national REAT database) and leveraging RPA (Robotic Process Automation) to automate document processing, significantly reducing administrative overhead.",
-                "This project not only showcases my expertise in modern web development technologies but also your ability to deliver scalable, secure, and user-focused solutions to complex logistical challenges."
+                "This project not only showcases my expertise in modern web development technologies but also my ability to deliver scalable, secure, and user-focused solutions to complex logistical challenges."
             ]
         },
         "bolsa": {
@@ -93,7 +93,9 @@
                 "ModalNET, part of the European SEAMLESS project, is a revolutionary platform for secure and efficient management of multimodal logistics in short sea and river transport. The platform implements key functions such as vessel service management, freight itinerary planning, bookings (shipment) management, event tracking and automation of freight intake and delivery.",
                 "The platform is characterized by its secure architecture and its ability to integrate multiple modes of transport in real time, optimizing port operations and improving the traceability of goods. This project reflects my experience in developing advanced and adaptable solutions to the complexities of the European logistics chain."
             ]
-        }
+        },
+        "showMore": "Show more",
+        "showLess": "Show less"
     },
     "aboutMe": {        
         "text": [

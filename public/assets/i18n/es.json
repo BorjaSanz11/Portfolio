@@ -93,7 +93,9 @@
                 "ModalNET, parte del proyecto europeo SEAMLESS, es una plataforma revolucionaria para gestionar de forma segura y eficiente la logística multimodal en el transporte marítimo y fluvial de corta distancia. La plataforma implementa funciones clave como  la gestión de servicios de buque, la planificación de itinerarios de mercancías, la gestión de bookings (envíos), el seguimiento de eventos y la automatización de la admisión y entrega de mercancías.",
                 "La plataforma se caracteriza por su arquitectura segura y su capacidad para integrar en tiempo real múltiples modos de transporte, optimizando operaciones portuarias y mejorando la trazabilidad de las mercancías. Este proyecto refleja mi experiencia en el desarrollo de soluciones avanzadas y adaptables a las complejidades de la cadena logística europea."
             ]
-        }
+        },
+        "showMore": "Mostrar más",
+        "showLess": "Mostrar menos"
     },
     "aboutMe": {
         "text": [
