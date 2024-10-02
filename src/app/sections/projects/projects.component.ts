@@ -3,7 +3,7 @@ import { CardComponent, CircularButtonComponent } from '../../components/widgets
 
 const widgets: any = [CardComponent];
 
-const techs: Array<CircularButtonComponent> = [
+const techs: Array<Partial<CircularButtonComponent>> = [
   { tooltip: 'Angular', image: 'assets/images/carousel/Angular/angular_gradient_w60.png', classList: 'bg-offwhite text-danger-emphasis border border-danger-subtle', link: 'https://angular.dev/' },
   { tooltip: 'TypeScript', image: 'assets/images/carousel/TypeScript/ts-logo-128_w60.png', classList: 'bg-offwhite text-primary border border-primary', link: 'https://www.typescriptlang.org/' },
   { tooltip: 'Node.js', image: 'assets/images/carousel/Nodejs/nodejsStackedDark_w60.png', classList: 'bg-offwhite text-success-emphasis border border-success-subtle', link: 'https://nodejs.org/' },

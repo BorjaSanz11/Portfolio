@@ -15,7 +15,7 @@ const dataFigures: Array<{ highlight?: number; unit?: string; description?: stri
   { highlight: 100, unit: '%', description: 'presentation.customerSatisfaction' },
 ];
 
-const socials: Array<CircularButtonComponent> = [
+const socials: Array<Partial<CircularButtonComponent>> = [
   { tooltip: 'LinkedIn', icon: 'fab fa-linkedin fa-2x', classList: 'bg-white text-primary', link: 'https://www.linkedin.com/in/borjasanzgresa/' },
   { tooltip: 'GitHub', icon: 'fab fa-github fa-2x', classList: 'bg-white text-dark', link: 'https://github.com/BorjaSanz11' },
 ];
@@ -36,7 +36,7 @@ export class PresentationComponent implements OnInit, AfterViewInit, OnDestroy {
 
   screenWidth: number = 0;
   dataFigures: Array<{ highlight?: number; unit?: string; description?: string; }> = dataFigures;
-  socials: Array<CircularButtonComponent> = socials;
+  socials:Array<Partial<CircularButtonComponent>> = socials;
 
   constructor(private renderer: Renderer2, private ngZone: NgZone) { this.screenWidth = window.innerWidth; }
 

@@ -5,7 +5,7 @@ import { CircularButtonComponent } from '../../widgets';
 const modules: any = [TranslateModule];
 const components: any = [CircularButtonComponent];
 
-const socials: Array<CircularButtonComponent> = [
+const socials: Array<Partial<CircularButtonComponent>> = [
   { tooltip: 'LinkedIn', icon: 'fab fa-linkedin fa-2x', classList: 'bg-offwhite text-primary border border-primary', link: 'https://www.linkedin.com/in/borjasanzgresa/' },
   { tooltip: 'GitHub', icon: 'fab fa-github fa-2x', classList: 'bg-offwhite text-dark border border-dark', link: 'https://github.com/BorjaSanz11' },
 ];
@@ -19,7 +19,7 @@ const socials: Array<CircularButtonComponent> = [
 })
 export class FooterComponent implements OnInit, OnDestroy {
 
-  socials: Array<CircularButtonComponent> = socials;
+  socials: Array<Partial<CircularButtonComponent>> = socials;
   screenWidth: number = 0;
 
   constructor() { this.screenWidth = window.innerWidth; }
@@ -29,5 +29,10 @@ export class FooterComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void { window.removeEventListener('resize', this.onResize); }
 
   onResize(): void { this.screenWidth = window.innerWidth; }
+
+  downloadCV(): void {
+    const assetPath: string = `assets/files/CV_2024_FullStack_${localStorage.getItem('lang')?.toUpperCase() ?? 'EN'}.pdf`;
+    window.open(assetPath, '_blank');
+  }
 
 }

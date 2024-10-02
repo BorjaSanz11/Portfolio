@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 
 const modules: any = [TranslateModule];
@@ -17,5 +17,7 @@ export class CircularButtonComponent {
   @Input() tooltip?: string = '';
   @Input() link?: string = '';
   @Input() classList?: string = '';
+  
+  @Output() click: EventEmitter<MouseEvent> = new EventEmitter<MouseEvent>();
 
 }

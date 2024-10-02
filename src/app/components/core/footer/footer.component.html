@@ -34,7 +34,8 @@
             @for (item of socials; track $index) {
                 <app-circular-button [link]="item.link" [classList]="item.classList" [icon]="item.icon" [tooltip]="item.tooltip" [image]="item.image"></app-circular-button>
             }
-            <app-circular-button [link]="" classList="bg-offwhite text-warning-emphasis border border-warning-subtle" icon="fa-solid fa-file fa-2x text-warning-emphasis" tooltip="presentation.downloadCV"></app-circular-button>
+            <app-circular-button classList="bg-offwhite text-warning-emphasis border border-warning-subtle" icon="fa-solid fa-file fa-2x text-warning-emphasis" tooltip="presentation.downloadCV"
+                (click)="downloadCV(); $event.stopPropagation()"></app-circular-button>
         </div>
         <div>© {{ 'author' | translate }} 2024. {{ 'rights' | translate }}.</div>
     </div>
