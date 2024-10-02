@@ -13,11 +13,11 @@
 }
 
 .slide-in {
-    animation: slide 5s linear infinite;
+    animation: slide 10s linear infinite;
 }
 
 .slide-out {
-    animation: slide 5s linear infinite reverse;
+    animation: slide 10s linear infinite reverse;
 }
 
 @keyframes slide {
