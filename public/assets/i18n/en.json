@@ -71,6 +71,14 @@
         "visitWebsite": "Visit web"
     },
     "projects": {
+        "pcs": {
+            "title": "ValenciaportPCS",
+            "subtitle": "Port Community System",
+            "text": [
+                "ValenciaportPCS is the digital platform of the Port Authority of Valencia that orchestrates the supply chain of the Port of Valencia, serving more than 1,200 companies in the port community to optimise their logistics processes.",
+                "This project consists of the modernisation and functional improvement of the Maritime Lists module, adapting it to current technological and operational needs. In addition, improvements are being made to integrate with key entities such as Customs, with the aim of streamlining the validation of goods and increasing the efficiency of the process."
+            ]
+        },
         "vigia": {
             "title": "VIGÍA",
             "subtitle": "Validation, Exchange and Information Management of logistic and business activities",

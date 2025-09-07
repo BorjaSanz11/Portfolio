@@ -19,7 +19,7 @@ const sections: any = [PresentationComponent, CarouselComponent, ExperienceCompo
   styleUrl: './app.component.scss'
 })
 export class AppComponent implements AfterViewInit {
-  
+
   @ViewChild('navbar') navbar!: ElementRef;
 
   hideLogoUsageInfo: boolean = true;
@@ -64,6 +64,12 @@ export class AppComponent implements AfterViewInit {
       label: 'Kubernetes',
       attribution: 'Kubernetes logo © The Linux Foundation, used under the terms of the CNCF Trademark Usage Guidelines.',
       licenseLink: 'https://www.linuxfoundation.org/legal/trademark-usage',
+    },
+    {
+      sourcePath: 'assets/images/carousel/Rancher/Rancher-big.png',
+      label: 'Rancher',
+      attribution: 'Rancher logo © Rancher by SUSE, used under Rancher Brand Guidelines.',
+      licenseLink: 'https://www.rancher.com/brand-guidelines'
     },
     {
       sourcePath: 'assets/images/carousel/Jenkins/Jenkins_w60.png',

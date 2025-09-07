@@ -71,6 +71,14 @@
         "visitWebsite": "Visitar web"
     },
     "projects": {
+        "pcs": {
+            "title": "ValenciaportPCS",
+            "subtitle": "Port Community System",
+            "text": [
+                "ValenciaportPCS es la plataforma digital de la Autoridad Portuaria de Valencia que orquesta la cadena de suministro del Puerto de Valencia, dando servicio a más de 1200 empresas de la comunidad portuaria para optimizar sus procesos logísticos.",
+                "El presente proyecto consiste en la modernización y mejora funcional del módulo de Listas Marítimas, adaptándolo a las necesidades tecnológicas y operativas actuales. Adicionalmente, se incorporarán mejoras de integración con entidades clave como la Aduana, con el objetivo de agilizar las validaciones sobre la mercancía y aumentar la eficiencia del proceso."
+            ]
+        },
         "vigia": {
             "title": "VIGÍA",
             "subtitle": "Validación, Intercambio y Gestión de Información de Actividades logísticas y empresariales",
