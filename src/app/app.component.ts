@@ -1,22 +1,20 @@
 import { AfterViewInit, Component, ElementRef, ViewChild } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-import { ButtonComponent, CardComponent } from './components/widgets';
+import { ButtonComponent } from './components/widgets';
 import { FontawesomeService } from './services';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { AboutMeComponent, CarouselComponent, CarouselItem, ExperienceComponent, PresentationComponent, ProjectsComponent } from './sections';
-import { NgClass, NgStyle, NgTemplateOutlet } from '@angular/common';
-import { LanguageSelectorComponent } from './components/shared';
+import { NgStyle, NgTemplateOutlet } from '@angular/common';
 import { FooterComponent, NavbarComponent } from './components/core';
 
-const directives: any = [NgTemplateOutlet, NgClass, NgStyle];
+const directives: any = [NgTemplateOutlet, NgStyle];
 const modules: any = [TranslateModule];
-const components: any = [ButtonComponent, CardComponent, LanguageSelectorComponent, NavbarComponent, FooterComponent];
+const components: any = [ButtonComponent, NavbarComponent, FooterComponent];
 const sections: any = [PresentationComponent, CarouselComponent, ExperienceComponent, ProjectsComponent, AboutMeComponent];
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, ...directives, ...modules, ...components, ...sections],
+  imports: [...directives, ...modules, ...components, ...sections],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })
@@ -85,6 +83,18 @@ export class AppComponent implements AfterViewInit {
       attribution: 'Jira logo © Atlassian, used with permission under their Trademark Guidelines.',
       licenseLink: 'https://www.atlassian.com/legal/trademark'
     },
+    {
+      sourcePath: 'assets/images/carousel/NET/MS_NET.jpg',
+      label: '.NET',
+      attribution: '.NET logo © Microsoft Corporation, used under Microsoft Trademark & Brand Guidelines.',
+      licenseLink: 'https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks'
+    },
+    {
+      sourcePath: 'assets/images/carousel/DevOps/DevOps.png',
+      label: 'Azure DevOps',
+      attribution: 'Azure DevOps logo © Microsoft Corporation, used under Microsoft Trademark & Brand Guidelines.',
+      licenseLink: 'https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks'
+    }
   ];
 
   constructor(

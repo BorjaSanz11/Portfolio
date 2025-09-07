@@ -1,11 +1,9 @@
 import { AfterViewInit, Component, ElementRef, Input, ViewChild } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
-import { CardComponent } from '../../components/widgets';
 import { NgClass } from '@angular/common';
 
 const directives: any = [NgClass];
 const modules: any = [TranslateModule];
-const widgets: any = [CardComponent];
 
 export interface CarouselItem {
   sourcePath: string;
@@ -17,7 +15,7 @@ export interface CarouselItem {
 @Component({
   selector: 'app-carousel',
   standalone: true,
-  imports: [...modules, ...widgets, ...directives],
+  imports: [...modules, ...directives],
   templateUrl: './carousel.component.html',
   styleUrl: './carousel.component.scss'
 })
