@@ -9,9 +9,9 @@ const directives: any = [NgTemplateOutlet, CountUpDirective];
 const components: any = [ButtonComponent, CircularButtonComponent];
 
 const dataFigures: Array<{ highlight?: number; unit?: string; description?: string; }> = [
-  { highlight: 3, description: 'presentation.yearsOfExperience' },
+  { highlight: 4, description: 'presentation.yearsOfExperience' },
   { highlight: 5, description: 'presentation.technologiesMastered' },
-  { highlight: 4, description: 'presentation.applicationsDeveloped' },
+  { highlight: 6, description: 'presentation.applicationsDeveloped' },
   { highlight: 100, unit: '%', description: 'presentation.customerSatisfaction' },
 ];
 
