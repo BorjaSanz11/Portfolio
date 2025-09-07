@@ -41,9 +41,9 @@
             "subtitle": "Fundación Valenciaport",
             "time": "11/2021 - presente",
             "text": [
-                "Desarrollé y ejecuté 3 aplicaciones web escalables con MEAN stack, logrando alta satisfacción del cliente y firmando 3 acuerdos para una app de gestión de contenedores en 2025.",
-                "Automaticé despliegues con Rancher, Kubernetes y Jenkins, reduciendo tiempos y errores. Contribuí a aplicaciones con tecnologías como PrimeNG y Blockchain.",
-                "Gestioné proyectos de innovación en el sector logístico-portuario, asegurando el 75% de financiación para un proyecto de €297.857 y logrando un 100% de satisfacción del Comité de Innovación del Clúster de Valenciaport."
+                "Contribuyo al desarrollo y evolución del Port Community System (ValenciaportPCS), la plataforma tecnológica central que gestiona la operativa logística de más de 1.200 empresas del sector, utilizando un stack tecnológico basado en .NET, Angular y MongoDB bajo metodologías DevOps para la integración y el despliegue continuo (CI/CD).",
+                "Optimicé el proceso de sincronización de datos para empresas de transporte en la plataforma VIGÍA, eliminando el 100% de la entrada manual de cientos de registros, mediante la integración de la API del Registro de Empresas y Actividades de Transporte (REAT) del Ministerio de Transportes.",
+                "Desarrollé 5 aplicaciones web escalables con el stack MEAN, utilizando TypeScript y Bootstrap, diseñando arquitecturas escalables que incluían desde módulos de Blockchain hasta integraciones complejas mediante APIs con plataformas clave del sector como el Port Community System (PCS), logrando alta satisfacción de clientes."
             ]
         },
         "upv": {
@@ -108,10 +108,10 @@
     },
     "aboutMe": {
         "text": [
-            "¡Hola! Soy Borja, desarrollador web full stack apasionado por la innovación y la transformación digital.",
-            "Soy de Valencia, España, y cuento con más de tres años de experiencia desarrollando aplicaciones web dinámicas, adaptables y escalables usando el stack MEAN. Mi enfoque es entregar código de alta calidad y mantenible que cumpla tanto con los objetivos de negocio como con las expectativas de los usuarios.",
-            "Mi carrera en el desarrollo web nació de un amor por la resolución de problemas y la capacidad de la tecnología para hacer que los procesos complejos sean más eficientes. He trabajado en varios proyectos de gran impacto, como liderar el desarrollo de una plataforma basada en blockchain para agilizar la logística del clúster del puerto de Valencia. Estas experiencias me han dado una base sólida en la arquitectura de soluciones que no sólo son innovadoras, sino también escalables y fiables. Me gusta estar al tanto de las últimas tecnologías, ya que me comprometo a aprender continuamente.",
-            "Más allá de la programación, me apasiona explorar las últimas tendencias tecnológicas y, el mundo del deporte y la nutrición, equilibrando mi inquietud por el mundo digital con mantenerme activo al aire libre. ¡Siempre estoy ansioso por colaborar en nuevos proyectos que me desafíen a aprender y crecer!"
+            "¡Hola! Soy Borja, Desarrollador Web Full Stack con una gran vocación por la transformación digital. Me dedico a convertir desafíos operativos complejos en soluciones tecnológicas intuitivas y eficientes, buscando siempre un impacto real y positivo en el día a día de las personas.",
+            "Mi enfoque como desarrollador nace de una curiosidad innata por la resolución de problemas. Disfruto profundizando en los detalles de cada reto para comprenderlo a fondo y diseñar la solución más acertada y sostenible. Creo firmemente que la mejor tecnología es la que se construye con una comunicación clara, un espíritu colaborativo y un compromiso constante con el aprendizaje.",
+            "Esta pasión por el desarrollo me impulsa a mantenerme actualizado, explorando continuamente nuevas áreas como la Experiencia de Usuario (UX) y la Ciberseguridad. He complementado mi perfil técnico con un Máster en Gestión Portuaria, lo que me permite tener una visión completa del sector y conectar la tecnología con la estrategia de negocio para crear herramientas que realmente aporten valor.",
+            "Fuera del código, me encontrarás explorando el mundo del deporte y la nutrición. Si crees que podemos colaborar en un proyecto innovador o simplemente quieres conectar, estaré encantado de conversar."
         ]
     }
 }

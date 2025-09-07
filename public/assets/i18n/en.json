@@ -40,10 +40,10 @@
             "title": "Full-stack web developer",
             "subtitle": "Valenciaport foundation",
             "time": "11/2021 - present",
-            "text": [                
-                "Developed and executed 3 scalable web applications using MEAN stack, achieving high customer satisfaction and securing 3 agreements for a container storage app by 2025.",
-                "Automated deployments with Rancher, Kubernetes, and Jenkins, reducing release time and bugs. Contributed to multiple applications using PrimeNG and Blockchain.",
-                "Led logistics-port innovation projects, securing 75% of funding for a €297,857 project and achieving 100% satisfaction from the Valenciaport Cluster, ensuring project continuity."
+            "text": [
+                "Contributing to the development and evolution of the Port Community System (ValenciaportPCS), the central technology platform that manages the logistics operations of more than 1,200 companies in the sector, using a technology stack based on .NET, Angular and MongoDB under DevOps methodologies for integration and continuous deployment (CI/CD).",
+                "I optimised the data synchronisation process for transport companies on the VIGÍA platform, eliminating 100% of the manual entry of hundreds of records by integrating the Register of Transport Companies and Activities (REAT) API of the Ministry of Transport.",
+                "Developed 5 scalable web applications using MEAN stack, TypeScript and Bootstrap, designing scalable architectures including Blockchain modules or complex API integrations with key industry platforms such as the Port Community System (PCS), achieving high customer satisfaction and system stability."
             ]
         },
         "upv": {
@@ -67,7 +67,7 @@
             "subtitle": "",
             "time": "2016 - 2019",
             "text": "I helped high school students improve in key subjects through personalized classes. I helped 5 students achieve their academic goals, adapting the teaching to their needs and preparing them effectively for exams."
-        },        
+        },
         "visitWebsite": "Visit web"
     },
     "projects": {
@@ -106,12 +106,12 @@
         "showMore": "Show more",
         "showLess": "Show less"
     },
-    "aboutMe": {        
+    "aboutMe": {
         "text": [
-            "Hi there! I'm Borja, a Full-Stack Web Developer with a passion for innovation and digital transformation.",
-            "I’m based in Valencia, Spain, with over three years of hands-on experience building dynamic, responsive, and scalable web applications using the MEAN stack. My focus is on delivering high-quality, maintainable code that meets both business goals and user expectations.",
-            "My journey into web development was born out of a love for problem-solving and technology's ability to make complex processes more efficient. I've worked on several impactful projects, such as leading the development of a blockchain-based platform to streamline logistics for the Valenciaport Cluster. These experiences have given me a strong foundation in architecting solutions that are not only innovative but also scalable and reliable. I like to stay on top of the latest technologies as I'm commited to continuously learn.",
-            "Beyond coding, I’m passionate about exploring the latest tech trends, fitness, and nutrition, balancing my love for the digital world with staying active outdoors. I’m always eager to collaborate on new projects that challenge me to learn and grow!"            
+            "Hello! I'm Borja, a Full Stack Web Developer with a strong passion for digital transformation. I am dedicated to turning complex operational challenges into intuitive and efficient technological solutions, always seeking to have a real and positive impact on people's daily lives.",
+            "My approach as a developer stems from an innate curiosity for problem solving. I enjoy delving into the details of each challenge to understand it thoroughly and design the most appropriate and sustainable solution. I firmly believe that the best technology is built on clear communication, a collaborative spirit, and a constant commitment to learning.",
+            "This passion for development drives me to stay up to date, continually exploring new areas such as User Experience (UX) and Cybersecurity. I complemented my technical profile with a Master's Degree in Port Management, which gives me a comprehensive view of the sector and allows me to connect technology with business strategy to create tools that truly add value.",
+            "Outside of coding, you will find me exploring the world of sports and nutrition. If you think we can collaborate on an innovative project or simply want to connect, I would be delighted to chat."
         ]
     }
 }
