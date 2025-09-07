@@ -1,42 +1,12 @@
-<div class="position-relative" style="min-height: 200px;">
-    <!-- Background -->
-    <div class="position-absolute w-100 z-n1" style="bottom: 0; left: 0">
-        <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
-            width="100%" height="auto"
-            [attr.viewBox]="(screenWidth >= 992) ? '0 700 1600 200' : (screenWidth >= 768) ? '0 700 1600 300' : '0 600 1600 800'">
-            <defs>
-                <path id="wave" fill="#ffffff"
-                    d="M-363.852,502.589c0,0,236.988-41.997,505.475,0
-                        s371.981,38.998,575.971,0s293.985-39.278,505.474,5.859s493.475,48.368,716.963-4.995v560.106H-363.852V502.589z" />
-            </defs>
-            <g>
-                <use xlink:href="#wave" fill="#faf5e9" opacity=".4">
-                    <animateTransform attributeName="transform" attributeType="XML" type="translate" dur="8s"
-                        calcMode="spline" values="270 230; -334 180; 270 230" keyTimes="0; .5; 1"
-                        keySplines="0.42, 0, 0.58, 1.0;0.42, 0, 0.58, 1.0" repeatCount="indefinite" />
-                </use>
-                <use xlink:href="#wave" fill="#ffe4b5" opacity=".6">
-                    <animateTransform attributeName="transform" attributeType="XML" type="translate" dur="6s"
-                        calcMode="spline" values="-270 230;243 220;-270 230" keyTimes="0; .6; 1"
-                        keySplines="0.42, 0, 0.58, 1.0;0.42, 0, 0.58, 1.0" repeatCount="indefinite" />
-                </use>
-                <use xlink:href="#wave" fill="#ffffff" opacity=".9">
-                    <animateTransform attributeName="transform" attributeType="XML" type="translate" dur="4s"
-                        calcMode="spline" values="0 230;-140 200;0 230" keyTimes="0; .4; 1"
-                        keySplines="0.42, 0, 0.58, 1.0;0.42, 0, 0.58, 1.0" repeatCount="indefinite" />
-                </use>
-            </g>
-        </svg>
-    </div>
-    <!-- Forground -->
-    <div #foregroundContainer class="position-absolute w-100 p-2 z-3 d-flex align-items-center justify-content-around" style="bottom: 10%;">
-        <div>
-            @for (item of socials; track $index) {
-                <app-circular-button [link]="item.link" [classList]="item.classList" [icon]="item.icon" [tooltip]="item.tooltip" [image]="item.image"></app-circular-button>
-            }
-            <app-circular-button classList="bg-offwhite text-warning-emphasis border border-warning-subtle" icon="fa-solid fa-file fa-2x text-warning-emphasis" tooltip="presentation.downloadCV"
-                (click)="downloadCV(); $event.stopPropagation()"></app-circular-button>
-        </div>
-        <div>© {{ 'author' | translate }} 2024. {{ 'rights' | translate }}.</div>
+<div class="bg-white border-top border-warning-subtle text-center p-1">
+    @for (item of socials; track $index) {
+    <app-circular-button [link]="item.link" [classList]="item.classList" [icon]="item.icon" [tooltip]="item.tooltip"
+        [image]="item.image"></app-circular-button>
+    }
+    <app-circular-button classList="bg-offwhite text-warning-emphasis text-center border border-warning-subtle"
+        icon="fa-solid fa-file fa-2x text-warning-emphasis" tooltip="presentation.downloadCV"
+        (click)="downloadCV(); $event.stopPropagation()"></app-circular-button>
+    <div class="text-center p-3 bg-white">
+        © {{ 'author' | translate }} {{ currentYear | date: 'yyyy' }}. {{ 'rights' | translate }}.
     </div>
 </div>

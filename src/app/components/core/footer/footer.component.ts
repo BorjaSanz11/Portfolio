@@ -1,19 +1,21 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { CircularButtonComponent } from '../../widgets';
+import { DatePipe } from '@angular/common';
 
 const modules: any = [TranslateModule];
 const components: any = [CircularButtonComponent];
+const pipes: any = [DatePipe];
 
 const socials: Array<Partial<CircularButtonComponent>> = [
-  { tooltip: 'LinkedIn', icon: 'fab fa-linkedin fa-2x', classList: 'bg-offwhite text-primary border border-primary', link: 'https://www.linkedin.com/in/borjasanzgresa/' },
-  { tooltip: 'GitHub', icon: 'fab fa-github fa-2x', classList: 'bg-offwhite text-dark border border-dark', link: 'https://github.com/BorjaSanz11' },
+  { tooltip: 'LinkedIn', icon: 'fab fa-linkedin fa-2x', classList: 'bg-offwhite text-primary border border-primary text-center', link: 'https://www.linkedin.com/in/borjasanzgresa/' },
+  { tooltip: 'GitHub', icon: 'fab fa-github fa-2x', classList: 'bg-offwhite text-dark border border-dark text-center', link: 'https://github.com/BorjaSanz11' },
 ];
 
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [...modules, ...components],
+  imports: [...modules, ...components, ...pipes],
   templateUrl: './footer.component.html',
   styleUrl: './footer.component.scss'
 })
@@ -21,6 +23,7 @@ export class FooterComponent implements OnInit, OnDestroy {
 
   socials: Array<Partial<CircularButtonComponent>> = socials;
   screenWidth: number = 0;
+  currentYear: Date = new Date();
 
   constructor() { this.screenWidth = window.innerWidth; }
 
