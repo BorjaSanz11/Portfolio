@@ -93,7 +93,7 @@ export class PresentationComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   downloadCV(): void {
-    const assetPath: string = `assets/files/CV_FullStack_${localStorage.getItem('lang')?.toUpperCase() ?? 'EN'}.pdf`;
+    const assetPath: string = `assets/files/CV_Portfolio_${localStorage.getItem('lang')?.toUpperCase() ?? 'EN'}.pdf`;
     window.open(assetPath, '_blank');
   }
 }
