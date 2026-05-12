@@ -41,7 +41,7 @@ export class ProjectsComponent {
       title: 'projects.bolsa.title', text: 'projects.bolsa.text', media: { path: 'Cw7chxYzoos', type: 'video' }, buttons: fvTechs,
     },
     {
-      title: 'projects.seamless.title', subtitle: 'projects.seamless.subtitle', text: 'projects.seamless.text', media: { type: 'image', path: 'assets/images/projects/seamless.png' }, buttons: fvTechs,
+      title: 'projects.seamless.title', subtitle: 'projects.seamless.subtitle', text: 'projects.seamless.text', media: { type: 'video', path: 'nRx_toc24nw' }, buttons: fvTechs,
     },
   ] as Array<CardComponent>;
 
