@@ -1,5 +1,5 @@
 import { NgClass, NgStyle } from '@angular/common';
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 
 const directives: any = [NgStyle, NgClass];
@@ -12,6 +12,7 @@ const modules: any = [TranslateModule];
   selector: 'app-button',
   imports: [...directives, ...modules],
   templateUrl: './button.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './button.component.scss'
 })
 export class ButtonComponent {

@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ButtonComponent } from './components/widgets';
 import { FontawesomeService } from './services';
 import { TranslateModule } from '@ngx-translate/core';
@@ -14,6 +14,7 @@ const sections: any = [PresentationComponent, CarouselComponent, ExperienceCompo
 @Component({
   selector: 'app-root',
   imports: [...directives, ...modules, ...components, ...sections],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './app.component.html'
 })
 export class AppComponent implements AfterViewInit {

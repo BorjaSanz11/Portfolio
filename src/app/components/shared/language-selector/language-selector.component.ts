@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateService, TranslateModule } from '@ngx-translate/core';
 import { ButtonComponent } from '../../widgets/button/button.component';
 
@@ -13,6 +13,7 @@ const pipes: any = [TranslateModule];
 @Component({
   selector: 'app-language-selector',
   imports: [...widgets, ...pipes],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './language-selector.component.html'
 })
 export class LanguageSelectorComponent {

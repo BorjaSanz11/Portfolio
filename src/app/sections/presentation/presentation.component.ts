@@ -1,5 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { AfterViewInit, Component, ElementRef, NgZone, OnDestroy, OnInit, Renderer2, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, NgZone, OnDestroy, OnInit, Renderer2, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { CountUpDirective } from '../../directives';
 import { ButtonComponent, CircularButtonComponent } from '../../components/widgets';
@@ -24,6 +24,7 @@ const socials: Array<Partial<CircularButtonComponent>> = [
   selector: 'app-presentation',
   imports: [...modules, ...directives, ...components],
   templateUrl: './presentation.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './presentation.component.scss'
 })
 export class PresentationComponent implements OnInit, AfterViewInit, OnDestroy {

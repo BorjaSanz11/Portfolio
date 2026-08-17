@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TimelineComponent, TimelineNode } from '../../components/shared';
 
 const components: any = [TimelineComponent];
@@ -13,6 +13,7 @@ const timelineNodes: TimelineNode[] = [
 @Component({
   selector: 'app-experience',
   imports: [...components],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './experience.component.html'
 })
 export class ExperienceComponent {

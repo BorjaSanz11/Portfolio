@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { CardComponent, CircularButtonComponent } from '../../components/widgets';
 
 const widgets: any = [CardComponent];
@@ -24,6 +24,7 @@ const pcsTechs: Array<Partial<CircularButtonComponent>> = [
 @Component({
   selector: 'app-projects',
   imports: [...widgets],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './projects.component.html'
 })
 export class ProjectsComponent {

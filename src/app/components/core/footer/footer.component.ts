@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { CircularButtonComponent } from '../../widgets';
 import { DatePipe } from '@angular/common';
@@ -15,6 +15,7 @@ const socials: Array<Partial<CircularButtonComponent>> = [
 @Component({
   selector: 'app-footer',
   imports: [...modules, ...components, ...pipes],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './footer.component.html'
 })
 export class FooterComponent implements OnInit, OnDestroy {

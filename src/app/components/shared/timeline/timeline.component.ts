@@ -1,5 +1,5 @@
 import { NgClass } from '@angular/common';
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { TypeofPipe } from '../../../pipes';
 import { ButtonComponent } from '../../widgets';
@@ -23,6 +23,7 @@ export interface TimelineNode {
   selector: 'app-timeline',
   imports: [...modules, ...directives, ...pipes, ...components],
   templateUrl: './timeline.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './timeline.component.scss'
 })
 export class TimelineComponent {

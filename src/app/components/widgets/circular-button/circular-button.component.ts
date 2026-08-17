@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 
 const modules: any = [TranslateModule];
@@ -7,6 +7,7 @@ const modules: any = [TranslateModule];
   selector: 'app-circular-button',
   imports: [...modules],
   templateUrl: './circular-button.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './circular-button.component.scss'
 })
 export class CircularButtonComponent {
