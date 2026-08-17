@@ -1,0 +1,13 @@
+{
+  "scores": {
+    "performance": 17,
+    "accessibility": 82,
+    "best-practices": 93,
+    "seo": 82
+  },
+  "LCP": "18.2 s",
+  "FCP": "12.6 s",
+  "TBT": "670 ms",
+  "CLS": "0.55",
+  "SI": "12.6 s"
+}

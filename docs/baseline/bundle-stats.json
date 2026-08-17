@@ -1,0 +1,27 @@
+{
+  "fecha": "2026-08-17",
+  "node": "v22.12.0",
+  "angular": "^18.2.0",
+  "bundles": [
+    {
+      "file": "main-34FQQM3R.js",
+      "bytes": 1980655
+    },
+    {
+      "file": "styles-WQ3NXKM7.css",
+      "bytes": 273508
+    },
+    {
+      "file": "scripts-FR7HA4WI.js",
+      "bytes": 80553
+    },
+    {
+      "file": "polyfills-GTEVC5Y5.js",
+      "bytes": 35821
+    }
+  ],
+  "totalInicialBytes": 2370537,
+  "fontFaceRules": 146,
+  "iconosFontAwesomeEnBundle": 2077,
+  "assetsPublicBytes": 0
+}
