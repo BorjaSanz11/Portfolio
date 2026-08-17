@@ -1,0 +1,125 @@
+# CLAUDE.md — Portfolio de Borja Sanz Gresa
+
+Web personal de una sola página, desplegada en Vercel (proyecto `portfolio`) en
+https://www.borjasanzgresa.com/.
+
+## Stack real (verificado en `package.json`, no supuesto)
+
+| Pieza | Versión | Nota |
+|---|---|---|
+| Angular | 18.2 | Fuera de soporte. Destino mínimo 20 (ver "Node") |
+| TypeScript | ~5.5.2 | `strict` + `strictTemplates` activos |
+| RxJS | ~7.8 | Uso mínimo: solo `CountUpDirective` |
+| zone.js | ~0.14.10 | `provideZoneChangeDetection({ eventCoalescing: true })` |
+| Bootstrap | ^5.3.2 | CSS **y** JS (scripts globales en `angular.json`) |
+| ng-bootstrap | ^17.0.0 | Solo se usa `[ngbCollapse]` en el navbar |
+| ngx-translate | ^15.0.0 | Todo el texto visible pasa por aquí |
+| FontAwesome | ^6.5.2 | Se cargan `fas`+`far`+`fab` **enteros** |
+| youtube-player | ^18.2.5 | Tres vídeos en la sección de proyectos |
+
+**Sin linter. Sin un solo test.** No hay `.eslintrc`, ni target `lint` en `angular.json`, ni
+ningún `*.spec.ts`. No digas "el lint pasa" ni "los tests pasan": no existen.
+
+## Comandos
+
+```bash
+npm ci                                   # instalar (usa package-lock.json)
+npm start                                # dev server en http://localhost:4200
+npm run build                            # build de producción -> dist/portfolio/browser
+npx tsc --noEmit -p tsconfig.app.json    # solo tipos (NO valida plantillas)
+npm test                                 # Karma; ahora mismo no hay nada que ejecutar
+```
+
+**`npm run build` es el único gate real.** Es lo único que ejecuta `strictTemplates`, así que un
+cambio en un `.html` puede pasar `tsc` y romper la build. Un cambio no está verificado hasta que
+`npm run build` pasa.
+
+## Arquitectura
+
+```
+src/app/
+  app.component.*        una sola página; monta todas las secciones
+  app.config.ts          providers (router vacío, http, ngx-translate)
+  app.routes.ts          VACÍO — no hay routing
+  sections/              presentation, carousel, experience, projects, about-me
+  components/core/       navbar, footer
+  components/shared/     timeline, language-selector
+  components/widgets/    button, card, circular-button
+  directives/            count-up
+  pipes/                 typeof
+  services/              destroy, fontawesome
+public/assets/i18n/      en.json, es.json  <- TODO el texto visible
+```
+
+Todos los componentes son **standalone**; no hay NgModules. Las plantillas ya usan el control flow
+nuevo (`@if`/`@for`/`@switch`). Cada carpeta tiene un `index.ts` de barril y los imports van por
+ahí; respétalo.
+
+## Convenciones
+
+- Componentes standalone, sufijo `.component.ts`, prefijo de selector `app-`.
+- SCSS por componente, encapsulación por defecto. Indentación de 4 espacios en `.scss`,
+  2 en `.ts`/`.html` (ver `.editorconfig`).
+- Bootstrap primero para maquetar; SCSS propio solo para lo que Bootstrap no cubre.
+- Todo texto visible es una clave de i18n. Nunca literales en plantillas.
+- Al tocar contenido, `en.json` y `es.json` se editan **siempre a la vez**: `useDefaultLang: true`
+  hace que una clave que falte en español caiga a inglés en silencio.
+
+## Cosas que no se tocan
+
+1. **`cv-optimizer` es de solo lectura.** Está adjunto como directorio adicional para consultar
+   información profesional. Nunca escribas ahí. Hay un hook que lo bloquea.
+2. **No copies contenido de `cv-optimizer` a la web** salvo que se pida explícitamente. El volcado
+   de contenido nuevo es una iteración aparte (ver `CONTENIDO-GAP.md`).
+3. **`public/assets/files/CV_Portfolio_{EN,ES}.pdf`** — los nombres están acoplados a
+   `downloadCV()` en `presentation.component.ts` y `footer.component.ts`, que los construye a
+   partir de `localStorage['lang']`. Renombrar un PDF rompe la descarga.
+4. **Los textos de atribución de logos** en `app.component.ts` (`expertiseCarouselItems`,
+   `furtherKnowledgeCarouselItems`) son cumplimiento de licencias de marca, no relleno. No los
+   resumas ni los borres.
+5. **`package-lock.json`** entra en cada commit que toque dependencias. Es lo que hace reversible
+   una migración.
+6. No introduzcas NgModules ni vuelvas a `*ngIf`/`*ngFor`.
+
+## Node y despliegue — restricción con fecha
+
+Vercel deshabilita Node.js 20 el **1 de octubre de 2026**: los proyectos que lo usen fallarán al
+crear un despliegue nuevo. Hay que pasar a Node 24.
+
+**El problema de orden:** Angular 18 soporta `^18.19.1 || ^20.11.1 || ^22.0.0`. **No soporta
+Node 24.** Node 24 entra en la matriz a partir de **Angular 20**. Fijar `engines.node: "24.x"`
+sobre el Angular actual no desbloquea el despliegue, lo rompe antes. El orden obligatorio es:
+subir Angular a 20+ primero, y solo entonces fijar Node 24.
+
+El campo `engines` de `package.json` **manda sobre** la configuración del dashboard de Vercel.
+Hoy `package.json` no tiene `engines`, ni existe `.nvmrc` ni `vercel.json`.
+
+## Infraestructura de agentes de este repo
+
+- **`.mcp.json`** → servidor MCP `angular-cli` (`npx -y @angular/cli@21 mcp`). Da acceso a la
+  documentación oficial, la guía de best practices y el analizador de migración a OnPush/zoneless.
+  **Úsalo antes de decidir sobre cualquier API de Angular**; no cites APIs de memoria.
+
+  Dos motivos para esa versión exacta, ambos comprobados ejecutándolo:
+  - No puede ser el CLI del proyecto: `ng mcp` no existe hasta el CLI **20.2** y aquí hay 18.2.
+  - No puede ser `@latest`: hoy resuelve a 22.1.4, que exige Node `^22.22.3 || ^24.15.0 ||
+    >=26.0.0` y **aborta** con el Node v22.12.0 de esta máquina. El CLI 21 sí lo soporta
+    (`^20.19.0 || ^22.12.0 || ^24.0.0`).
+
+  Cuando subas el Node local por encima de 24.15, puedes pasar a `@22` o a `@latest`.
+- **`.claude/skills/`** → `angular-moderno`, `typescript-estricto`, `migracion-angular`,
+  `a11y-rendimiento`, `estilos-bootstrap-scss`, `contenido-i18n`.
+- **`.claude/agents/`** → `explorador` (solo lectura), `revisor-angular` (revisión),
+  `verificador` (build/tipos/tests), `auditor-visual` (navegador real).
+- **`.claude/hooks/`** → bloqueo de escrituras en `cv-optimizer`; bloqueo de `git commit` con la
+  build rota (escape: `[skip-build]` en el mensaje).
+
+## Reglas de trabajo
+
+- Todo lo que afirmes sobre el código viene de haberlo leído. Cita `archivo:línea`.
+- Verifica versiones y compatibilidades contra la web (angular.dev/reference/versions), no contra
+  la memoria del modelo. La matriz cambia en cada release.
+- Un bug visual no se confirma leyendo CSS. Se confirma en el navegador, o se marca como
+  hipótesis sin confirmar.
+- Migración de patrones y cambio de contenido **nunca** en el mismo commit.
+- Un major de Angular por commit, con `package-lock.json` incluido.
