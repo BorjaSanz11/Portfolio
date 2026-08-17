@@ -17,7 +17,6 @@ export interface CardMediaItem {
 
 @Component({
   selector: 'app-card',
-  standalone: true,
   imports: [...directives, ...widgets, ...modules, ...pipes],
   templateUrl: './card.component.html',
   styleUrl: './card.component.scss'

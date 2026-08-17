@@ -21,7 +21,6 @@ export interface TimelineNode {
 
 @Component({
   selector: 'app-timeline',
-  standalone: true,
   imports: [...modules, ...directives, ...pipes, ...components],
   templateUrl: './timeline.component.html',
   styleUrl: './timeline.component.scss'

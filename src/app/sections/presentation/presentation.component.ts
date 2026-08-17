@@ -22,7 +22,6 @@ const socials: Array<Partial<CircularButtonComponent>> = [
 
 @Component({
   selector: 'app-presentation',
-  standalone: true,
   imports: [...modules, ...directives, ...components],
   templateUrl: './presentation.component.html',
   styleUrl: './presentation.component.scss'

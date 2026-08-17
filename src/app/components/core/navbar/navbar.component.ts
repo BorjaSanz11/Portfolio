@@ -2,10 +2,9 @@ import { Component } from '@angular/core';
 import { LanguageSelectorComponent } from '../../shared';
 import { TranslateModule } from '@ngx-translate/core';
 import { NgClass, NgTemplateOutlet } from '@angular/common';
-import { ButtonComponent } from '../../widgets';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 
-const components: any = [LanguageSelectorComponent, ButtonComponent];
+const components: any = [LanguageSelectorComponent];
 const modules: any = [TranslateModule, NgbModule];
 const directives: any = [NgClass, NgTemplateOutlet];
 
@@ -20,7 +19,6 @@ const items: readonly NavbarItem[] = [
 
 @Component({
   selector: 'app-navbar',
-  standalone: true,
   imports: [...components, ...modules, ...directives],
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.scss'

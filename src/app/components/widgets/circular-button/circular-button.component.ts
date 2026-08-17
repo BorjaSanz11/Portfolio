@@ -5,7 +5,6 @@ const modules: any = [TranslateModule];
 
 @Component({
   selector: 'app-circular-button',
-  standalone: true,
   imports: [...modules],
   templateUrl: './circular-button.component.html',
   styleUrl: './circular-button.component.scss'

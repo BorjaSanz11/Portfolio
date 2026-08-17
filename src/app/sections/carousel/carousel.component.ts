@@ -14,7 +14,6 @@ export interface CarouselItem {
 
 @Component({
   selector: 'app-carousel',
-  standalone: true,
   imports: [...modules, ...directives],
   templateUrl: './carousel.component.html',
   styleUrl: './carousel.component.scss'

@@ -12,7 +12,6 @@ const timelineNodes: TimelineNode[] = [
 
 @Component({
   selector: 'app-experience',
-  standalone: true,
   imports: [...components],
   templateUrl: './experience.component.html'
 })

@@ -14,7 +14,6 @@ const socials: Array<Partial<CircularButtonComponent>> = [
 
 @Component({
   selector: 'app-footer',
-  standalone: true,
   imports: [...modules, ...components, ...pipes],
   templateUrl: './footer.component.html'
 })

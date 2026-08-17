@@ -13,7 +13,6 @@ const sections: any = [PresentationComponent, CarouselComponent, ExperienceCompo
 
 @Component({
   selector: 'app-root',
-  standalone: true,
   imports: [...directives, ...modules, ...components, ...sections],
   templateUrl: './app.component.html'
 })
