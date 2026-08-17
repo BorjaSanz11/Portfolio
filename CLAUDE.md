@@ -7,15 +7,21 @@ https://www.borjasanzgresa.com/.
 
 | Pieza | Versión | Nota |
 |---|---|---|
-| Angular | 18.2 | Fuera de soporte. Destino mínimo 20 (ver "Node") |
-| TypeScript | ~5.5.2 | `strict` + `strictTemplates` activos |
+| Angular | **22.1** | Soporte activo hasta 06/2027, LTS hasta 06/2028 |
+| Node | **24.x** | Fijado en `engines` y `.nvmrc`. `engines` manda sobre Vercel |
+| TypeScript | ~6.0.3 | `strict` + `strictTemplates` activos |
 | RxJS | ~7.8 | Uso mínimo: solo `CountUpDirective` |
-| zone.js | ~0.14.10 | `provideZoneChangeDetection({ eventCoalescing: true })` |
+| zone.js | ~0.15.1 | `provideZoneChangeDetection({ eventCoalescing: true })` |
 | Bootstrap | ^5.3.2 | CSS **y** JS (scripts globales en `angular.json`) |
-| ng-bootstrap | ^17.0.0 | Solo se usa `[ngbCollapse]` en el navbar |
-| ngx-translate | ^15.0.0 | Todo el texto visible pasa por aquí |
-| FontAwesome | ^6.5.2 | Se cargan `fas`+`far`+`fab` **enteros** |
-| youtube-player | ^18.2.5 | Tres vídeos en la sección de proyectos |
+| ng-bootstrap | ^21.0.0 | Solo se usa `[ngbCollapse]` en el navbar |
+| ngx-translate | ^15.0.0 | Todo el texto visible pasa por aquí. **Sin migrar** (etapa 4) |
+| FontAwesome | ^6.5.2 | Se cargan `fas`+`far`+`fab` **enteros**, y **los iconos no se renderizan** |
+| youtube-player | ^22.1.2 | Tres vídeos en la sección de proyectos |
+
+**Cambio de detección desde Angular 22:** el defecto pasó a ser OnPush, y la migración marcó los
+13 componentes con `ChangeDetectionStrategy.Eager` para preservar el comportamiento. Pasar a
+OnPush va detrás de la migración a signals; hacerlo antes rompe el render de los tres componentes
+que miden el DOM a mano.
 
 **Sin linter. Sin un solo test.** No hay `.eslintrc`, ni target `lint` en `angular.json`, ni
 ningún `*.spec.ts`. No digas "el lint pasa" ni "los tests pasan": no existen.
@@ -81,18 +87,19 @@ ahí; respétalo.
    una migración.
 6. No introduzcas NgModules ni vuelvas a `*ngIf`/`*ngFor`.
 
-## Node y despliegue — restricción con fecha
+## Node y despliegue — resuelto
 
-Vercel deshabilita Node.js 20 el **1 de octubre de 2026**: los proyectos que lo usen fallarán al
-crear un despliegue nuevo. Hay que pasar a Node 24.
+Vercel deshabilita Node.js 20 el **1 de octubre de 2026**. **Ya está desbloqueado:** el proyecto
+está en Angular 22 con `engines: { "node": "24.x" }` y `.nvmrc` con `24.19.0`. El campo `engines`
+manda sobre el dashboard de Vercel en el siguiente despliegue.
 
-**El problema de orden:** Angular 18 soporta `^18.19.1 || ^20.11.1 || ^22.0.0`. **No soporta
-Node 24.** Node 24 entra en la matriz a partir de **Angular 20**. Fijar `engines.node: "24.x"`
-sobre el Angular actual no desbloquea el despliegue, lo rompe antes. El orden obligatorio es:
-subir Angular a 20+ primero, y solo entonces fijar Node 24.
+Angular 22 exige Node `^22.22.3 || ^24.15.0 || >=26.0.0`. **Usa Node 24 en local**; con el 22.12.0
+anterior el CLI aborta.
 
-El campo `engines` de `package.json` **manda sobre** la configuración del dashboard de Vercel.
-Hoy `package.json` no tiene `engines`, ni existe `.nvmrc` ni `vercel.json`.
+`vercel.json` existe y es deliberadamente mínimo: solo cabeceras de caché y `rewrites: []`.
+**No fija `outputDirectory` ni `framework` a propósito** — el proyecto tiene todos los Override
+apagados en el dashboard y el preset de Angular autodetecta `dist/portfolio/browser`
+correctamente. Fijarlo a mano cambiaría una autodetección que acierta por un valor rígido.
 
 ## Infraestructura de agentes de este repo
 
