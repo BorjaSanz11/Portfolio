@@ -20,14 +20,22 @@
     /* Remove focus outline */
 }
 
-/* Override when button is focused after clicking */
+/* Sin indicador de foco al hacer clic con el raton, pero SI con teclado.
+   Antes era `outline: none !important` sobre :focus a secas, y como este boton es el
+   unico que abre el menu por debajo de 992px, la navegacion por teclado en movil
+   quedaba completamente a ciegas. */
 .navbar-toggler:focus {
-    outline: none !important;
-    /* Remove the focus outline (border) */
     box-shadow: none !important;
-    /* Remove any box-shadow effects */
     background-color: transparent !important;
-    /* Keep background transparent */
+}
+
+.navbar-toggler:focus:not(:focus-visible) {
+    outline: none;
+}
+
+.navbar-toggler:focus-visible {
+    outline: 3px solid #495057;
+    outline-offset: 2px;
 }
 
 /*

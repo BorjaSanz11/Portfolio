@@ -1,4 +1,5 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, OnInit, inject } from '@angular/core';
+import { DOCUMENT } from '@angular/core';
 import { TranslateService, TranslateModule } from '@ngx-translate/core';
 import { ButtonComponent } from '../../widgets/button/button.component';
 
@@ -16,15 +17,17 @@ const pipes: any = [TranslateModule];
   changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './language-selector.component.html'
 })
-export class LanguageSelectorComponent {
+export class LanguageSelectorComponent implements OnInit {
 
   languages: { code: string; country: string; lang: string; }[] = MAP_LANGUAGES;
   languageList: string[] = [];
   language: string = 'en';
 
+  private readonly document = inject(DOCUMENT);
+
   constructor(private translateService: TranslateService) { }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.languageList = this.languages.map((item: { code: string; country: string; lang: string; }) => item.code);
     this.translateService.addLangs(this.languageList);
     this.translateService.setDefaultLang(this.language);
@@ -36,10 +39,14 @@ export class LanguageSelectorComponent {
     return this.languages.find((item: { code: string; country: string; lang: string; }) => item.code === code) ?? {};
   }
 
-  useLanguage(language: string) {
+  useLanguage(language: string): void {
     this.translateService.use(language);
     this.language = language;
     localStorage.setItem('lang', language);
+    // index.html fija lang="en" en duro. Sin esto, un usuario que elige espanol ve toda la
+    // pagina en espanol dentro de un documento declarado en ingles, y un lector de pantalla
+    // la pronuncia con fonetica inglesa (WCAG 3.1.1).
+    this.document.documentElement.lang = language;
   }
 
 }

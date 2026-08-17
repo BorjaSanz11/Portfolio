@@ -3,11 +3,16 @@
         <a class="px-2 navbar-brand d-flex align-items-center" href="#">
             <img src="assets/images/brand_logo/brand_logo.png" alt="BSG" width="60" height="auto">
         </a>
-        <button class="navbar-toggler border-0 bg-transparent rounded-pill" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav"
-            aria-expanded="false" aria-label="Toggle navigation" (click)="isCollapsed = !isCollapsed">
-            <i class="fa-solid fa-bars fa-2x text-moccasin"></i>
+        <!-- data-bs-toggle y data-bs-target apuntaban a #navbarNav, que no existia en el DOM:
+             el plugin Collapse de Bootstrap era un no-op y quien abria el menu era
+             [ngbCollapse]. Se deja un solo mecanismo y aria-expanded pasa a reflejar el
+             estado real, que antes estaba fijo en "false". -->
+        <button type="button" class="navbar-toggler border-0 bg-transparent rounded-pill"
+            aria-controls="navbarNav" [attr.aria-expanded]="!isCollapsed" aria-label="Toggle navigation"
+            (click)="isCollapsed = !isCollapsed">
+            <i class="fa-solid fa-bars fa-2x text-moccasin" aria-hidden="true"></i>
         </button>
-        <div [ngbCollapse]="isCollapsed" [ngClass]="{'collapse navbar-collapse': true, 'ps-3': !isCollapsed }">
+        <div id="navbarNav" [ngbCollapse]="isCollapsed" [ngClass]="{'collapse navbar-collapse': true, 'ps-3': !isCollapsed }">
             <ul class="navbar-nav ms-auto">
                 @for (item of items; track $index; let index = $index) {
                     <ng-container *ngTemplateOutlet="navBarItem; context: { item: item, index: index }"></ng-container>

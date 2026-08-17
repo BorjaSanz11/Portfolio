@@ -45,16 +45,25 @@ export class ButtonComponent {
    */
   @Input() imageClass?: string = '';
   /**
+   * Accessible name, for buttons whose only content is an icon or an image.
+   * Expects an i18n key.
+   */
+  @Input() ariaLabel?: string;
+  /**
    * Color parameters for the css function "linear-gradient".
    * Colors must be separated by colons in form of "color1, color2,..."
+   *
+   * The raw value and the derived CSS are kept apart on purpose. The previous setter/getter
+   * pair returned something different from what went in, and never returned an empty string:
+   * with no colours it produced "linear-gradient(-45deg, )", which is truthy. Every button
+   * therefore got the `.gradient` class and an invalid `background-image`.
    */
-  _gradientColors: string = '';
-  @Input() set gradientColors(colors: string) {
-    if (!colors) { return; }
-    this._gradientColors = colors;
+  @Input() gradientColors: string = '';
+
+  get gradientCss(): string {
+    return this.gradientColors ? `linear-gradient(-45deg, ${this.gradientColors})` : '';
   }
-  get gradientColors(): string { return `linear-gradient(-45deg, ${this._gradientColors})`; }
-  
-  @Output() click: EventEmitter<MouseEvent> = new EventEmitter<MouseEvent>();
+
+  @Output() clicked: EventEmitter<MouseEvent> = new EventEmitter<MouseEvent>();
 
 }

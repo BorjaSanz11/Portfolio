@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { CircularButtonComponent } from '../../widgets';
 import { DatePipe } from '@angular/common';
@@ -18,19 +18,16 @@ const socials: Array<Partial<CircularButtonComponent>> = [
   changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './footer.component.html'
 })
-export class FooterComponent implements OnInit, OnDestroy {
+export class FooterComponent {
 
   socials: Array<Partial<CircularButtonComponent>> = socials;
-  screenWidth: number = 0;
   currentYear: Date = new Date();
 
-  constructor() { this.screenWidth = window.innerWidth; }
-
-  ngOnInit(): void { window.addEventListener('resize', this.onResize.bind(this)); }
-
-  ngOnDestroy(): void { window.removeEventListener('resize', this.onResize); }
-
-  onResize(): void { this.screenWidth = window.innerWidth; }
+  // Aqui habia un campo screenWidth con su constructor, ngOnInit, ngOnDestroy y onResize,
+  // que existian solo para mantenerlo. La plantilla nunca lo leia, asi que todo el bloque
+  // era codigo muerto, incluido uno de los tres listeners de resize que nunca se eliminaban:
+  // se registraba `this.onResize.bind(this)` y se intentaba quitar `this.onResize`, que es
+  // otra funcion distinta.
 
   downloadCV(): void {
     const assetPath: string = `assets/files/CV_Portfolio_${localStorage.getItem('lang')?.toUpperCase() ?? 'EN'}.pdf`;

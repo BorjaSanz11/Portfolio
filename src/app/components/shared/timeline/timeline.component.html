@@ -3,15 +3,17 @@
     <div [ngClass]="{ 'timeline-container': true, 'left-container': !even, 'right-container': even }">
         <div class="icon overflow-hidden d-flex justify-content-center align-items-center" style="width: 40px; height: 40px; background-color: white;">
             @if (node.image) {
-                <img [src]="node.image" class="img-fluid object-fit-cover">
+                <img [src]="node.image" class="img-fluid object-fit-cover" alt="">
             }
             @else if (node.icon) {
-                <i [class]="node.icon"></i>
+                <i [class]="node.icon" aria-hidden="true"></i>
             }
         </div>
         <div class="text-box">
-            <p class="h4">{{ (node.title ?? '') | translate }}</p>
-            <p class="h6">{{ (node.subtitle ?? '') | translate }}</p>
+            <h3 class="h4">{{ (node.title ?? '') | translate }}</h3>
+            @if (node.subtitle) {
+                <p class="h6">{{ node.subtitle | translate }}</p>
+            }
             <small>{{ (node.time ?? '') | translate }}</small>
             @if (((node.text ?? '') | translate); as parts) {                
                 @if (parts | typeof:'string') {
@@ -25,12 +27,14 @@
             }
             <div [ngClass]="[even ? 'right-container-arrow' : 'left-container-arrow']"></div>
             @if (node.link) {
+                <!-- Antes el <app-button> (que renderiza un <button>) iba envuelto en un <a>:
+                     HTML invalido y DOS paradas de tabulacion en las mismas coordenadas para
+                     una sola accion, lo que hacia parecer que el teclado se atascaba. -->
                 <div class="w-100 d-flex justify-content-{{even ? 'end' : 'start'}} pt-3 pb-2">
-                    <a [href]="node.link" target="_blank" rel="noopener noreferrer">
-                        <app-button label="experience.visitWebsite" icon="fa-solid fa-square-up-right"
-                            gradientColors="#f0e68c, #faf5e9, #ffe4b5" buttonClass="border border-dark rounded-pill">
-                        </app-button>
-                    </a>
+                    <app-button label="experience.visitWebsite" icon="fa-solid fa-square-up-right"
+                        gradientColors="#f0e68c, #faf5e9, #ffe4b5" buttonClass="border border-dark rounded-pill"
+                        (clicked)="openLink(node.link)">
+                    </app-button>
                 </div>
             }
         </div>

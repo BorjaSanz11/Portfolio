@@ -6,3 +6,9 @@ $black: #000000; // Use for primary text to ensure maximum readability.
 // Accent Colors
 $khaki: #f0e68c; // Use for primary accent elements like buttons, highlights, or important notices.
 $moccasin: #ffe4b5; // Use for secondary accents, subtle highlights, or background panels.
+
+// Text Colors
+// Bootstrap's default secondary text (#6c757d) fails WCAG AA on this palette:
+// 3.80:1 on $moccasin and 4.31:1 on $offwhite, both under the required 4.5:1.
+// This is Bootstrap's own $gray-700, which reaches 6.63:1 and 7.52:1 respectively.
+$text-secondary: #495057;

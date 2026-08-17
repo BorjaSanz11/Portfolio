@@ -21,7 +21,7 @@
     transition: all 0.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
 }
 
-.wrapper .tooltip {
+.wrapper .icon-tooltip {
     position: absolute;
     top: 0;
     font-size: 14px;
@@ -34,7 +34,7 @@
     border: 1px solid #ffe4b5;
 }
 
-.wrapper .tooltip::before {
+.wrapper .icon-tooltip::before {
     position: absolute;
     content: "";
     height: 8px;
@@ -46,7 +46,11 @@
     transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
 }
 
-.wrapper .icon:hover .tooltip {
+/* El tooltip solo se mostraba con :hover, asi que con teclado no aparecia nunca.
+   :focus-visible sobre el enlace o boton que envuelve al icono lo hace accesible. */
+.wrapper .icon:hover .icon-tooltip,
+.wrapper a:focus-visible .icon-tooltip,
+.wrapper button:focus-visible .icon-tooltip {
     top: -45px;
     opacity: 1;
     visibility: visible;
@@ -54,10 +58,20 @@
 }
 
 .wrapper .icon:hover span,
-.wrapper .icon:hover .tooltip {
+.wrapper .icon:hover .icon-tooltip {
     text-shadow: 0px -1px 0px rgba(0, 0, 0, 0.1);
 }
 
-.wrapper .icon:hover {
+.wrapper .icon:hover,
+.wrapper a:focus-visible .icon,
+.wrapper button:focus-visible .icon {
     box-shadow: 0 10px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Anillo de foco propio: el contenedor recorta el del navegador. */
+.wrapper a:focus-visible,
+.wrapper button:focus-visible {
+    outline: 3px solid #495057;
+    outline-offset: 2px;
+    border-radius: 50%;
 }

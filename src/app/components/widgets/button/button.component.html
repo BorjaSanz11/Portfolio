@@ -1,9 +1,11 @@
-<button [ngClass]="[!!gradientColors ? 'gradient' : '', buttonClass, 'overflow-hidden text-wrap']" [style]="buttonStyle"
-    [ngStyle]="!!gradientColors ? { 'background-image': gradientColors } : {}"
-    (click)="click.emit($event)">
+<button type="button"
+    [ngClass]="[gradientColors ? 'gradient' : '', buttonClass, 'overflow-hidden text-wrap']" [style]="buttonStyle"
+    [ngStyle]="gradientCss ? { 'background-image': gradientCss } : {}"
+    [attr.aria-label]="ariaLabel ? (ariaLabel | translate) : null"
+    (click)="clicked.emit($event)">
     @if (!!imageSourcePath) { <img [ngClass]="['img-fluid', imageClass]" [src]="imageSourcePath" alt="{{ label | translate }}"> }
     @else {
-        @if (!!icon) { <i class="{{icon}} pe-1"></i> }
+        @if (!!icon) { <i class="{{icon}} pe-1" aria-hidden="true"></i> }
         {{ label | translate }}
     }
 </button>

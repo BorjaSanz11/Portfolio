@@ -30,4 +30,9 @@ export class TimelineComponent {
 
   @Input() nodes: TimelineNode[] = [];
 
+  openLink(url: string | undefined): void {
+    if (!url) { return; }
+    window.open(url, '_blank', 'noopener,noreferrer');
+  }
+
 }

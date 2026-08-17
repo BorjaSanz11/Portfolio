@@ -2,10 +2,10 @@
     <div class="row g-0">
         <div class="card-header p-2 bg-card-header">
             @if (!!title) {
-                <h4 class="card-title py-1">{{ title | translate }}</h4>
+                <h3 class="card-title h4 py-1">{{ title | translate }}</h3>
             }
             @if (!!subtitle) {
-                <h6 class="card-subtitle text-body-secondary py-1">{{ subtitle | translate }}</h6>
+                <p class="card-subtitle h6 text-body-secondary py-1">{{ subtitle | translate }}</p>
             }
         </div>
         @if (!!media) {
@@ -15,7 +15,7 @@
                 @switch (media.type) {
                     @case ('image') {
                         <div class="d-flex align-items-center justify-content-center p-4">
-                            <img [ngClass]="[media.classList ?? '', 'img-fluid']" [src]="media.path ?? ''" [alt]="media.altText" style="width: 100%; height: auto;">
+                            <img [ngClass]="[media.classList ?? '', 'img-fluid']" [src]="media.path ?? ''" [alt]="media.altText ?? ''" style="width: 100%; height: auto;">
                         </div>
                     }
                     @case ('video') {
@@ -26,8 +26,8 @@
         </div>
         }
         <div [ngClass]="!!media?.path ? { 'col-md-8': true } : { 'col-md-12': true }" class="card-body border-moccasin border-end-0 border-top-0 border-bottom-0">               
-            <p class="card-text text-wrap text-break" [ngStyle]="showMoreText ? {} : {
-                'max-height': mediaContainerSize.height - 32, overflow: 'hidden',
+            <p #textContainer class="card-text text-wrap text-break" [ngStyle]="showMoreText ? {} : {
+                'max-height.px': mediaContainerSize.height - 32, overflow: 'hidden',
                 '-webkit-line-clamp': lineNumber, 'text-overflow': 'ellipsis', '-webkit-box-orient': 'vertical', display: '-webkit-box',
             }">
                 @if (((text ?? '') | translate); as parts) {
@@ -41,7 +41,7 @@
                 }
             </p>
         </div>
-        <div #techsContainer
+        <div
                     class="card-footer bg-card-footer w-100 d-flex flex-row flex-wrap align-items-center p-2">                    
                     <div class="p-2">
                         @for (button of buttons; track $index) {
@@ -53,12 +53,12 @@
                             <app-button label="projects.showLess"
                                 gradientColors="#f0e68c, #faf5e9, #ffe4b5" buttonClass="border border-dark rounded-pill"
                                 icon="fa-solid fa-chevron-up"
-                                (click)="showMoreText = !showMoreText; $event.stopPropagation()"></app-button>
+                                (clicked)="showMoreText = !showMoreText"></app-button>
                         } @else {
                             <app-button label="projects.showMore"                            
                                 gradientColors="#f0e68c, #faf5e9, #ffe4b5" buttonClass="border border-dark rounded-pill"
                                 icon="fa-solid fa-chevron-down fa-bounce"
-                                (click)="showMoreText = !showMoreText; $event.stopPropagation()"></app-button>
+                                (clicked)="showMoreText = !showMoreText"></app-button>
                         }
                     </div>
         </div>
@@ -70,7 +70,7 @@
     <app-button [label]="button.label ?? ''" [buttonClass]="button.buttonClass ?? ''"
         [buttonStyle]="button.buttonStyle ?? ''" [hoverClass]="button.hoverClass ?? ''" [icon]="button.icon ?? ''"
         [imageSourcePath]="button.imageSourcePath ?? ''" [imageClass]="button.imageClass ?? ''"
-        [gradientColors]="button.gradientColors ?? ''" (click)="button.click?.emit($event)">
+        [gradientColors]="button.gradientColors ?? ''" (clicked)="button.clicked?.emit($event)">
     </app-button>
     } @else {
     <ng-container *ngTemplateOutlet="CircularButton; context: { button: button }"></ng-container>

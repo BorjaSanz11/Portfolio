@@ -106,7 +106,10 @@
     }
 }
 
-@media screen and (max-width: 600px) {
+/* El corte estaba en 600px: a 601px el timeline pasaba a dos columnas y la de texto se
+   quedaba en 141px utiles, triplicando la altura de cada nodo. Se sube a 992px (lg de
+   Bootstrap), que es donde dos columnas empiezan a tener espacio de verdad. */
+@media screen and (max-width: 991.98px) {
     .timeline {
         margin: 50px auto;
     }

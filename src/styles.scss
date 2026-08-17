@@ -58,10 +58,46 @@
 
 /* --- End of color set styles section --- */
 
+/* The navbar is fixed-top and 62px tall, so anchor navigation used to land with the
+   section heading hidden underneath it. */
+html {
+    scroll-padding-top: 5rem;
+}
+
+/* Accessible secondary text.
+   Overriding the Bootstrap tokens fixes every usage at once, instead of patching each one.
+   Both variables are needed and they are not interchangeable: `.text-secondary` resolves
+   through `--bs-secondary-rgb`, while `.text-body-secondary` uses `--bs-secondary-color`.
+   See $text-secondary in styles/_variables.scss for the measured ratios. */
+:root {
+    --bs-secondary-color: #{$text-secondary};
+    --bs-secondary-rgb: #{red($text-secondary)}, #{green($text-secondary)}, #{blue($text-secondary)};
+}
+
 /* Font */
 body {
     font-family: "Lora", serif;
     font-optical-sizing: auto;
     font-weight: 400;
     font-style: normal;
+}
+
+/* Reduced motion.
+   The site has five infinite animations of its own: two carousels and three background
+   shapes. FontAwesome's fa-bounce/fa-beat/fa-flip already ship their own media query,
+   so they are deliberately not listed here. */
+@media (prefers-reduced-motion: reduce) {
+
+    .slide-in,
+    .slide-out,
+    .bg-shape-one,
+    .bg-shape-two {
+        animation: none !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+    }
 }

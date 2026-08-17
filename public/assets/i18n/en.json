@@ -5,7 +5,8 @@
     },
     "common": {
         "close": "Close",
-        "present": "Present"
+        "present": "Present",
+        "languageSelector": "Language selector"
     },
     "author": "Borja Sanz Gresa",
     "role": "Full-stack web developer",

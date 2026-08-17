@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectorRef, Component, ElementRef, Input, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { AfterViewInit, ChangeDetectorRef, Component, DestroyRef, ElementRef, inject, Input, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ButtonComponent } from '../button/button.component';
 import { NgClass, NgStyle, NgTemplateOutlet } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
@@ -15,64 +15,72 @@ export interface CardMediaItem {
   path?: string; type: 'image' | 'video'; classList?: string; altText?: string;
 }
 
+/** Fallback de lineas cuando no se puede medir el line-height. */
+const DEFAULT_LINE_CLAMP = 3;
+
 @Component({
   selector: 'app-card',
   imports: [...directives, ...widgets, ...modules, ...pipes],
-  templateUrl: './card.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
+  templateUrl: './card.component.html',
   styleUrl: './card.component.scss'
 })
-export class CardComponent implements OnInit, AfterViewInit, OnDestroy {
+export class CardComponent implements AfterViewInit {
 
-  @ViewChild('mediaContainer') mediaContainer!: ElementRef;  
-  @ViewChild('headingContainer') headingContainer!: ElementRef;
-  @ViewChild('textContainer') textContainer!: ElementRef;
-  @ViewChild('techsContainer') techsContainer!: ElementRef;
+  @ViewChild('mediaContainer') mediaContainer!: ElementRef<HTMLElement>;
+  @ViewChild('textContainer') textContainer!: ElementRef<HTMLElement>;
 
   @Input() cardClass?: string = '';
-  @Input() cardStyle?: { [klass: string]: any; } = {};
+  @Input() cardStyle?: Record<string, string | number> = {};
   @Input() title?: string = '';
   @Input() subtitle?: string = '';
   @Input() text?: string = '';
   @Input() media?: CardMediaItem;
   @Input() buttons?: Array<Partial<ButtonComponent | CircularButtonComponent>> = [];
 
-  _defaultButtonGradientColors: Array<string> = new Array<string>();
-
   mediaContainerSize: { width: number; height: number } = { width: 0, height: 0 };
-  headingContainerSize: { width: number; height: number } = { width: 0, height: 0 };
-  textContainerSize: { width: number; height: number } = { width: 0, height: 0 };
-  techsContainerSize: { width: number; height: number } = { width: 0, height: 0 };
-  lineNumber: number = 3;
+  lineNumber: number = DEFAULT_LINE_CLAMP;
   showMoreText: boolean = false;
 
-  constructor(private cdr: ChangeDetectorRef) {}
+  private readonly cdr = inject(ChangeDetectorRef);
+  private readonly destroyRef = inject(DestroyRef);
 
-  ngOnInit(): void { window.addEventListener('resize', this.onResize.bind(this)); }
+  ngAfterViewInit(): void {
+    const media = this.mediaContainer?.nativeElement;
+    if (!media) { return; }
 
-  ngAfterViewInit(): void { this.onResize(); }
+    // ResizeObserver sobre el contenedor concreto, en vez de un listener de resize en window
+    // que ademas nunca se eliminaba: se registraba `this.onResize.bind(this)` y se intentaba
+    // quitar `this.onResize`, que es otra funcion.
+    const observer = new ResizeObserver(() => this.measure());
+    observer.observe(media);
+    this.destroyRef.onDestroy(() => observer.disconnect());
 
-  ngOnDestroy(): void { window.removeEventListener('resize', this.onResize); }
+    this.measure();
+  }
 
-  onResize(): void {
-    for (const containerKey of ['media']) { this.setContainerDimentions(containerKey); }
+  private measure(): void {
+    const media = this.mediaContainer?.nativeElement;
+    if (!media) { return; }
+    this.mediaContainerSize = { width: media.offsetWidth, height: media.offsetHeight };
+    this.setLineNumber();
     this.cdr.detectChanges();
   }
 
-  setContainerDimentions(containerKey: string): void {
-    const container: any = (this as any)[`${containerKey}Container`]?.nativeElement;
-    if (!container) { return; }
-    const containerSize: { width: number; height: number } = (this as any)[`${containerKey}ContainerSize`];
-    [containerSize.height, containerSize.width] = [container.offsetHeight, container.offsetWidth];    
-    this.setLineNumber();
-  }
+  private setLineNumber(): void {
+    // Se medía el line-height del contenedor del medio, que es un flex SIN texto, pero el
+    // recorte se aplica al parrafo de la tarjeta, que es otra caja. Y el `?? 0` anterior era
+    // codigo muerto: `??` no captura NaN, asi que un line-height "normal" daba
+    // Math.floor(NaN) y el recorte dejaba de funcionar en silencio.
+    const target = this.textContainer?.nativeElement ?? this.mediaContainer?.nativeElement;
+    if (!target) { return; }
 
-  setLineNumber(): void {
-    if (!this.mediaContainer?.nativeElement) { return; }
-    this.lineNumber = Math.floor(
-      (this.mediaContainerSize.height - 32)
-      / (Number(window.getComputedStyle(this.mediaContainer.nativeElement).lineHeight?.split('px')[0]) ?? 0),
-    );
+    const lineHeight = Number.parseFloat(window.getComputedStyle(target).lineHeight);
+    if (!Number.isFinite(lineHeight) || lineHeight <= 0) {
+      this.lineNumber = DEFAULT_LINE_CLAMP;
+      return;
+    }
+    this.lineNumber = Math.max(1, Math.floor((this.mediaContainerSize.height - 32) / lineHeight));
   }
 
 }

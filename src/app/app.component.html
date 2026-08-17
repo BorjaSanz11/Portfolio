@@ -1,7 +1,7 @@
 <header>
     <app-navbar #navbar></app-navbar>
 </header>
-<main data-bs-spy="scroll" data-bs-target="#header-navbar" data-bs-smooth-scroll="true" tabindex="0">
+<main data-bs-spy="scroll" data-bs-target="#header-navbar" data-bs-smooth-scroll="true">
     <!-- Section: presentation -->
     <section id="presentation" [ngStyle]="{ 'padding-top': navbarHeight + 10 + 'px' }">
         <app-presentation class="position-relative"></app-presentation>
@@ -10,17 +10,17 @@
     <!-- Section: expertise -->
     <section id="skills" class="py-4 bg-white border-top">
         <div class="w-100 px-4 py-1 d-flex flex-row flex-nowrap align-items-center">
-            <i class="fa-regular fa-lightbulb fa-2x me-2"></i>
-            <div class="fs-3">{{ 'sections.areasOfExpertise' | translate }}:</div>
+            <i class="fa-regular fa-lightbulb fa-2x me-2" aria-hidden="true"></i>
+            <h2 class="fs-3 mb-0">{{ 'sections.areasOfExpertise' | translate }}:</h2>
         </div>
         <app-carousel class="position-relative" [items]="expertiseCarouselItems"></app-carousel>
     </section>
     <!-- End of expertise section -->
     <!-- Section: knowledge -->
-    <section class="py-4 bg-light border-top border-bottom">
+    <section id="furtherKnowledge" class="py-4 bg-light border-top border-bottom">
         <div class="w-100 px-4 py-1 d-flex flex-row flex-nowrap align-items-center">
-            <i class="fa-solid fa-lightbulb fa-2x me-2"></i>
-            <div class="fs-3">{{ 'sections.furtherKnowledge' | translate }}:</div>
+            <i class="fa-solid fa-lightbulb fa-2x me-2" aria-hidden="true"></i>
+            <h2 class="fs-3 mb-0">{{ 'sections.furtherKnowledge' | translate }}:</h2>
         </div>
         <app-carousel class="position-relative" [items]="furtherKnowledgeCarouselItems"
             [reverseSlideDirection]="true"></app-carousel>
@@ -28,7 +28,7 @@
             <div class="w-100 pe-4 pt-4 pb-2 d-flex flex-row flex-wrap align-items-center justify-content-end">
                 <app-button label="carousel.seeLogosRelevantInfo" icon="fas fa-info-circle" gradientColors="#f0e68c, #faf5e9, #ffe4b5"
                     buttonClass="border border-dark rounded-pill" buttonStyle="font-size: 0.8rem"
-                    (click)="this.hideLogoUsageInfo = !this.hideLogoUsageInfo; $event.stopPropagation();">
+                    (clicked)="hideLogoUsageInfo = !hideLogoUsageInfo">
                 </app-button>
             </div>
         } @else {
@@ -40,8 +40,8 @@
     <!-- Section: working experience -->
     <section id="workingExperience" class="py-4">
         <div class="w-100 px-4 py-1 d-flex flex-row flex-nowrap align-items-center">
-            <i class="fa-solid fa-briefcase fa-2x me-2"></i>
-            <div class="fs-3">{{ 'sections.workingExperience' | translate }}:</div>
+            <i class="fa-solid fa-briefcase fa-2x me-2" aria-hidden="true"></i>
+            <h2 class="fs-3 mb-0">{{ 'sections.workingExperience' | translate }}:</h2>
         </div>
         <div class="py-4 w-100 d-flex justify-content-center">
             <app-experience></app-experience>
@@ -51,8 +51,8 @@
     <!-- Section: projects -->
     <section id="projects" class="py-4">
         <div class="w-100 px-4 py-1 d-flex flex-row flex-nowrap align-items-center">
-            <i class="fa-solid fa-laptop-code fa-2x me-2"></i>
-            <div class="fs-3">{{ 'sections.projects' | translate }}:</div>
+            <i class="fa-solid fa-laptop-code fa-2x me-2" aria-hidden="true"></i>
+            <h2 class="fs-3 mb-0">{{ 'sections.projects' | translate }}:</h2>
         </div>
         <app-projects></app-projects>
     </section>
@@ -60,8 +60,8 @@
     <!-- Section: about me -->
     <section id="aboutMe" class="py-4">
         <div class="w-100 px-4 py-1 d-flex flex-row flex-nowrap align-items-center">
-            <i class="fa-solid fa-user-tie fa-flip fa-2x me-2"></i>
-            <div class="fs-3">{{ 'sections.aboutMe' | translate }}:</div>
+            <i class="fa-solid fa-user-tie fa-flip fa-2x me-2" aria-hidden="true"></i>
+            <h2 class="fs-3 mb-0">{{ 'sections.aboutMe' | translate }}:</h2>
         </div>
         <app-about-me></app-about-me>
     </section>
@@ -88,7 +88,7 @@
         <div class="w-100 d-flex justify-content-end">
             <app-button label="common.close" icon="fa-solid fa-circle-xmark" gradientColors="#f0e68c, #faf5e9, #ffe4b5"
                 buttonClass="border border-dark rounded-pill" buttonStyle="font-size: 0.8rem"
-                (click)="this.hideLogoUsageInfo = !this.hideLogoUsageInfo; $event.stopPropagation();">
+                (clicked)="hideLogoUsageInfo = !hideLogoUsageInfo">
             </app-button>
         </div>
     </div>

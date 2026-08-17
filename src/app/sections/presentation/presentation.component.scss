@@ -6,18 +6,21 @@
     mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 70%, rgba(0, 0, 0, 0));
 }
 
-.value-proposition {
-    max-width: 50vw;
-}
-
-@media only screen and (max-width: 767px) {
-    .value-proposition {
-        max-width: 80vw;
-    }
-}
-
 .bubble-border {
     border: 1px solid #ccc99e;
+}
+
+/* Antes usaban .text-secondary de Bootstrap, que sobre $moccasin da 3.80:1 y falla AA.
+   Toma el token global corregido en styles.scss. */
+.bubble-text {
+    color: var(--bs-secondary-color);
+}
+
+/* El texto se estrechaba un 37% al ensanchar la ventana de 767 a 768px, porque 50vw
+   es menor que 80vw hasta los ~1227px. Se sustituye por un ancho maximo fijo que
+   crece de forma monotona. */
+.value-proposition {
+    max-width: min(80vw, 65ch);
 }
 
 /* Background */
