@@ -344,9 +344,20 @@ Modelo completo en `AUDITORIA.md`, sección «Arquitectura de contenido».
 **Rama:** `perf/bundle` · **Esfuerzo:** 2-3 días · **Riesgo: medio** · **PARCIALMENTE imprescindible**
 
 - **6.1 — FontAwesome: los 16 iconos sueltos, fuera `dom.watch()`.** 🔴 **Lo imprescindible de esta
-  etapa.** 2.077 definiciones para usar 16. Debería llevarse `main.js` de 1,98 MB a ~250-350 KB.
+  etapa, y ha subido de prioridad: es un arreglo funcional, no una optimización.**
+
+  Descubierto ejecutando la Etapa 0: **los 21 iconos del sitio en producción están en blanco.**
+  `dom.watch()` no convierte nada, cero webfonts cargadas, caja de 0×0. Se embarcan 1,6 MB de
+  iconos **para no mostrar ninguno**. Reproducido en `main`, así que es preexistente.
+
+  Al reescribir con importaciones sueltas y `<fa-icon>`, **el criterio de éxito es que los iconos
+  aparezcan**, no solo que el bundle baje. Debería además llevarse `main.js` de ~1,98 MB a
+  ~250-350 KB.
+
   ⚠️ Los modificadores `fa-2x`/`fa-bounce`/`fa-beat`/`fa-flip` **no se traducen solos**, y los
   iconos guardados como cadenas en objetos de datos pasan a `IconProp` (toca 3 componentes).
+  ⚠️ Las clases actuales mezclan sintaxis de FA5 (`fab`, `fas`) y FA6 (`fa-solid`, `fa-brands`).
+  Esa mezcla es sospechosa de ser la causa raíz; confírmalo antes de reescribir.
 - **6.2 — Quitar Popper (100 % código muerto) y decidir sobre ScrollSpy.** Popper no lo usa nada:
   no hay dropdowns, tooltips ni popovers. Si ScrollSpy tampoco resalta la sección activa, fuera
   `bootstrap.min.js` entero (80 KB).

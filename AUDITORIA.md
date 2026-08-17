@@ -370,6 +370,36 @@ compatible con el Angular actual) para separar el renumerado de la reescritura.
 | `polyfills.js` | 35,82 kB | 11,80 kB |
 | **Total inicial** | **2,37 MB** | **585,44 kB** |
 
+### 🔴 Los iconos de FontAwesome NO se renderizan. En producción.
+
+**Descubierto al ejecutar la Etapa 0, y ninguno de los cuatro agentes lo detectó** — el auditor
+visual vio los elementos `<i>` y asumió que se pintaban, sin medirlos.
+
+Medido sobre **https://www.borjasanzgresa.com/**, el sitio real:
+
+```
+elementos <i class="fa-*">        : 21
+convertidos a <svg>              :  0
+webfonts de FontAwesome cargadas :  0
+caja del primer icono            : 0 × 0 px
+::before content                 : "none"
+font-family heredada             : "Lora, serif"
+```
+
+`dom.watch()` **no está convirtiendo nada**. No hay `<style id="fa-svg-styles">`, y la única regla
+CSS de FontAwesome presente es el bloque `:root { --fa-font-solid: ... }`. Los 21 iconos del sitio
+—hamburguesa del menú, LinkedIn, GitHub, bombillas, maletín, descarga de CV— **están en blanco**.
+
+**Reproducido también en `main` antes de tocar nada**, así que es preexistente, no una regresión.
+
+**Esto cambia por completo la naturaleza del problema de FontAwesome.** No es «se embarcan 2.077
+iconos para usar 16»: es **se embarcan 1,6 MB de iconos para no mostrar ninguno**. El coste no se
+está amortizando en absoluto.
+
+Consecuencia para el plan: la etapa 6.1 deja de ser una optimización de rendimiento y pasa a ser
+**un arreglo funcional**. Al reescribir el servicio con importaciones sueltas y migrar las
+plantillas a `<fa-icon>` hay que verificar que los iconos **aparecen**, no solo que el bundle baja.
+
 ### FontAwesome: 2.077 iconos para usar 16
 
 **Medido sobre el bundle compilado**, no estimado:
