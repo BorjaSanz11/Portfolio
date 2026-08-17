@@ -14,8 +14,7 @@ const pipes: any = [TranslateModule];
   selector: 'app-language-selector',
   standalone: true,
   imports: [...widgets, ...pipes],
-  templateUrl: './language-selector.component.html',
-  styleUrl: './language-selector.component.scss'
+  templateUrl: './language-selector.component.html'
 })
 export class LanguageSelectorComponent {
 

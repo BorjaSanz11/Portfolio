@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
 import { TimelineComponent, TimelineNode } from '../../components/shared';
-import {  TranslateService } from '@ngx-translate/core';
 
 const components: any = [TimelineComponent];
 
@@ -15,13 +14,10 @@ const timelineNodes: TimelineNode[] = [
   selector: 'app-experience',
   standalone: true,
   imports: [...components],
-  templateUrl: './experience.component.html',
-  styleUrl: './experience.component.scss'
+  templateUrl: './experience.component.html'
 })
 export class ExperienceComponent {
 
   timelineNodes: TimelineNode[] = timelineNodes;
-
-  constructor(private translateService: TranslateService) { }
 
 }

@@ -16,8 +16,7 @@ const socials: Array<Partial<CircularButtonComponent>> = [
   selector: 'app-footer',
   standalone: true,
   imports: [...modules, ...components, ...pipes],
-  templateUrl: './footer.component.html',
-  styleUrl: './footer.component.scss'
+  templateUrl: './footer.component.html'
 })
 export class FooterComponent implements OnInit, OnDestroy {
 

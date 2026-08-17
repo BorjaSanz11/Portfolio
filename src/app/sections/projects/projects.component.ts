@@ -25,8 +25,7 @@ const pcsTechs: Array<Partial<CircularButtonComponent>> = [
   selector: 'app-projects',
   standalone: true,
   imports: [...widgets],
-  templateUrl: './projects.component.html',
-  styleUrl: './projects.component.scss'
+  templateUrl: './projects.component.html'
 })
 export class ProjectsComponent {
 

@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, ElementRef, ViewChild } from '@angular/core';
 import { ButtonComponent } from './components/widgets';
 import { FontawesomeService } from './services';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslateModule } from '@ngx-translate/core';
 import { AboutMeComponent, CarouselComponent, CarouselItem, ExperienceComponent, PresentationComponent, ProjectsComponent } from './sections';
 import { NgStyle, NgTemplateOutlet } from '@angular/common';
 import { FooterComponent, NavbarComponent } from './components/core';
@@ -15,8 +15,7 @@ const sections: any = [PresentationComponent, CarouselComponent, ExperienceCompo
   selector: 'app-root',
   standalone: true,
   imports: [...directives, ...modules, ...components, ...sections],
-  templateUrl: './app.component.html',
-  styleUrl: './app.component.scss'
+  templateUrl: './app.component.html'
 })
 export class AppComponent implements AfterViewInit {
 
@@ -104,8 +103,9 @@ export class AppComponent implements AfterViewInit {
   ];
 
   constructor(
-    public translateService: TranslateService,
-    private fontawesomeService: FontawesomeService, // It allows to use font awesome across the web (do not remove)
+    // Injecting it is what instantiates the service, which registers the icon library
+    // and starts dom.watch(). Removing this line removes every icon from the site.
+    private fontawesomeService: FontawesomeService,
   ) { }
 
   ngAfterViewInit(): void {

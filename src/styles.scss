@@ -45,32 +45,12 @@
 }
 
 /* Accent Text Colors */
-.text-khaki {
-    @include text-color($khaki);
-    // Use for text on dark backgrounds or for accentuating specific pieces of information.
-}
-
 .text-moccasin {
     @include text-color($moccasin);
     // Use for text that needs to stand out on darker backgrounds or for secondary information.
 }
 
 /* Border Colors */
-.border-offwhite {
-    @include border-color($offwhite);
-    // Use for creating soft borders around components to reduce harshness.
-}
-
-.border-black {
-    @include border-color($black);
-    // Use for strong, high-contrast borders around important components or sections.
-}
-
-.border-khaki {
-    @include border-color($khaki);
-    // Use for accent borders around buttons, cards, or highlighted areas.
-}
-
 .border-moccasin {
     @include border-color($moccasin);
     // Use for subtle borders around panels or less prominent elements.

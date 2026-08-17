@@ -15,7 +15,6 @@
     "@angular/core": "^18.2.14",
     "@angular/forms": "^18.2.14",
     "@angular/platform-browser": "^18.2.14",
-    "@angular/router": "^18.2.14",
     "@angular/youtube-player": "^18.2.14",
     "@fortawesome/angular-fontawesome": "^0.15.0",
     "@fortawesome/free-brands-svg-icons": "^6.5.2",
