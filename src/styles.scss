@@ -1,12 +1,38 @@
-/* Importing Bootstrap SCSS file. */
-@import 'bootstrap/scss/bootstrap';
+// Mis partials con @use (los @import de Sass estan deprecados y se eliminaran).
+// Bootstrap sigue con @import porque sus propios partials lo usan internamente: migrarlo
+// no depende de este repo.
+@use './styles/variables' as *;
+@use './styles/mixins' as *;
+
+/* Bootstrap, por modulos en vez de entero.
+   El paquete completo son ~273 kB de CSS render-blocking, y esta web no usa carousel, modal,
+   offcanvas, toast, popover, tooltip, accordion, pagination, breadcrumb, progress, spinners
+   ni placeholders. Se importa solo lo que las plantillas realmente tocan.
+   El orden importa: functions y variables tienen que ir antes que nada. */
+@import 'bootstrap/scss/functions';
+@import 'bootstrap/scss/variables';
+@import 'bootstrap/scss/variables-dark';
+@import 'bootstrap/scss/maps';
+@import 'bootstrap/scss/mixins';
+@import 'bootstrap/scss/utilities';
+
+@import 'bootstrap/scss/root';
+@import 'bootstrap/scss/reboot';
+@import 'bootstrap/scss/type';
+@import 'bootstrap/scss/images';
+@import 'bootstrap/scss/containers';
+@import 'bootstrap/scss/grid';
+@import 'bootstrap/scss/buttons';
+@import 'bootstrap/scss/button-group';
+@import 'bootstrap/scss/nav';
+@import 'bootstrap/scss/navbar';
+@import 'bootstrap/scss/card';
+@import 'bootstrap/scss/transitions';
+@import 'bootstrap/scss/helpers';
+@import 'bootstrap/scss/utilities/api';
 
 /* Font family */
 @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap');
-
-/* --- Color set styles --- */
-@import './styles/variables';
-@import './styles/mixins';
 
 /* Background Colors */
 
@@ -72,6 +98,13 @@ html {
 :root {
     --bs-secondary-color: #{$text-secondary};
     --bs-secondary-rgb: #{$text-secondary-rgb};
+}
+
+/* Los atributos width/height del HTML evitan CLS, pero sin height:auto deforman la imagen:
+   Bootstrap solo aporta esa regla via .img-fluid, y no todas las imagenes la llevan.
+   Con esto los atributos siguen reservando la caja y la proporcion se respeta. */
+img {
+    height: auto;
 }
 
 /* Font */
