@@ -12,3 +12,6 @@ $moccasin: #ffe4b5; // Use for secondary accents, subtle highlights, or backgrou
 // 3.80:1 on $moccasin and 4.31:1 on $offwhite, both under the required 4.5:1.
 // This is Bootstrap's own $gray-700, which reaches 6.63:1 and 7.52:1 respectively.
 $text-secondary: #495057;
+// Mismo color en componentes RGB, para --bs-secondary-rgb. Se declara a mano en vez de
+// derivarlo con red()/green()/blue(), que estan deprecadas en Dart Sass.
+$text-secondary-rgb: 73, 80, 87;

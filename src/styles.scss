@@ -71,7 +71,7 @@ html {
    See $text-secondary in styles/_variables.scss for the measured ratios. */
 :root {
     --bs-secondary-color: #{$text-secondary};
-    --bs-secondary-rgb: #{red($text-secondary)}, #{green($text-secondary)}, #{blue($text-secondary)};
+    --bs-secondary-rgb: #{$text-secondary-rgb};
 }
 
 /* Font */
