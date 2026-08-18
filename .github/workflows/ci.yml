@@ -1,0 +1,38 @@
+name: CI
+
+# El unico gate real de este repo es la build: no hay tests todavia y `npm run build` es lo
+# unico que ejecuta strictTemplates, asi que un cambio en un .html puede pasar `tsc` y romper
+# el despliegue. Hasta ahora ese gate solo existia en la maquina de desarrollo, via hook local.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          # Lee .nvmrc para que CI, local y Vercel usen exactamente la misma version
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Tipos
+        run: npx tsc --noEmit -p tsconfig.app.json
+
+      - name: Build de produccion
+        run: npm run build
+
+      - name: Paridad de claves i18n
+        # useDefaultLang hace que una clave ausente en es.json caiga a ingles EN SILENCIO,
+        # asi que un desajuste no se ve hasta que alguien lo lee en la web.
+        run: node scripts/check-i18n.mjs

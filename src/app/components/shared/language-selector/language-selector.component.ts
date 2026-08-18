@@ -8,24 +8,21 @@ export const MAP_LANGUAGES: { code: string; country: string; lang: string; }[] =
   { code: 'es', country: 'es', lang: 'spanish' },
 ];
 
-const widgets: any = [ButtonComponent];
-const pipes: any = [TranslateModule];
-
 @Component({
   selector: 'app-language-selector',
-  imports: [...widgets, ...pipes],
+  imports: [ButtonComponent, TranslateModule],
   changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './language-selector.component.html'
 })
 export class LanguageSelectorComponent implements OnInit {
+  private translateService = inject(TranslateService);
+
 
   languages: { code: string; country: string; lang: string; }[] = MAP_LANGUAGES;
   languageList: string[] = [];
-  language: string = 'en';
+  language = 'en';
 
   private readonly document = inject(DOCUMENT);
-
-  constructor(private translateService: TranslateService) { }
 
   ngOnInit(): void {
     this.languageList = this.languages.map((item: { code: string; country: string; lang: string; }) => item.code);

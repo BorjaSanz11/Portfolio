@@ -1,9 +1,7 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { CardComponent, CircularButtonComponent } from '../../components/widgets';
 
-const widgets: any = [CardComponent];
-
-const fvTechs: Array<Partial<CircularButtonComponent>> = [
+const fvTechs: Partial<CircularButtonComponent>[] = [
   { tooltip: 'Angular', image: 'assets/images/carousel/Angular/angular_gradient_w60.png', classList: 'bg-offwhite text-danger-emphasis border border-danger-subtle', link: 'https://angular.dev/' },
   { tooltip: 'TypeScript', image: 'assets/images/carousel/TypeScript/ts-logo-128_w60.png', classList: 'bg-offwhite text-primary border border-primary', link: 'https://www.typescriptlang.org/' },
   { tooltip: 'Node.js', image: 'assets/images/carousel/Nodejs/nodejsStackedDark_w60.png', classList: 'bg-offwhite text-success-emphasis border border-success-subtle', link: 'https://nodejs.org/' },
@@ -13,7 +11,7 @@ const fvTechs: Array<Partial<CircularButtonComponent>> = [
   { tooltip: 'Jenkins', image: 'assets/images/carousel/Jenkins/Jenkins_w60.png', classList: 'bg-offwhite text-danger border border-danger', link: 'https://www.jenkins.io/' },
 ];
 
-const pcsTechs: Array<Partial<CircularButtonComponent>> = [
+const pcsTechs: Partial<CircularButtonComponent>[] = [
   { tooltip: 'Angular', image: 'assets/images/carousel/Angular/angular_gradient_w60.png', classList: 'bg-offwhite text-danger-emphasis border border-danger-subtle', link: 'https://angular.dev/' },
   { tooltip: 'TypeScript', image: 'assets/images/carousel/TypeScript/ts-logo-128_w60.png', classList: 'bg-offwhite text-primary border border-primary', link: 'https://www.typescriptlang.org/' },
   { tooltip: '.NET', image: 'assets/images/carousel/NET/MS_NET.jpg', classList: 'bg-offwhite text-primary-subtle border border-primary-subtle', link: 'https://dotnet.microsoft.com/es-es/' },
@@ -23,13 +21,13 @@ const pcsTechs: Array<Partial<CircularButtonComponent>> = [
 
 @Component({
   selector: 'app-projects',
-  imports: [...widgets],
+  imports: [CardComponent],
   changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './projects.component.html'
 })
 export class ProjectsComponent {
 
-  cards: Array<CardComponent> = [
+  cards: CardComponent[] = [
     {
       title: 'projects.pcs.title', subtitle: 'projects.pcs.subtitle', text: 'projects.pcs.text', media: { type: 'image', path: 'assets/images/projects/ValenciaportPCS.png' }, buttons: pcsTechs,
     },
@@ -42,6 +40,6 @@ export class ProjectsComponent {
     {
       title: 'projects.seamless.title', subtitle: 'projects.seamless.subtitle', text: 'projects.seamless.text', media: { type: 'video', path: 'nRx_toc24nw' }, buttons: fvTechs,
     },
-  ] as Array<CardComponent>;
+  ] as CardComponent[];
 
 }

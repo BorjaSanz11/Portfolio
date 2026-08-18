@@ -4,15 +4,12 @@ import { parseIconClasses } from '../../../services';
 import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 
-const directives: any = [NgStyle, NgClass, FontAwesomeModule];
-const modules: any = [TranslateModule];
-
 /**
  * `ButtonComponent`component
  */
 @Component({
   selector: 'app-button',
-  imports: [...directives, ...modules],
+  imports: [NgStyle, NgClass, FontAwesomeModule, TranslateModule],
   templateUrl: './button.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './button.component.scss'
@@ -21,7 +18,7 @@ export class ButtonComponent {
   /**
    * Text label to show in the button
    */
-  @Input() label: string = '';
+  @Input() label = '';
   /**
    * Styling classes for the button
    */
@@ -60,7 +57,7 @@ export class ButtonComponent {
    * with no colours it produced "linear-gradient(-45deg, )", which is truthy. Every button
    * therefore got the `.gradient` class and an invalid `background-image`.
    */
-  @Input() gradientColors: string = '';
+  @Input() gradientColors = '';
 
   get gradientCss(): string {
     return this.gradientColors ? `linear-gradient(-45deg, ${this.gradientColors})` : '';

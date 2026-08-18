@@ -71,7 +71,7 @@
 <ng-template #dataFigure let-item="item">
     <div class="d-flex flex-row align-items-center text-wrap" style="max-width: 150px;">
         <div class="h1 pe-2 d-flex flex-row flex-nowrap justify-content-center align-items-center">
-            <div [countUp]="item.highlight" [duration]="3000"></div>
+            <div [appCountUp]="item.highlight" [duration]="3000"></div>
             <p>{{ (item.unit ?? '') }}</p>
         </div>
         <p class="h6 text-secondary">{{ item.description | translate }}</p>

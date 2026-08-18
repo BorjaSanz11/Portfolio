@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, ViewChild, ChangeDetectionStrategy, inject } from '@angular/core';
 import { ButtonComponent } from './components/widgets';
 import { FontawesomeService } from './services';
 import { TranslateModule } from '@ngx-translate/core';
@@ -7,25 +7,22 @@ import { NgStyle, NgTemplateOutlet } from '@angular/common';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { FooterComponent, NavbarComponent } from './components/core';
 
-const directives: any = [NgTemplateOutlet, NgStyle];
-const modules: any = [TranslateModule, FontAwesomeModule];
-const components: any = [ButtonComponent, NavbarComponent, FooterComponent];
-const sections: any = [PresentationComponent, CarouselComponent, ExperienceComponent, ProjectsComponent, AboutMeComponent];
-
 @Component({
   selector: 'app-root',
-  imports: [...directives, ...modules, ...components, ...sections],
+  imports: [NgTemplateOutlet, NgStyle, TranslateModule, FontAwesomeModule, ButtonComponent, NavbarComponent, FooterComponent, PresentationComponent, CarouselComponent, ExperienceComponent, ProjectsComponent, AboutMeComponent],
   changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './app.component.html'
 })
 export class AppComponent implements AfterViewInit {
+  private fontawesomeService = inject(FontawesomeService);
+
 
   @ViewChild('navbar') navbar!: ElementRef;
 
-  hideLogoUsageInfo: boolean = true;
-  navbarHeight: number = 30;
+  hideLogoUsageInfo = true;
+  navbarHeight = 30;
 
-  expertiseCarouselItems: Array<CarouselItem> = [
+  expertiseCarouselItems: CarouselItem[] = [
     {
       sourcePath: 'assets/images/carousel/Angular/angular_gradient_w60.png',
       label: 'Angular',
@@ -58,7 +55,7 @@ export class AppComponent implements AfterViewInit {
     },
   ];
 
-  furtherKnowledgeCarouselItems: Array<CarouselItem> = [
+  furtherKnowledgeCarouselItems: CarouselItem[] = [
     {
       sourcePath: 'assets/images/carousel/Kubernetes/kubernetes_w60.png',
       label: 'Kubernetes',
@@ -102,12 +99,6 @@ export class AppComponent implements AfterViewInit {
       licenseLink: 'https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks'
     }
   ];
-
-  constructor(
-    // Injecting it is what instantiates the service, which registers the icon library
-    // and starts dom.watch(). Removing this line removes every icon from the site.
-    private fontawesomeService: FontawesomeService,
-  ) { }
 
   ngAfterViewInit(): void {
     if (this.navbar?.nativeElement) {

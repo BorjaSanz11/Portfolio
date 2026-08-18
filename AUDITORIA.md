@@ -1028,3 +1028,35 @@ guarda — `language-selector.component.ts:32`, `presentation.component.ts:96`,
 
 **Orden recomendado:** haz primero los metadatos estáticos (S1), que resuelven el 80 % del dolor
 real por el 5 % del esfuerzo. Deja el prerender para después de la migración de Angular.
+
+---
+
+# Corrección: un falso hallazgo por limitación de la herramienta
+
+Durante la ejecución llegué a afirmar que **las cuatro cifras de la cabecera no se
+renderizaban en producción**. **Era falso**, y conviene dejarlo escrito porque el modo de
+fallo se puede repetir.
+
+Lo medí en el panel de navegador y salían vacías, tanto en local como en el sitio real. Pero
+al comprobarlo a fondo:
+
+```
+document.hidden      : true
+visibilityState      : "hidden"
+frames de rAF en 1 s : 0
+```
+
+**El panel nunca compone la página, así que `requestAnimationFrame` no se ejecuta.** La
+directiva original se apoyaba en `animationFrameScheduler` de RxJS, que es rAF, de modo que
+salía vacía **en el instrumento**, no en el navegador de un usuario.
+
+**Lección para futuras auditorías con esta herramienta:** cualquier cosa que dependa de rAF
+—animaciones, contadores, transiciones medidas por frame— no se puede validar aquí. Lo que sí
+es fiable: layout (`getBoundingClientRect`), CSSOM, `elementFromPoint`, red y árbol de
+accesibilidad. Los otros dos hallazgos de contenido invisible (los iconos de FontAwesome y las
+formas de fondo) **no dependen de rAF** y siguen siendo reales: se confirmaron con caja 0×0 y
+ausencia de nodos SVG, y el arreglo se verificó con las mismas medidas.
+
+La directiva se reescribió igualmente, pero por un motivo distinto y menor: ahora garantiza
+que la cifra aparece aunque rAF esté pausado (pestaña en segundo plano, ahorro de energía) en
+vez de quedarse en blanco, y respeta `prefers-reduced-motion`.

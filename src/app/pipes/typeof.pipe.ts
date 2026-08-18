@@ -6,7 +6,7 @@ import { Pipe, PipeTransform } from '@angular/core';
 })
 export class TypeofPipe implements PipeTransform {
 
-  transform(value: any, type: string): boolean { return typeof value === type; }
+  transform(value: unknown, type: string): boolean { return typeof value === type; }
 
 }
 

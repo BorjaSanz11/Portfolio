@@ -4,11 +4,9 @@ import { NgClass, NgTemplateOutlet } from '@angular/common';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { parseIconClasses } from '../../../services';
 
-const modules: any = [TranslateModule, NgTemplateOutlet, NgClass, FontAwesomeModule];
-
 @Component({
   selector: 'app-circular-button',
-  imports: [...modules],
+  imports: [TranslateModule, NgTemplateOutlet, NgClass, FontAwesomeModule],
   templateUrl: './circular-button.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './circular-button.component.scss'

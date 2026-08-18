@@ -4,28 +4,24 @@ import { TranslateModule } from '@ngx-translate/core';
 import { CountUpDirective } from '../../directives';
 import { ButtonComponent, CircularButtonComponent } from '../../components/widgets';
 
-const modules: any = [TranslateModule];
-const directives: any = [NgTemplateOutlet, CountUpDirective];
-const components: any = [ButtonComponent, CircularButtonComponent];
-
 /** Ancho a partir del cual se muestran los bocadillos. Coincide con el `md` de Bootstrap. */
 const BUBBLES_MIN_WIDTH = 768;
 
-const dataFigures: Array<{ highlight?: number; unit?: string; description?: string; }> = [
+const dataFigures: { highlight?: number; unit?: string; description?: string; }[] = [
   { highlight: 4, description: 'presentation.yearsOfExperience' },
   { highlight: 5, description: 'presentation.technologiesMastered' },
   { highlight: 6, description: 'presentation.applicationsDeveloped' },
   { highlight: 100, unit: '%', description: 'presentation.customerSatisfaction' },
 ];
 
-const socials: Array<Partial<CircularButtonComponent>> = [
+const socials: Partial<CircularButtonComponent>[] = [
   { tooltip: 'LinkedIn', icon: 'fab fa-linkedin fa-2x', classList: 'bg-white text-primary', link: 'https://www.linkedin.com/in/borjasanzgresa/' },
   { tooltip: 'GitHub', icon: 'fab fa-github fa-2x', classList: 'bg-white text-dark', link: 'https://github.com/BorjaSanz11' },
 ];
 
 @Component({
   selector: 'app-presentation',
-  imports: [...modules, ...directives, ...components],
+  imports: [TranslateModule, NgTemplateOutlet, CountUpDirective, ButtonComponent, CircularButtonComponent],
   templateUrl: './presentation.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './presentation.component.scss'
@@ -48,8 +44,8 @@ export class PresentationComponent implements AfterViewInit {
    */
   readonly screenWidth = signal(window.innerWidth);
 
-  dataFigures: Array<{ highlight?: number; unit?: string; description?: string; }> = dataFigures;
-  socials: Array<Partial<CircularButtonComponent>> = socials;
+  dataFigures: { highlight?: number; unit?: string; description?: string; }[] = dataFigures;
+  socials: Partial<CircularButtonComponent>[] = socials;
 
   ngAfterViewInit(): void {
     const image = this.bgImage.nativeElement;
@@ -117,7 +113,7 @@ export class PresentationComponent implements AfterViewInit {
   }
 
   downloadCV(): void {
-    const assetPath: string = `assets/files/CV_Portfolio_${localStorage.getItem('lang')?.toUpperCase() ?? 'EN'}.pdf`;
+    const assetPath = `assets/files/CV_Portfolio_${localStorage.getItem('lang')?.toUpperCase() ?? 'EN'}.pdf`;
     window.open(assetPath, '_blank');
   }
 }

@@ -5,10 +5,6 @@ import { NgClass, NgTemplateOutlet } from '@angular/common';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 
-const components: any = [LanguageSelectorComponent];
-const modules: any = [TranslateModule, NgbModule, FontAwesomeModule];
-const directives: any = [NgClass, NgTemplateOutlet];
-
 interface NavbarItem {
   name: string;
   path?: string;
@@ -20,7 +16,7 @@ const items: readonly NavbarItem[] = [
 
 @Component({
   selector: 'app-navbar',
-  imports: [...components, ...modules, ...directives],
+  imports: [LanguageSelectorComponent, TranslateModule, NgbModule, FontAwesomeModule, NgClass, NgTemplateOutlet],
   templateUrl: './navbar.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './navbar.component.scss'
@@ -28,7 +24,7 @@ const items: readonly NavbarItem[] = [
 export class NavbarComponent {
 
   items: readonly NavbarItem[] = items;
-  active: number = 0;
-  isCollapsed: boolean = true;
+  active = 0;
+  isCollapsed = true;
 
 }

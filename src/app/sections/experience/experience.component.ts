@@ -1,8 +1,6 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TimelineComponent, TimelineNode } from '../../components/shared';
 
-const components: any = [TimelineComponent];
-
 const timelineNodes: TimelineNode[] = [
   { title: 'experience.fv.title', subtitle: 'experience.fv.subtitle', time: 'experience.fv.time', text: 'experience.fv.text', image: 'assets/images/FV_w60.webp', link: 'https://www.fundacion.valenciaport.com/' },
   { title: 'experience.upv.title', subtitle: 'experience.upv.subtitle', time: 'experience.upv.time', text: 'experience.upv.text', image: 'assets/images/UPV.png', link: 'https://www.upv.es/' },
@@ -12,7 +10,7 @@ const timelineNodes: TimelineNode[] = [
 
 @Component({
   selector: 'app-experience',
-  imports: [...components],
+  imports: [TimelineComponent],
   changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './experience.component.html'
 })

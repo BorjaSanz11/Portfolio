@@ -2,9 +2,6 @@ import { AfterViewInit, Component, ElementRef, Input, ViewChild, ChangeDetection
 import { TranslateModule } from '@ngx-translate/core';
 import { NgClass } from '@angular/common';
 
-const directives: any = [NgClass];
-const modules: any = [TranslateModule];
-
 export interface CarouselItem {
   sourcePath: string;
   label: string;
@@ -14,7 +11,7 @@ export interface CarouselItem {
 
 @Component({
   selector: 'app-carousel',
-  imports: [...modules, ...directives],
+  imports: [TranslateModule, NgClass],
   templateUrl: './carousel.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './carousel.component.scss'
@@ -23,13 +20,11 @@ export class CarouselComponent implements AfterViewInit {
 
   @ViewChild('carouselWrap') carouselWrap!: ElementRef;
 
-  @Input() items: Array<CarouselItem> = [];
-  @Input() reverseSlideDirection: boolean = false;
-  @Input() carouselClass: string = '';
+  @Input() items: CarouselItem[] = [];
+  @Input() reverseSlideDirection = false;
+  @Input() carouselClass = '';
 
-  keyFrame: string = 'calc(-4 * 250px)';
-
-  constructor() { }
+  keyFrame = 'calc(-4 * 250px)';
 
   ngAfterViewInit(): void {
     this.setColumns();

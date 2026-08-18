@@ -6,11 +6,6 @@ import { YouTubePlayer } from '@angular/youtube-player';
 import { CircularButtonComponent } from '../circular-button/circular-button.component';
 import { TypeofPipe } from '../../../pipes';
 
-const directives: any = [NgClass, NgStyle, NgTemplateOutlet];
-const widgets: any = [ButtonComponent, CircularButtonComponent];
-const modules: any = [TranslateModule, YouTubePlayer];
-const pipes: any = [TypeofPipe];
-
 export interface CardMediaItem {
   path?: string; type: 'image' | 'video'; classList?: string; altText?: string;
 }
@@ -36,11 +31,11 @@ export class CardComponent implements AfterViewInit {
   @Input() subtitle?: string = '';
   @Input() text?: string = '';
   @Input() media?: CardMediaItem;
-  @Input() buttons?: Array<Partial<ButtonComponent | CircularButtonComponent>> = [];
+  @Input() buttons?: Partial<ButtonComponent | CircularButtonComponent>[] = [];
 
   mediaContainerSize: { width: number; height: number } = { width: 0, height: 0 };
   lineNumber: number = DEFAULT_LINE_CLAMP;
-  showMoreText: boolean = false;
+  showMoreText = false;
 
   private readonly cdr = inject(ChangeDetectorRef);
   private readonly destroyRef = inject(DestroyRef);
