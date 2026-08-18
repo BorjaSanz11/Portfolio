@@ -16,8 +16,9 @@
   <span class="icon {{classList ?? ''}}">
     <span class="icon-tooltip {{classList ?? ''}}">{{ (tooltip ?? '') | translate }}</span>
     <span>
-      @if (!!icon) {
-        <i [class]="icon" aria-hidden="true"></i>
+      @if (parsedIcon(); as fa) {
+        <fa-icon [icon]="fa.icon" [size]="$any(fa.size)" [animation]="$any(fa.animation)"
+          [ngClass]="fa.extraClasses"></fa-icon>
       } @else {
         <img class="img-fluid" [src]="image" alt="" style="width: 100%; height: auto;">
       }

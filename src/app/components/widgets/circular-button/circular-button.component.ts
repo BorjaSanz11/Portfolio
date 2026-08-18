@@ -1,8 +1,10 @@
 import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
-import { NgTemplateOutlet } from '@angular/common';
+import { NgClass, NgTemplateOutlet } from '@angular/common';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { parseIconClasses } from '../../../services';
 
-const modules: any = [TranslateModule, NgTemplateOutlet];
+const modules: any = [TranslateModule, NgTemplateOutlet, NgClass, FontAwesomeModule];
 
 @Component({
   selector: 'app-circular-button',
@@ -26,6 +28,9 @@ export class CircularButtonComponent {
    * el host. De ahi venian los `$event.stopPropagation()` repartidos por las plantillas,
    * que eran un parche y no una necesidad.
    */
+  /** Traduce la cadena de clases a lo que espera <fa-icon>. null si no es de FontAwesome. */
+  parsedIcon() { return parseIconClasses(this.icon); }
+
   @Output() clicked: EventEmitter<MouseEvent> = new EventEmitter<MouseEvent>();
 
 }

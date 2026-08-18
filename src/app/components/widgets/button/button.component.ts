@@ -1,8 +1,10 @@
 import { NgClass, NgStyle } from '@angular/common';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { parseIconClasses } from '../../../services';
 import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 
-const directives: any = [NgStyle, NgClass];
+const directives: any = [NgStyle, NgClass, FontAwesomeModule];
 const modules: any = [TranslateModule];
 
 /**
@@ -63,6 +65,9 @@ export class ButtonComponent {
   get gradientCss(): string {
     return this.gradientColors ? `linear-gradient(-45deg, ${this.gradientColors})` : '';
   }
+
+  /** Traduce la cadena de clases a lo que espera <fa-icon>. null si no es de FontAwesome. */
+  parsedIcon() { return parseIconClasses(this.icon); }
 
   @Output() clicked: EventEmitter<MouseEvent> = new EventEmitter<MouseEvent>();
 

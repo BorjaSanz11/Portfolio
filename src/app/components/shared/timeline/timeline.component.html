@@ -6,7 +6,9 @@
                 <img [src]="node.image" class="img-fluid object-fit-cover" alt="">
             }
             @else if (node.icon) {
-                <i [class]="node.icon" aria-hidden="true"></i>
+                @if (parseIcon(node.icon); as fa) {
+                    <fa-icon [icon]="fa.icon" [animation]="$any(fa.animation)" [ngClass]="fa.extraClasses"></fa-icon>
+                }
             }
         </div>
         <div class="text-box">

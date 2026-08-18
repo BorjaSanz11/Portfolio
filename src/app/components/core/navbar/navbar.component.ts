@@ -3,9 +3,10 @@ import { LanguageSelectorComponent } from '../../shared';
 import { TranslateModule } from '@ngx-translate/core';
 import { NgClass, NgTemplateOutlet } from '@angular/common';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 
 const components: any = [LanguageSelectorComponent];
-const modules: any = [TranslateModule, NgbModule];
+const modules: any = [TranslateModule, NgbModule, FontAwesomeModule];
 const directives: any = [NgClass, NgTemplateOutlet];
 
 interface NavbarItem {

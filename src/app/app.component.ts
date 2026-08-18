@@ -4,10 +4,11 @@ import { FontawesomeService } from './services';
 import { TranslateModule } from '@ngx-translate/core';
 import { AboutMeComponent, CarouselComponent, CarouselItem, ExperienceComponent, PresentationComponent, ProjectsComponent } from './sections';
 import { NgStyle, NgTemplateOutlet } from '@angular/common';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { FooterComponent, NavbarComponent } from './components/core';
 
 const directives: any = [NgTemplateOutlet, NgStyle];
-const modules: any = [TranslateModule];
+const modules: any = [TranslateModule, FontAwesomeModule];
 const components: any = [ButtonComponent, NavbarComponent, FooterComponent];
 const sections: any = [PresentationComponent, CarouselComponent, ExperienceComponent, ProjectsComponent, AboutMeComponent];
 

@@ -10,7 +10,7 @@
         <button type="button" class="navbar-toggler border-0 bg-transparent rounded-pill"
             aria-controls="navbarNav" [attr.aria-expanded]="!isCollapsed" aria-label="Toggle navigation"
             (click)="isCollapsed = !isCollapsed">
-            <i class="fa-solid fa-bars fa-2x text-moccasin" aria-hidden="true"></i>
+            <fa-icon [icon]="['fas','bars']" size="2x" class="text-moccasin"></fa-icon>
         </button>
         <div id="navbarNav" [ngbCollapse]="isCollapsed" [ngClass]="{'collapse navbar-collapse': true, 'ps-3': !isCollapsed }">
             <ul class="navbar-nav ms-auto">

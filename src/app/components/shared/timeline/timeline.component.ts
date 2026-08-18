@@ -1,10 +1,12 @@
 import { NgClass } from '@angular/common';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { parseIconClasses } from '../../../services';
 import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { TypeofPipe } from '../../../pipes';
 import { ButtonComponent } from '../../widgets';
 
-const directives: any = [NgClass];
+const directives: any = [NgClass, FontAwesomeModule];
 const modules: any = [TranslateModule]
 const pipes: any = [TypeofPipe];
 const components: any = [ButtonComponent];
@@ -29,6 +31,8 @@ export interface TimelineNode {
 export class TimelineComponent {
 
   @Input() nodes: TimelineNode[] = [];
+
+  parseIcon(classes: string | undefined) { return parseIconClasses(classes); }
 
   openLink(url: string | undefined): void {
     if (!url) { return; }
