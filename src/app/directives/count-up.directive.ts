@@ -9,16 +9,18 @@ const easeOutQuad = (x: number): number => x * (2 - x);
  * Sustituye a una implementacion con combineLatest + switchMap + interval sobre
  * animationFrameScheduler, cortada con takeUntil(DestroyService). Era mucha maquinaria RxJS
  * para animar un numero, y arrastraba DestroyService, un servicio con `providedIn: 'root'`
- * que ademas se declaraba en los `providers` de la directiva (contradictorio: quien lo
- * inyectara sin proveerlo obtenia el singleton de raiz, cuyo ngOnDestroy solo corre al
- * destruir la aplicacion entera).
+ * que ademas se declaraba en los `providers` de la directiva.
  *
- * Lo importante de esta version son las dos garantias, que la anterior no daba:
+ * Tres cosas que importan y que se aprendieron midiendo:
  *
- * 1. Si requestAnimationFrame no llega a ejecutarse -- pestana en segundo plano, pagina no
- *    compuesta, ahorro de energia -- un temporizador de respaldo escribe igualmente el valor
- *    final. Antes, en ese escenario, la cifra se quedaba EN BLANCO.
- * 2. Con `prefers-reduced-motion` se pinta el valor final directamente, sin animar.
+ * 1. Solo se escribe en el DOM cuando CAMBIA el numero redondeado. Contando hasta 4 son 5
+ *    escrituras en vez de una por frame, y cada escritura fuerza layout porque el ancho del
+ *    texto cambia dentro de un flex. La version original lo hacia con distinctUntilChanged;
+ *    al reescribirla lo perdi y costo ~1,4 s de TBT en Lighthouse.
+ * 2. Si requestAnimationFrame no llega a ejecutarse (pestana en segundo plano, pagina no
+ *    compuesta, ahorro de energia), un temporizador de respaldo escribe el valor final. Sin
+ *    el, la cifra se quedaria en blanco.
+ * 3. Con `prefers-reduced-motion` se pinta el valor final directamente, sin animar.
  */
 @Directive({
   selector: '[appCountUp]',
@@ -30,16 +32,15 @@ export class CountUpDirective implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
 
   @Input('appCountUp') count = 0;
-  @Input() duration = 2000;
+  @Input() duration = 1200;
 
   ngOnInit(): void {
     const element = this.elementRef.nativeElement;
     const target = this.count;
     const duration = this.duration;
-
     const pintar = (valor: number): void => { element.textContent = String(valor); };
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (duration <= 0 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       pintar(target);
       return;
     }
@@ -48,17 +49,17 @@ export class CountUpDirective implements OnInit {
 
     let frame = 0;
     let terminado = false;
+    let ultimo = 0;
+    const start = performance.now();
 
     const step = (now: number): void => {
       const progress = Math.min((now - start) / duration, 1);
-      pintar(Math.round(easeOutQuad(progress) * target));
+      const valor = Math.round(easeOutQuad(progress) * target);
+      if (valor !== ultimo) { ultimo = valor; pintar(valor); }
       if (progress < 1) { frame = requestAnimationFrame(step); } else { terminado = true; }
     };
 
-    const start = performance.now();
     frame = requestAnimationFrame(step);
-
-    // Respaldo: si rAF nunca corre, la cifra no se queda en 0.
     const respaldo = setTimeout(() => { if (!terminado) { pintar(target); } }, duration + 500);
 
     this.destroyRef.onDestroy(() => {

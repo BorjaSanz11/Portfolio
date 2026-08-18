@@ -80,12 +80,14 @@
 .bg-surface { background-color: var(--brand-surface); }
 .bg-khaki { background-color: var(--brand-accent); }
 .bg-moccasin { background-color: var(--brand-accent-soft); }
+.bg-surface-alt { background-color: var(--brand-surface-2); }
 .text-brand { color: var(--brand-text); }
 .text-moccasin { color: var(--brand-accent-soft); }
 .border-moccasin { border-color: var(--brand-border); }
 
-/* bg-light y bg-body-tertiary de Bootstrap se usan en una seccion y en el navbar; en oscuro
-   Bootstrap los resuelve solo gracias a data-bs-theme. */
+/* Ojo con las utilidades de color de Bootstrap: .bg-light tiene un valor FIJO (#f8f9fa) y no
+   voltea con data-bs-theme. Usarla dejaba la seccion de conocimientos en gris claro con texto
+   claro encima: 1.16 de contraste. Por eso existe .bg-surface-alt. */
 
 /* --- End of color set styles section --- */
 
