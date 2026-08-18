@@ -1,11 +1,11 @@
 .border-moccasin {
-    border: 1px solid #ffe4b5;
+    border: 1px solid var(--brand-border);
 }
 
 .bg-card-header {
-    background-color: #f8eed6;
+    background-color: var(--brand-surface-2);
 }
 
 .bg-card-footer {
-    background-color: #f8eed6;
+    background-color: var(--brand-surface-2);
 }

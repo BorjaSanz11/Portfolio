@@ -6,7 +6,8 @@
     "common": {
         "close": "Cerrar",
         "present": "Presente",
-        "languageSelector": "Selector de idioma"
+        "languageSelector": "Selector de idioma",
+        "toggleTheme": "Cambiar a modo oscuro"
     },
     "author": "Borja Sanz Gresa",
     "role": "Desarrollador web full stack",

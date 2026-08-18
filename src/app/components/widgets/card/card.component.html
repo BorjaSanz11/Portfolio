@@ -55,12 +55,12 @@
                     <div class="flex-grow-1 d-flex justify-content-end p-2">
                         @if (showMoreText) {
                             <app-button label="projects.showLess"
-                                gradientColors="#f0e68c, #faf5e9, #ffe4b5" buttonClass="border border-dark rounded-pill"
+                                gradientColors="var(--brand-accent), var(--brand-bg), var(--brand-accent-soft)" buttonClass="border border-moccasin rounded-pill"
                                 icon="fa-solid fa-chevron-up"
                                 (clicked)="showMoreText = !showMoreText"></app-button>
                         } @else {
                             <app-button label="projects.showMore"                            
-                                gradientColors="#f0e68c, #faf5e9, #ffe4b5" buttonClass="border border-dark rounded-pill"
+                                gradientColors="var(--brand-accent), var(--brand-bg), var(--brand-accent-soft)" buttonClass="border border-moccasin rounded-pill"
                                 icon="fa-solid fa-chevron-down fa-bounce"
                                 (clicked)="showMoreText = !showMoreText"></app-button>
                         }

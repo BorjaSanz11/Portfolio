@@ -4,6 +4,7 @@ import { FaIconLibrary } from '@fortawesome/angular-fontawesome';
 import {
   faBars, faBriefcase, faChevronDown, faChevronUp, faChildren, faCircleXmark,
   faCircleInfo, faFile, faLaptopCode, faLightbulb, faSchool, faSquareUpRight, faUserTie,
+  faSun, faMoon,
 } from '@fortawesome/free-solid-svg-icons';
 import { faCircleDown, faLightbulb as faLightbulbRegular } from '@fortawesome/free-regular-svg-icons';
 import { faGithub, faLinkedin } from '@fortawesome/free-brands-svg-icons';
@@ -39,6 +40,7 @@ export class FontawesomeService {
     this.library.addIcons(
       faBars, faBriefcase, faChevronDown, faChevronUp, faChildren, faCircleXmark,
       faCircleInfo, faFile, faLaptopCode, faLightbulb, faSchool, faSquareUpRight, faUserTie,
+      faSun, faMoon,
       faCircleDown, faLightbulbRegular,
       faGithub, faLinkedin,
     );

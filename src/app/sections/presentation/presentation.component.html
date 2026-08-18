@@ -6,7 +6,7 @@
     <div class="position-absolute top-0 start-0 w-100 h-100 overflow-hidden" aria-hidden="true">
         <div class="position-absolute top-0 start-0 w-100 h-100 d-flex justify-content-center align-items-start">
             <div class="position-relative bg-shape-one bg-khaki opacity-50 bg-blur"></div>
-            <div class="position-relative bg-shape-two bg-white opacity-50 bg-blur"></div>
+            <div class="position-relative bg-shape-two bg-surface opacity-50 bg-blur"></div>
             <div class="position-relative bg-shape-two bg-moccasin opacity-50 bg-blur"></div>
         </div>
     </div>
@@ -35,7 +35,7 @@
             }
             <!-- Unico h1 de la pagina. Antes era un div, asi que el arbol de encabezados
                  empezaba en h4 y solo existia dentro de las tarjetas de proyectos. -->
-            <h1 class="z-3 d-flex justify-content-center position-absolute text-black fw-bold mb-0"
+            <h1 class="z-3 d-flex justify-content-center position-absolute text-brand fw-bold mb-0"
                 style="bottom: -5vh; font-size: 6vw">
                 {{ 'author' | translate }}
             </h1>
@@ -45,7 +45,7 @@
         </div>
         <div class="w-100 pt-2 d-flex justify-content-center">
             <app-button label="presentation.downloadCV" icon="fa-regular fa-circle-down"
-                gradientColors="#f0e68c, #faf5e9, #ffe4b5" buttonClass="border border-dark rounded-pill"
+                gradientColors="var(--brand-accent), var(--brand-bg), var(--brand-accent-soft)" buttonClass="border border-moccasin rounded-pill"
                 (clicked)="downloadCV()">
             </app-button>            
         </div>

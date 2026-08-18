@@ -12,6 +12,18 @@ $moccasin: #ffe4b5; // Use for secondary accents, subtle highlights, or backgrou
 // 3.80:1 on $moccasin and 4.31:1 on $offwhite, both under the required 4.5:1.
 // This is Bootstrap's own $gray-700, which reaches 6.63:1 and 7.52:1 respectively.
 $text-secondary: #495057;
-// Mismo color en componentes RGB, para --bs-secondary-rgb. Se declara a mano en vez de
-// derivarlo con red()/green()/blue(), que estan deprecadas en Dart Sass.
 $text-secondary-rgb: 73, 80, 87;
+
+// --- Dark theme ---------------------------------------------------------------------------
+// The identity is warm (cream, khaki, moccasin), so the dark palette keeps that warmth
+// instead of flipping to a neutral grey: near-black with a brown cast, and accents
+// desaturated just enough to sit on it without glowing.
+$dark-bg: #17140f;
+$dark-surface: #221e18;
+$dark-surface-2: #2b2519;
+$dark-accent: #d9c96b; // khaki, toned down
+$dark-accent-soft: #3a3226; // moccasin turned into a surface tint
+$dark-border: #4a3f2e;
+$dark-text: #ece7dd;
+$dark-text-secondary: #b9b1a3;
+$dark-text-secondary-rgb: 185, 177, 163;

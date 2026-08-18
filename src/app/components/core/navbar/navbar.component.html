@@ -18,7 +18,10 @@
                     <ng-container *ngTemplateOutlet="navBarItem; context: { item: item, index: index }"></ng-container>
                 }
             </ul>
-            <app-language-selector [ngClass]="{ 'ms-auto px-2': isCollapsed, 'd-flex justify-content-end': !isCollapsed }"></app-language-selector>
+            <div class="d-flex align-items-center gap-2 ms-auto">
+                <app-theme-toggle></app-theme-toggle>
+                <app-language-selector [ngClass]="{ 'ms-auto px-2': isCollapsed, 'd-flex justify-content-end': !isCollapsed }"></app-language-selector>
+            </div>
         </div>
     </div>
 </nav>

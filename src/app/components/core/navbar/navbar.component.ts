@@ -1,5 +1,5 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { LanguageSelectorComponent } from '../../shared';
+import { LanguageSelectorComponent, ThemeToggleComponent } from '../../shared';
 import { TranslateModule } from '@ngx-translate/core';
 import { NgClass, NgTemplateOutlet } from '@angular/common';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
@@ -16,7 +16,7 @@ const items: readonly NavbarItem[] = [
 
 @Component({
   selector: 'app-navbar',
-  imports: [LanguageSelectorComponent, TranslateModule, NgbModule, FontAwesomeModule, NgClass, NgTemplateOutlet],
+  imports: [LanguageSelectorComponent, ThemeToggleComponent, TranslateModule, NgbModule, FontAwesomeModule, NgClass, NgTemplateOutlet],
   templateUrl: './navbar.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './navbar.component.scss'

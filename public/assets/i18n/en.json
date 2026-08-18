@@ -6,7 +6,8 @@
     "common": {
         "close": "Close",
         "present": "Present",
-        "languageSelector": "Language selector"
+        "languageSelector": "Language selector",
+        "toggleTheme": "Toggle dark mode"
     },
     "author": "Borja Sanz Gresa",
     "role": "Full-stack web developer",

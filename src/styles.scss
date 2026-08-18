@@ -34,53 +34,58 @@
 /* Font family */
 @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap');
 
-/* Background Colors */
+/* --- Tema: tokens que cambian entre claro y oscuro -----------------------------------------
+   Todo el color de marca pasa por estas variables. Los componentes ya no llevan hex a fuego,
+   asi que anadir o ajustar un tema es tocar solo este bloque.
+   Se usa el atributo data-bs-theme de Bootstrap 5.3 para que sus propios componentes
+   (navbar, card, botones) cambien a la vez que los de la marca. */
+:root,
+[data-bs-theme="light"] {
+    --brand-bg: #{$offwhite};
+    --brand-surface: #{$white};
+    --brand-surface-2: #f8eed6;
+    --brand-accent: #{$khaki};
+    --brand-accent-soft: #{$moccasin};
+    --brand-border: #{$moccasin};
+    --brand-text: #212529;
+    --brand-shadow: rgba(181, 181, 181, 0.9);
 
-// Primary bg color
-.bg-offwhite {
-    @include bg-color($offwhite);
-    // Use for sections or components where a softer background is needed to reduce contrast and glare.
+    --bs-secondary-color: #{$text-secondary};
+    --bs-secondary-rgb: #{$text-secondary-rgb};
 }
 
-// Main content background and text
-.bg-white {
-    @include bg-color($white);
-    // Use for main content areas where you need a clean, bright background.
+[data-bs-theme="dark"] {
+    --brand-bg: #{$dark-bg};
+    --brand-surface: #{$dark-surface};
+    --brand-surface-2: #{$dark-surface-2};
+    --brand-accent: #{$dark-accent};
+    --brand-accent-soft: #{$dark-accent-soft};
+    --brand-border: #{$dark-border};
+    --brand-text: #{$dark-text};
+    --brand-shadow: rgba(0, 0, 0, 0.6);
+
+    --bs-secondary-color: #{$dark-text-secondary};
+    --bs-secondary-rgb: #{$dark-text-secondary-rgb};
+    --bs-body-bg: #{$dark-bg};
+    --bs-body-color: #{$dark-text};
+    --bs-emphasis-color: #{$dark-text};
+    --bs-border-color: #{$dark-border};
 }
 
-/* Accent Background Colors */
+/* Clases de marca, resueltas por token.
+   bg-white y text-black se renombraron a bg-surface y text-brand: son utilidades de
+   Bootstrap con !important, asi que redefinirlas no funcionaba y las secciones se quedaban
+   en blanco puro tambien en modo oscuro (h2 claro sobre blanco: contraste 1.23). */
+.bg-offwhite { background-color: var(--brand-bg); }
+.bg-surface { background-color: var(--brand-surface); }
+.bg-khaki { background-color: var(--brand-accent); }
+.bg-moccasin { background-color: var(--brand-accent-soft); }
+.text-brand { color: var(--brand-text); }
+.text-moccasin { color: var(--brand-accent-soft); }
+.border-moccasin { border-color: var(--brand-border); }
 
-// Accent color for highlights or buttons
-.bg-khaki {
-    @include bg-color($khaki);
-    // Use for buttons, highlighted sections, or areas where you want to draw user attention.
-}
-
-// Secondary accent color for backgrounds or subtle highlights
-.bg-moccasin {
-    @include bg-color($moccasin);
-    // Use for background panels, subtle highlights, or secondary buttons.
-}
-
-/* Primary Text Colors */
-
-// Primary text color
-.text-black {
-    @include text-color($black);
-    // Use for most text content to ensure readability against lighter backgrounds.
-}
-
-/* Accent Text Colors */
-.text-moccasin {
-    @include text-color($moccasin);
-    // Use for text that needs to stand out on darker backgrounds or for secondary information.
-}
-
-/* Border Colors */
-.border-moccasin {
-    @include border-color($moccasin);
-    // Use for subtle borders around panels or less prominent elements.
-}
+/* bg-light y bg-body-tertiary de Bootstrap se usan en una seccion y en el navbar; en oscuro
+   Bootstrap los resuelve solo gracias a data-bs-theme. */
 
 /* --- End of color set styles section --- */
 
@@ -88,23 +93,6 @@
    section heading hidden underneath it. */
 html {
     scroll-padding-top: 5rem;
-}
-
-/* Accessible secondary text.
-   Overriding the Bootstrap tokens fixes every usage at once, instead of patching each one.
-   Both variables are needed and they are not interchangeable: `.text-secondary` resolves
-   through `--bs-secondary-rgb`, while `.text-body-secondary` uses `--bs-secondary-color`.
-   See $text-secondary in styles/_variables.scss for the measured ratios. */
-:root {
-    --bs-secondary-color: #{$text-secondary};
-    --bs-secondary-rgb: #{$text-secondary-rgb};
-}
-
-/* Los atributos width/height del HTML evitan CLS, pero sin height:auto deforman la imagen:
-   Bootstrap solo aporta esa regla via .img-fluid, y no todas las imagenes la llevan.
-   Con esto los atributos siguen reservando la caja y la proporcion se respeta. */
-img {
-    height: auto;
 }
 
 /* Font */

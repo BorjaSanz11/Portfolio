@@ -1,0 +1,24 @@
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid var(--brand-border);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--bs-body-color);
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.theme-toggle:hover {
+    background-color: var(--brand-accent-soft);
+    transform: scale(1.05);
+}
+
+.theme-toggle:focus-visible {
+    outline: 3px solid var(--bs-secondary-color);
+    outline-offset: 2px;
+}

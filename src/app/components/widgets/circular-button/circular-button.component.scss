@@ -31,7 +31,7 @@
     opacity: 0;
     pointer-events: none;
     transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-    border: 1px solid #ffe4b5;
+    border: 1px solid var(--brand-border);
 }
 
 .wrapper .icon-tooltip::before {
@@ -39,7 +39,7 @@
     content: "";
     height: 8px;
     width: 8px;
-    background: #ffffff;
+    background: var(--brand-surface);
     bottom: -3px;
     left: 50%;
     transform: translate(-50%) rotate(45deg);
@@ -71,7 +71,7 @@
 /* Anillo de foco propio: el contenedor recorta el del navegador. */
 .wrapper a:focus-visible,
 .wrapper button:focus-visible {
-    outline: 3px solid #495057;
+    outline: 3px solid var(--bs-secondary-color);
     outline-offset: 2px;
     border-radius: 50%;
 }

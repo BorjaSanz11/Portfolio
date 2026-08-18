@@ -8,7 +8,7 @@
     </section>
     <!-- End of presentation section -->
     <!-- Section: expertise -->
-    <section id="skills" class="py-4 bg-white border-top">
+    <section id="skills" class="py-4 bg-surface border-top">
         <div class="w-100 px-4 py-1 d-flex flex-row flex-nowrap align-items-center">
             <fa-icon class="me-2" [icon]="['far','lightbulb']" size="2x"></fa-icon>
             <h2 class="fs-3 mb-0">{{ 'sections.areasOfExpertise' | translate }}:</h2>
@@ -26,8 +26,8 @@
             [reverseSlideDirection]="true"></app-carousel>
         @if (hideLogoUsageInfo) {
             <div class="w-100 pe-4 pt-4 pb-2 d-flex flex-row flex-wrap align-items-center justify-content-end">
-                <app-button label="carousel.seeLogosRelevantInfo" icon="fa-solid fa-circle-info" gradientColors="#f0e68c, #faf5e9, #ffe4b5"
-                    buttonClass="border border-dark rounded-pill" buttonStyle="font-size: 0.8rem"
+                <app-button label="carousel.seeLogosRelevantInfo" icon="fa-solid fa-circle-info" gradientColors="var(--brand-accent), var(--brand-bg), var(--brand-accent-soft)"
+                    buttonClass="border border-moccasin rounded-pill" buttonStyle="font-size: 0.8rem"
                     (clicked)="hideLogoUsageInfo = !hideLogoUsageInfo">
                 </app-button>
             </div>
@@ -86,8 +86,8 @@
             }
         </div>
         <div class="w-100 d-flex justify-content-end">
-            <app-button label="common.close" icon="fa-solid fa-circle-xmark" gradientColors="#f0e68c, #faf5e9, #ffe4b5"
-                buttonClass="border border-dark rounded-pill" buttonStyle="font-size: 0.8rem"
+            <app-button label="common.close" icon="fa-solid fa-circle-xmark" gradientColors="var(--brand-accent), var(--brand-bg), var(--brand-accent-soft)"
+                buttonClass="border border-moccasin rounded-pill" buttonStyle="font-size: 0.8rem"
                 (clicked)="hideLogoUsageInfo = !hideLogoUsageInfo">
             </app-button>
         </div>

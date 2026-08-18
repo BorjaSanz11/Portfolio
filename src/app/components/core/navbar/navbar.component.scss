@@ -1,5 +1,5 @@
 .border-moccasin {
-    border: 1px solid #ffe4b5;
+    border: 1px solid var(--brand-border);
 }
 
 /* Override when button is hovered */
@@ -34,7 +34,7 @@
 }
 
 .navbar-toggler:focus-visible {
-    outline: 3px solid #495057;
+    outline: 3px solid var(--bs-secondary-color);
     outline-offset: 2px;
 }
 
@@ -48,9 +48,9 @@ li::after {
     width: 0;
     height: 2px;
     transition: all 0.3s;
-    background: #12c2e9;
-    background: -webkit-linear-gradient(to right, #f0e68c, #faf5e9, #ffe4b5);
-    background: linear-gradient(to right, #f0e68c, #faf5e9, #ffe4b5);
+    
+    
+    background: linear-gradient(to right, var(--brand-accent), var(--brand-bg), var(--brand-accent-soft));
 }
 
 li:hover::after {
@@ -71,9 +71,9 @@ li::after {
     position: absolute;
     left: 50%;
     bottom: 0;
-    background: #12c2e9;
-    background: -webkit-linear-gradient(to right, #f0e68c, #faf5e9, #ffe4b5);
-    background: linear-gradient(to right, #f0e68c, #faf5e9, #ffe4b5);
+    
+    
+    background: linear-gradient(to right, var(--brand-accent), var(--brand-bg), var(--brand-accent-soft));
     transition: width 0.3s ease;
     transform: translateX(-50%);
 }
@@ -83,5 +83,5 @@ li:hover::after {
 }
 
 a:active {
-    color: #f0e68c;
+    color: var(--brand-accent);
 }

@@ -1,0 +1,8 @@
+<!-- aria-pressed en vez de un simple boton: es un conmutador con estado, y asi un lector de
+     pantalla anuncia si el modo oscuro esta activo. -->
+<button type="button" class="theme-toggle" (click)="theme.toggle()"
+  [attr.aria-pressed]="theme.resolved() === 'dark'"
+  [attr.aria-label]="'common.toggleTheme' | translate"
+  [title]="'common.toggleTheme' | translate">
+  <fa-icon [icon]="['fas', theme.resolved() === 'dark' ? 'sun' : 'moon']"></fa-icon>
+</button>
