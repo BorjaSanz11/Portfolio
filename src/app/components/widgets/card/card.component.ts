@@ -20,7 +20,7 @@ const DEFAULT_LINE_CLAMP = 3;
 
 @Component({
   selector: 'app-card',
-  imports: [...directives, ...widgets, ...modules, ...pipes],
+  imports: [NgClass, NgStyle, NgTemplateOutlet, TranslateModule, TypeofPipe, ButtonComponent, CircularButtonComponent, YouTubePlayer],
   changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './card.component.html',
   styleUrl: './card.component.scss'

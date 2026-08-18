@@ -3,7 +3,7 @@
     [ngStyle]="gradientCss ? { 'background-image': gradientCss } : {}"
     [attr.aria-label]="ariaLabel ? (ariaLabel | translate) : null"
     (click)="clicked.emit($event)">
-    @if (!!imageSourcePath) { <img [ngClass]="['img-fluid', imageClass]" [src]="imageSourcePath" alt="{{ label | translate }}"> }
+    @if (!!imageSourcePath) { <img [ngClass]="['img-fluid', imageClass]" [src]="imageSourcePath" [alt]="label ? (label | translate) : ''"> }
     @else {
         <!-- parsedIcon es null cuando `icon` no es de FontAwesome: el selector de idioma
              reutiliza este input para las clases de flag-icons ("fi fi-gb"). -->

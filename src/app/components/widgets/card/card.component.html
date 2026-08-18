@@ -19,7 +19,11 @@
                         </div>
                     }
                     @case ('video') {
-                        <youtube-player [disablePlaceholder]="true" [videoId]="media.path" [width]="mediaContainerSize.width" [height]="mediaContainerSize.height"></youtube-player>
+                        <!-- Sin [disablePlaceholder]: el propio youtube-player pinta una miniatura y NO
+                             carga la API de YouTube ni el iframe hasta que se pulsa. Antes se le
+                             desactivaba esa carga diferida a proposito, y los tres videos (a unos
+                             3.800px del inicio, el mas lento 5.487ms) se descargaban en el arranque. -->
+                        <youtube-player [videoId]="media.path" [width]="mediaContainerSize.width" [height]="mediaContainerSize.height"></youtube-player>
                     }
                 }
             </div>

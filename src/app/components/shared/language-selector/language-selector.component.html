@@ -4,7 +4,9 @@
          dos JSON y no las usaba nadie. Sin el, el nombre accesible de estos botones era
          cadena vacia: un lector de pantalla solo anunciaba "boton". -->
     <app-button buttonClass="btn btn-flag {{ lang !== language ? 'opacity-50 ' : '' }}"
-      buttonStyle="width: 32px; height: 24px" icon="fi fi-{{(getLanguage(lang).country ?? '')}} flag-icon"
+      buttonStyle="width: 32px; height: 24px"
+      [imageSourcePath]="'assets/images/flags/' + (getLanguage(lang).country ?? '') + '.webp'"
+      imageClass="flag-icon"
       [ariaLabel]="'languages.' + (getLanguage(lang).lang ?? '')"
       (clicked)="useLanguage(lang)"></app-button>
   }

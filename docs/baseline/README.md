@@ -53,3 +53,37 @@ npx lighthouse http://localhost:4310 --quiet --chrome-flags="--headless" \
   --output=json --output-path=lighthouse.json \
   --only-categories=performance,accessibility,best-practices,seo
 ```
+
+
+---
+
+## Resultado tras las etapas 0-6 (18/08/2026)
+
+Mismo metodo: build de produccion servido en local, Lighthouse movil.
+
+| Categoria | Antes | Ahora |
+|---|---:|---:|
+| **Performance** | 17 | **52** |
+| **Accessibility** | 82 | **100** |
+| **SEO** | 82 | **100** |
+| Best Practices | 93 | 92 |
+
+| Metrica | Antes | Ahora |
+|---|---:|---:|
+| **LCP** | 18,2 s | **7,9 s** |
+| FCP | 12,6 s | **5,4 s** |
+| Speed Index | 12,6 s | **5,4 s** |
+| TBT | 670 ms | **420 ms** |
+| **CLS** | 0,55 | **0,004** |
+
+| Bundle | Antes | Ahora |
+|---|---:|---:|
+| main.js | 1.980,7 kB | **~427 kB** |
+| Total inicial | 2.370,5 kB | **~750 kB** |
+| Transferencia | 585,4 kB | **~159 kB** |
+| Reglas @font-face | 146 | **14** |
+| Iconos en el bundle | 2.077 (0 visibles) | **17 (20 visibles)** |
+
+Performance sigue en 52 y no en 90: lo que queda es Bootstrap CSS completo
+(37 kB en brotli, render-blocking) y el JS global de Bootstrap. Estan en la
+etapa 6.9, marcada como la de peor relacion riesgo/beneficio del plan.
