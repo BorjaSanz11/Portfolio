@@ -5,6 +5,7 @@ import { parseIconClasses } from '../../../services';
 import { Component, ChangeDetectionStrategy, input } from '@angular/core';
 import { ButtonComponent } from '../../widgets';
 import { TimelineEntry } from '../../../content';
+import { ParagraphsPipe } from '../../../pipes';
 
 /**
  * Linea temporal. La usan experiencia laboral y formacion, que comparten el modelo
@@ -15,7 +16,7 @@ import { TimelineEntry } from '../../../content';
  */
 @Component({
   selector: 'app-timeline',
-  imports: [TranslateModule, NgClass, FontAwesomeModule, ButtonComponent],
+  imports: [TranslateModule, NgClass, FontAwesomeModule, ButtonComponent, ParagraphsPipe],
   templateUrl: './timeline.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './timeline.component.scss'

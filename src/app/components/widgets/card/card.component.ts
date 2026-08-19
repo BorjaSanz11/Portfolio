@@ -4,6 +4,7 @@ import { YouTubePlayer } from '@angular/youtube-player';
 import { CircularButtonComponent } from '../circular-button/circular-button.component';
 import { ButtonComponent } from '../button/button.component';
 import { Project, techBadges } from '../../../content';
+import { ParagraphsPipe } from '../../../pipes';
 
 /**
  * Tarjeta de proyecto.
@@ -18,7 +19,7 @@ import { Project, techBadges } from '../../../content';
  */
 @Component({
   selector: 'app-card',
-  imports: [TranslateModule, ButtonComponent, CircularButtonComponent, YouTubePlayer],
+  imports: [TranslateModule, ButtonComponent, CircularButtonComponent, YouTubePlayer, ParagraphsPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './card.component.html',
   styleUrl: './card.component.scss'
@@ -67,25 +68,36 @@ export class CardComponent {
       const columna = el?.parentElement;
       if (!el || !columna) { return; }
 
+      // La tipografia no es un disparador, es una CONDICION. Lora carga con `display=swap`, asi
+      // que hasta que no esta lista cualquier medida se toma con la serif de respaldo y no vale.
+      // Tratarla como disparador dejaba valores fantasma: la medida corria al llegar las
+      // traducciones, con la fuente equivocada, daba "sobra texto", y despues ya no volvia a
+      // correr nada que lo corrigiera. Resultado: boton en las seis tarjetas y solo tres
+      // recortadas.
+      let tipografiaLista = document.fonts?.status === 'loaded';
+
       const medir = (): void => {
+        if (!tipografiaLista) { return; }
         // Solo es concluyente con el recorte puesto: desplegado, scrollHeight === clientHeight
         // siempre, y la medida diria que no sobra nada.
         if (this.showMoreText()) { return; }
         this.hasOverflow.set(el.scrollHeight > el.clientHeight + 1);
       };
 
+      // Cambios de ancho. Va sobre la COLUMNA, no sobre el parrafo: el recorte le fija la altura
+      // al parrafo, asi que su caja no cambia de tamano al aparecer el desbordamiento.
       const ancho = new ResizeObserver(medir);
       ancho.observe(columna);
 
-      // Solo lee, y lo que escribe (el boton del pie) esta fuera del nodo observado, asi que no
-      // se realimenta.
+      // Llegada de las traducciones (se piden por HTTP) y cambio de idioma en caliente. Solo lee,
+      // y lo unico que escribe (el boton del pie) esta fuera del nodo observado.
       const contenido = new MutationObserver(medir);
       contenido.observe(el, { childList: true, characterData: true, subtree: true });
 
       this.destroyRef.onDestroy(() => { ancho.disconnect(); contenido.disconnect(); });
 
+      document.fonts?.ready.then(() => { tipografiaLista = true; medir(); });
       medir();
-      document.fonts?.ready.then(medir);
     });
   }
 

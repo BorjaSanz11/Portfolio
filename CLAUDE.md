@@ -68,9 +68,13 @@ la experiencia o anadir un proyecto es tocar un `.data.ts` y los dos JSON, **nun
 
 Tres reglas que se rompen con facilidad:
 
-- **Las claves de cuerpo (`text`) son SIEMPRE `string[]`**, aunque solo tengan un parrafo. Las
-  plantillas iteran sin comprobar el tipo. Meter una `string` suelta hace que se renderice letra a
-  letra. `scripts/check-i18n.mjs` verifica la paridad de claves, no esto.
+- **Las claves de cuerpo (`text`) son SIEMPRE `string[]`**, aunque solo tengan un parrafo.
+  `scripts/check-i18n.mjs` verifica la paridad de claves, no esto.
+  Las plantillas recorren el resultado con `@for`, y `@for` sobre una `string` itera sus
+  **caracteres**: una clave que no resuelve se pintaba en vertical, una letra por parrafo,
+  reventando la seccion. Por eso todo `| translate` que se vaya a iterar pasa antes por
+  **`| paragraphs`** (`src/app/pipes`), que normaliza a `string[]`. Si anades un bucle nuevo sobre
+  una traduccion, encadena el pipe; no es decoracion.
 - **Las tecnologias se referencian por `TechId`**, que es una union de literales. Un id inventado
   es un error de compilacion, que es justo lo que se busca.
 - **`attribution` y `licenseUrl` son obligatorios** en `TechBadge`. No es un descuido del tipo: es
@@ -130,6 +134,12 @@ Cuatro reglas de caché, y el orden del array importa porque la última que casa
 | `/assets/(.*)` | `max-age=86400, stale-while-revalidate=604800` | imágenes y PDFs, cambian poco |
 | `/index.html` | `max-age=0, must-revalidate` | apunta a los bundles hasheados |
 | `/assets/i18n/(.*)` | `max-age=0, must-revalidate` | **no llevan hash** |
+
+Y como una cabecera solo protege **a partir del despliegue en que se pone**, el cargador de
+traducciones pide `en.json?v=<BUILD_ID>`. El sello lo genera `scripts/build-id.mjs` en el
+`prebuild`, asi que cada despliegue cambia la URL y no hay entrada de cache vieja que reutilizar.
+Hizo falta: un navegador con la regla anterior (`stale-while-revalidate=604800`) siguio sirviendo
+un `en.json` de dias antes, sin las claves de Formacion ni las de dos proyectos.
 
 Los JSON de i18n son la excepción importante: al no pasar por el hashing del build, con la regla
 genérica de `/assets/*` un cambio de texto tardaba **hasta un día** en verse y parecía un despliegue

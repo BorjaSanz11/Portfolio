@@ -20,7 +20,7 @@
             <!-- Las claves de cuerpo son SIEMPRE string[] en los JSON, asi que aqui no hace falta
                  distinguir el caso de un solo parrafo. Antes esto era un @if con TypeofPipe
                  repetido en tres plantillas. -->
-            @for (paragraph of (node.bodyKey | translate); track $index) {
+            @for (paragraph of (node.bodyKey | translate | paragraphs); track $index) {
                 <p class="pt-1">{{ paragraph }}</p>
             }
             <div [ngClass]="[even ? 'right-container-arrow' : 'left-container-arrow']"></div>

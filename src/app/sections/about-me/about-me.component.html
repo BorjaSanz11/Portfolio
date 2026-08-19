@@ -5,7 +5,7 @@
     </div>
     <div class="px-2 w-100">
         <!-- Las claves de cuerpo son SIEMPRE string[] en los JSON. -->
-        @for (paragraph of ('aboutMe.text' | translate); track $index) {
+        @for (paragraph of ('aboutMe.text' | translate | paragraphs); track $index) {
             <p class="w-100 text-wrap">{{ paragraph }}</p>
         }
     </div>

@@ -40,7 +40,7 @@
             <div #cardText class="card-text text-wrap text-break"
                 [class.card-text--clamped]="!showMoreText()"
                 [class.card-text--wide]="!project().media">
-                @for (paragraph of (project().bodyKey | translate); track $index) {
+                @for (paragraph of (project().bodyKey | translate | paragraphs); track $index) {
                     <p>{{ paragraph }}</p>
                 }
             </div>
