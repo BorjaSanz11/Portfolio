@@ -1,7 +1,7 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { CardComponent, CircularButtonComponent } from '../../components/widgets';
+import { CardComponent, CardData, CircularButtonData } from '../../components/widgets';
 
-const fvTechs: Partial<CircularButtonComponent>[] = [
+const fvTechs: CircularButtonData[] = [
   { tooltip: 'Angular', image: 'assets/images/carousel/Angular/angular_gradient_w60.png', classList: 'bg-surface text-danger-emphasis', link: 'https://angular.dev/' },
   { tooltip: 'TypeScript', image: 'assets/images/carousel/TypeScript/ts-logo-128_w60.png', classList: 'bg-surface text-primary-emphasis', link: 'https://www.typescriptlang.org/' },
   { tooltip: 'Node.js', image: 'assets/images/carousel/Nodejs/nodejsStackedDark_w60.png', classList: 'bg-surface text-success-emphasis', link: 'https://nodejs.org/' },
@@ -11,7 +11,7 @@ const fvTechs: Partial<CircularButtonComponent>[] = [
   { tooltip: 'Jenkins', image: 'assets/images/carousel/Jenkins/Jenkins_w60.png', classList: 'bg-surface text-danger-emphasis', link: 'https://www.jenkins.io/' },
 ];
 
-const pcsTechs: Partial<CircularButtonComponent>[] = [
+const pcsTechs: CircularButtonData[] = [
   { tooltip: 'Angular', image: 'assets/images/carousel/Angular/angular_gradient_w60.png', classList: 'bg-surface text-danger-emphasis', link: 'https://angular.dev/' },
   { tooltip: 'TypeScript', image: 'assets/images/carousel/TypeScript/ts-logo-128_w60.png', classList: 'bg-surface text-primary-emphasis', link: 'https://www.typescriptlang.org/' },
   { tooltip: '.NET', image: 'assets/images/carousel/NET/MS_NET.jpg', classList: 'bg-surface text-primary-emphasis', link: 'https://dotnet.microsoft.com/es-es/' },
@@ -22,12 +22,12 @@ const pcsTechs: Partial<CircularButtonComponent>[] = [
 @Component({
   selector: 'app-projects',
   imports: [CardComponent],
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './projects.component.html'
 })
 export class ProjectsComponent {
 
-  cards: CardComponent[] = [
+  cards: CardData[] = [
     {
       title: 'projects.pcs.title', subtitle: 'projects.pcs.subtitle', text: 'projects.pcs.text', media: { type: 'image', path: 'assets/images/projects/ValenciaportPCS.png' }, buttons: pcsTechs,
     },
@@ -40,6 +40,6 @@ export class ProjectsComponent {
     {
       title: 'projects.seamless.title', subtitle: 'projects.seamless.subtitle', text: 'projects.seamless.text', media: { type: 'video', path: 'nRx_toc24nw' }, buttons: fvTechs,
     },
-  ] as CardComponent[];
+  ];
 
 }

@@ -1,9 +1,9 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
-import { CircularButtonComponent } from '../../widgets';
+import { CircularButtonComponent, CircularButtonData } from '../../widgets';
 import { DatePipe } from '@angular/common';
 
-const socials: Partial<CircularButtonComponent>[] = [
+const socials: CircularButtonData[] = [
   { tooltip: 'LinkedIn', icon: 'fab fa-linkedin fa-2x', classList: 'bg-surface text-primary-emphasis text-center', link: 'https://www.linkedin.com/in/borjasanzgresa/' },
   { tooltip: 'GitHub', icon: 'fab fa-github fa-2x', classList: 'bg-surface text-body-emphasis text-center', link: 'https://github.com/BorjaSanz11' },
 ];
@@ -11,12 +11,12 @@ const socials: Partial<CircularButtonComponent>[] = [
 @Component({
   selector: 'app-footer',
   imports: [TranslateModule, CircularButtonComponent, DatePipe],
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './footer.component.html'
 })
 export class FooterComponent {
 
-  socials: Partial<CircularButtonComponent>[] = socials;
+  socials: CircularButtonData[] = socials;
   currentYear: Date = new Date();
 
   // Aqui habia un campo screenWidth con su constructor, ngOnInit, ngOnDestroy y onResize,

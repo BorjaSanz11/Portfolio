@@ -1,6 +1,6 @@
 <div class="wrapper">
-  @if (link) {
-    <a [href]="link" target="_blank" rel="noopener noreferrer" (click)="clicked.emit($event)">
+  @if (link()) {
+    <a [href]="link()" target="_blank" rel="noopener noreferrer" (click)="clicked.emit($event)">
       <ng-container *ngTemplateOutlet="body"></ng-container>
     </a>
   } @else {
@@ -13,14 +13,14 @@
 <!-- Antes esto era un <li> suelto dentro de un <a>, sin <ul> padre: HTML invalido, y los
      lectores de pantalla no lo anunciaban ni como lista ni como control. -->
 <ng-template #body>
-  <span class="icon {{classList ?? ''}}">
-    <span class="icon-tooltip {{classList ?? ''}}">{{ (tooltip ?? '') | translate }}</span>
+  <span class="icon {{classList() ?? ''}}">
+    <span class="icon-tooltip {{classList() ?? ''}}">{{ (tooltip() ?? '') | translate }}</span>
     <span>
       @if (parsedIcon(); as fa) {
         <fa-icon [icon]="fa.icon" [size]="$any(fa.size)" [animation]="$any(fa.animation)"
           [ngClass]="fa.extraClasses"></fa-icon>
       } @else {
-        <img class="img-fluid" [src]="image" alt="" style="width: 100%; height: auto;">
+        <img class="img-fluid" [src]="image()" alt="" style="width: 100%; height: auto;">
       }
     </span>
   </span>

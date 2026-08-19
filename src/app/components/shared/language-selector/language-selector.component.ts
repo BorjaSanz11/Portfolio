@@ -11,7 +11,7 @@ export const MAP_LANGUAGES: { code: string; country: string; lang: string; }[] =
 @Component({
   selector: 'app-language-selector',
   imports: [ButtonComponent, TranslateModule],
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './language-selector.component.html'
 })
 export class LanguageSelectorComponent implements OnInit {

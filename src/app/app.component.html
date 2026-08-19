@@ -1,9 +1,9 @@
 <header>
-    <app-navbar #navbar></app-navbar>
+    <app-navbar></app-navbar>
 </header>
 <main data-bs-spy="scroll" data-bs-target="#header-navbar" data-bs-smooth-scroll="true">
     <!-- Section: presentation -->
-    <section id="presentation" [ngStyle]="{ 'padding-top': navbarHeight + 10 + 'px' }">
+    <section id="presentation" class="pt-navbar">
         <app-presentation class="position-relative"></app-presentation>
     </section>
     <!-- End of presentation section -->
@@ -24,11 +24,11 @@
         </div>
         <app-carousel class="position-relative" [items]="furtherKnowledgeCarouselItems"
             [reverseSlideDirection]="true"></app-carousel>
-        @if (hideLogoUsageInfo) {
+        @if (hideLogoUsageInfo()) {
             <div class="w-100 pe-4 pt-4 pb-2 d-flex flex-row flex-wrap align-items-center justify-content-end">
                 <app-button label="carousel.seeLogosRelevantInfo" icon="fa-solid fa-circle-info" gradientColors="var(--brand-accent), var(--brand-bg), var(--brand-accent-soft)"
                     buttonClass="border border-moccasin rounded-pill" buttonStyle="font-size: 0.8rem"
-                    (clicked)="hideLogoUsageInfo = !hideLogoUsageInfo">
+                    (clicked)="hideLogoUsageInfo.set(!hideLogoUsageInfo())">
                 </app-button>
             </div>
         } @else {
@@ -88,7 +88,7 @@
         <div class="w-100 d-flex justify-content-end">
             <app-button label="common.close" icon="fa-solid fa-circle-xmark" gradientColors="var(--brand-accent), var(--brand-bg), var(--brand-accent-soft)"
                 buttonClass="border border-moccasin rounded-pill" buttonStyle="font-size: 0.8rem"
-                (clicked)="hideLogoUsageInfo = !hideLogoUsageInfo">
+                (clicked)="hideLogoUsageInfo.set(!hideLogoUsageInfo())">
             </app-button>
         </div>
     </div>

@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, Input, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, ChangeDetectionStrategy, input, viewChild } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { NgClass } from '@angular/common';
 
@@ -13,16 +13,16 @@ export interface CarouselItem {
   selector: 'app-carousel',
   imports: [TranslateModule, NgClass],
   templateUrl: './carousel.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './carousel.component.scss'
 })
 export class CarouselComponent implements AfterViewInit {
 
-  @ViewChild('carouselWrap') carouselWrap!: ElementRef;
+  readonly carouselWrap = viewChild.required<ElementRef>('carouselWrap');
 
-  @Input() items: CarouselItem[] = [];
-  @Input() reverseSlideDirection = false;
-  @Input() carouselClass = '';
+  readonly items = input<CarouselItem[]>([]);
+  readonly reverseSlideDirection = input(false);
+  readonly carouselClass = input('');
 
   keyFrame = 'calc(-4 * 250px)';
 
@@ -31,9 +31,10 @@ export class CarouselComponent implements AfterViewInit {
   }
 
   setColumns(): void {
-    if (this.carouselWrap) {
-      this.keyFrame = `calc(-${this.items?.length ?? 4} * 250px)`;
-      this.carouselWrap.nativeElement.style.setProperty('--translateValue', this.keyFrame);
+    const carouselWrap = this.carouselWrap();
+    if (carouselWrap) {
+      this.keyFrame = `calc(-${this.items()?.length ?? 4} * 250px)`;
+      carouselWrap.nativeElement.style.setProperty('--translateValue', this.keyFrame);
     }
   }
 

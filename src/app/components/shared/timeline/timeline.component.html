@@ -1,5 +1,5 @@
 <div class="timeline">
-    @for (node of nodes; track $index; let even = $even) {
+    @for (node of nodes(); track $index; let even = $even) {
     <div [ngClass]="{ 'timeline-container': true, 'left-container': !even, 'right-container': even }">
         <div class="icon overflow-hidden d-flex justify-content-center align-items-center" style="width: 40px; height: 40px; background-color: white;">
             @if (node.image) {

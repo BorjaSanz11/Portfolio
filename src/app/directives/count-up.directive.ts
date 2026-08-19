@@ -1,4 +1,4 @@
-import { Directive, ElementRef, Input, OnInit, DestroyRef, inject } from '@angular/core';
+import { Directive, ElementRef, OnInit, DestroyRef, inject, input } from '@angular/core';
 
 /** Ease-out cuadratica: f(x) = x * (2 - x) */
 const easeOutQuad = (x: number): number => x * (2 - x);
@@ -31,13 +31,13 @@ export class CountUpDirective implements OnInit {
   private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly destroyRef = inject(DestroyRef);
 
-  @Input('appCountUp') count = 0;
-  @Input() duration = 1200;
+  readonly count = input(0, { alias: "appCountUp" });
+  readonly duration = input(1200);
 
   ngOnInit(): void {
     const element = this.elementRef.nativeElement;
-    const target = this.count;
-    const duration = this.duration;
+    const target = this.count();
+    const duration = this.duration();
     const pintar = (valor: number): void => { element.textContent = String(valor); };
 
     if (duration <= 0 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

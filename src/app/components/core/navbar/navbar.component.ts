@@ -18,7 +18,7 @@ const items: readonly NavbarItem[] = [
   selector: 'app-navbar',
   imports: [LanguageSelectorComponent, ThemeToggleComponent, TranslateModule, NgbModule, FontAwesomeModule, NgClass, NgTemplateOutlet],
   templateUrl: './navbar.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './navbar.component.scss'
 })
 export class NavbarComponent {

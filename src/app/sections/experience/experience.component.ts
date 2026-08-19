@@ -11,7 +11,7 @@ const timelineNodes: TimelineNode[] = [
 @Component({
   selector: 'app-experience',
   imports: [TimelineComponent],
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './experience.component.html'
 })
 export class ExperienceComponent {

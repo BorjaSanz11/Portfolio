@@ -1,9 +1,9 @@
-<div [ngClass]="['m-0 h-100 d-flex flex-column align-items-center', carouselClass]">
+<div [ngClass]="['m-0 h-100 d-flex flex-column align-items-center', carouselClass()]">
     <div class="w-100 overflow-hidden">
         <div #carouselWrap class="wrap"
-            [ngClass]="reverseSlideDirection ? { 'slide-out': true } : { 'slide-in': true }">
+            [ngClass]="reverseSlideDirection() ? { 'slide-out': true } : { 'slide-in': true }">
             @for (i of [0, 1, 2, 3]; track $index) {
-            @for (item of items; track $index) {
+            @for (item of items(); track $index) {
             <div class="carousel-logo d-flex flex-column justify-content-center align-items-center">
                 <div class="h-75 d-flex align-items-end">
                     <img style="max-width: 60px;" [src]="item.sourcePath" [alt]="item.label">

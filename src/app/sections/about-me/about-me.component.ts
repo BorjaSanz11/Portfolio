@@ -6,7 +6,7 @@ import { TypeofPipe } from '../../pipes';
   selector: 'app-about-me',
   imports: [TranslateModule, TypeofPipe],
   templateUrl: './about-me.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './about-me.component.scss'
 })
 export class AboutMeComponent {

@@ -1,28 +1,43 @@
-import { AfterViewInit, Component, ElementRef, ViewChild, ChangeDetectionStrategy, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { ButtonComponent } from './components/widgets';
 import { FontawesomeService } from './services';
 import { TranslateModule } from '@ngx-translate/core';
 import { AboutMeComponent, CarouselComponent, CarouselItem, ExperienceComponent, PresentationComponent, ProjectsComponent } from './sections';
-import { NgStyle, NgTemplateOutlet } from '@angular/common';
+import { NgTemplateOutlet } from '@angular/common';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { FooterComponent, NavbarComponent } from './components/core';
 
 @Component({
   selector: 'app-root',
-  imports: [NgTemplateOutlet, NgStyle, TranslateModule, FontAwesomeModule, ButtonComponent, NavbarComponent, FooterComponent, PresentationComponent, CarouselComponent, ExperienceComponent, ProjectsComponent, AboutMeComponent],
-  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [NgTemplateOutlet, TranslateModule, FontAwesomeModule, ButtonComponent, NavbarComponent, FooterComponent, PresentationComponent, CarouselComponent, ExperienceComponent, ProjectsComponent, AboutMeComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './app.component.html'
 })
-export class AppComponent implements AfterViewInit {
-  private fontawesomeService = inject(FontawesomeService);
+export class AppComponent {
 
+  /**
+   * Inyectarlo es lo que instancia el servicio y registra los iconos en FaIconLibrary.
+   * Si se "limpia" esta linea, desaparecen todos los iconos de la web.
+   */
+  private readonly fontawesomeService = inject(FontawesomeService);
 
-  @ViewChild('navbar') navbar!: ElementRef;
+  readonly hideLogoUsageInfo = signal(true);
 
-  hideLogoUsageInfo = true;
-  navbarHeight = 30;
+  /*
+   * Aqui habia un @ViewChild('navbar') que medía la altura del navbar en ngAfterViewInit
+   * para aplicarla como padding-top. Nunca funciono, y por dos motivos encadenados:
+   *
+   * 1. La referencia estaba sobre <app-navbar>, que es un COMPONENTE, asi que la query
+   *    devolvia la instancia del componente y no un ElementRef: `nativeElement` era
+   *    undefined, el `if` no entraba nunca y el valor se quedaba en el 30 inicial.
+   * 2. Al arreglar eso con `{ read: ElementRef }` la medida pasa a ser 0, porque el <nav>
+   *    real es `fixed-top` y esta FUERA DE FLUJO: el host de <app-navbar> no ocupa alto.
+   *
+   * Se elimina la medicion entera. El espacio lo reserva CSS con --navbar-height, que ademas
+   * es lo unico que funciona con OnPush sin ceremonia.
+   */
 
-  expertiseCarouselItems: CarouselItem[] = [
+  readonly expertiseCarouselItems: CarouselItem[] = [
     {
       sourcePath: 'assets/images/carousel/Angular/angular_gradient_w60.png',
       label: 'Angular',
@@ -55,7 +70,7 @@ export class AppComponent implements AfterViewInit {
     },
   ];
 
-  furtherKnowledgeCarouselItems: CarouselItem[] = [
+  readonly furtherKnowledgeCarouselItems: CarouselItem[] = [
     {
       sourcePath: 'assets/images/carousel/Kubernetes/kubernetes_w60.png',
       label: 'Kubernetes',
@@ -99,11 +114,5 @@ export class AppComponent implements AfterViewInit {
       licenseLink: 'https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks'
     }
   ];
-
-  ngAfterViewInit(): void {
-    if (this.navbar?.nativeElement) {
-      this.navbarHeight = this.navbar.nativeElement.offsetHeight;
-    }
-  }
 
 }

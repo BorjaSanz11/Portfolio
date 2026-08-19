@@ -1,8 +1,8 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { AfterViewInit, ChangeDetectionStrategy, Component, DestroyRef, ElementRef, inject, Renderer2, signal, ViewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, DestroyRef, ElementRef, inject, Renderer2, signal, viewChild } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { CountUpDirective } from '../../directives';
-import { ButtonComponent, CircularButtonComponent } from '../../components/widgets';
+import { ButtonComponent, CircularButtonComponent, CircularButtonData } from '../../components/widgets';
 
 /** Ancho a partir del cual se muestran los bocadillos. Coincide con el `md` de Bootstrap. */
 const BUBBLES_MIN_WIDTH = 768;
@@ -14,7 +14,7 @@ const dataFigures: { highlight?: number; unit?: string; description?: string; }[
   { highlight: 100, unit: '%', description: 'presentation.customerSatisfaction' },
 ];
 
-const socials: Partial<CircularButtonComponent>[] = [
+const socials: CircularButtonData[] = [
   { tooltip: 'LinkedIn', icon: 'fab fa-linkedin fa-2x', classList: 'bg-surface text-primary-emphasis', link: 'https://www.linkedin.com/in/borjasanzgresa/' },
   { tooltip: 'GitHub', icon: 'fab fa-github fa-2x', classList: 'bg-surface text-body-emphasis', link: 'https://github.com/BorjaSanz11' },
 ];
@@ -23,15 +23,15 @@ const socials: Partial<CircularButtonComponent>[] = [
   selector: 'app-presentation',
   imports: [TranslateModule, NgTemplateOutlet, CountUpDirective, ButtonComponent, CircularButtonComponent],
   templateUrl: './presentation.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './presentation.component.scss'
 })
 export class PresentationComponent implements AfterViewInit {
 
-  @ViewChild('bgImage') bgImage!: ElementRef<HTMLImageElement>;
-  @ViewChild('speechBubble_1') speechBubble_1!: ElementRef<HTMLDivElement>;
-  @ViewChild('speechBubble_2') speechBubble_2!: ElementRef<HTMLDivElement>;
-  @ViewChild('speechBubble_3') speechBubble_3!: ElementRef<HTMLDivElement>;
+  readonly bgImage = viewChild.required<ElementRef<HTMLImageElement>>('bgImage');
+  readonly speechBubble_1 = viewChild.required<ElementRef<HTMLDivElement>>('speechBubble_1');
+  readonly speechBubble_2 = viewChild.required<ElementRef<HTMLDivElement>>('speechBubble_2');
+  readonly speechBubble_3 = viewChild.required<ElementRef<HTMLDivElement>>('speechBubble_3');
 
   private readonly renderer = inject(Renderer2);
   private readonly destroyRef = inject(DestroyRef);
@@ -45,10 +45,10 @@ export class PresentationComponent implements AfterViewInit {
   readonly screenWidth = signal(window.innerWidth);
 
   dataFigures: { highlight?: number; unit?: string; description?: string; }[] = dataFigures;
-  socials: Partial<CircularButtonComponent>[] = socials;
+  socials: CircularButtonData[] = socials;
 
   ngAfterViewInit(): void {
-    const image = this.bgImage.nativeElement;
+    const image = this.bgImage().nativeElement;
 
     const sync = (): void => {
       this.screenWidth.set(window.innerWidth);
@@ -76,11 +76,11 @@ export class PresentationComponent implements AfterViewInit {
   updateSpeechBubblePositions(): void {
     if (this.screenWidth() < BUBBLES_MIN_WIDTH) { return; }
 
-    const image = this.bgImage?.nativeElement;
+    const image = this.bgImage()?.nativeElement;
     const bubbles = [
-      this.speechBubble_1?.nativeElement,
-      this.speechBubble_2?.nativeElement,
-      this.speechBubble_3?.nativeElement,
+      this.speechBubble_1()?.nativeElement,
+      this.speechBubble_2()?.nativeElement,
+      this.speechBubble_3()?.nativeElement,
     ];
     if (!image || bubbles.some((bubble) => !bubble)) { return; }
 

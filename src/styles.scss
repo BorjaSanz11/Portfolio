@@ -101,10 +101,20 @@
 
 /* --- End of color set styles section --- */
 
-/* The navbar is fixed-top and 62px tall, so anchor navigation used to land with the
-   section heading hidden underneath it. */
+/* Altura reservada para el navbar, que es fixed-top y por tanto esta fuera de flujo.
+   Un unico valor para las dos cosas que dependen de el: el hueco inicial de la primera
+   seccion y el scroll-padding de la navegacion por anclas. Antes el hueco se calculaba
+   midiendo el DOM en ngAfterViewInit, y nunca funciono. */
+:root {
+    --navbar-height: 5rem;
+}
+
 html {
-    scroll-padding-top: 5rem;
+    scroll-padding-top: var(--navbar-height);
+}
+
+.pt-navbar {
+    padding-top: var(--navbar-height);
 }
 
 /* Font */

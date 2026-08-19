@@ -1,71 +1,58 @@
 import { NgClass, NgStyle } from '@angular/common';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { parseIconClasses } from '../../../services';
-import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 
 /**
- * `ButtonComponent`component
+ * Boton con etiqueta, e icono o imagen opcional.
+ *
+ * 100% signals: sin @Input ni @Output, y con OnPush, que es el defecto desde Angular 22.
+ * Puede llevarlo porque no mide el DOM ni muta estado desde fuera del flujo de Angular.
  */
 @Component({
   selector: 'app-button',
   imports: [NgStyle, NgClass, FontAwesomeModule, TranslateModule],
   templateUrl: './button.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './button.component.scss'
 })
 export class ButtonComponent {
-  /**
-   * Text label to show in the button
-   */
-  @Input() label = '';
-  /**
-   * Styling classes for the button
-   */
-  @Input() buttonClass?: string = '';
-  /**
-   * Inline styling for the button
-   */
-  @Input() buttonStyle?: string = '';
-  /**
-   * Styling class for the popover
-   */
-  @Input() hoverClass?: string = '';
-  /**
-   * Icon to show in the button
-   */
-  @Input() icon?: string = '';
-  /**
-   * Path to the image to be shown inside the button. Works in a similar way to an icon
-   */
-  @Input() imageSourcePath?: string = '';
-  /**
-   * Styling classes for the image
-   */
-  @Input() imageClass?: string = '';
-  /**
-   * Accessible name, for buttons whose only content is an icon or an image.
-   * Expects an i18n key.
-   */
-  @Input() ariaLabel?: string;
-  /**
-   * Color parameters for the css function "linear-gradient".
-   * Colors must be separated by colons in form of "color1, color2,..."
-   *
-   * The raw value and the derived CSS are kept apart on purpose. The previous setter/getter
-   * pair returned something different from what went in, and never returned an empty string:
-   * with no colours it produced "linear-gradient(-45deg, )", which is truthy. Every button
-   * therefore got the `.gradient` class and an invalid `background-image`.
-   */
-  @Input() gradientColors = '';
 
-  get gradientCss(): string {
-    return this.gradientColors ? `linear-gradient(-45deg, ${this.gradientColors})` : '';
-  }
+  /** Clave i18n del texto del boton. */
+  readonly label = input('');
+  readonly buttonClass = input<string | undefined>('');
+  readonly buttonStyle = input<string | undefined>('');
+  /** Clases de icono, de FontAwesome o de otra libreria. */
+  readonly icon = input<string | undefined>('');
+  readonly imageSourcePath = input<string | undefined>('');
+  readonly imageClass = input<string | undefined>('');
+  /** Nombre accesible para botones cuyo unico contenido es un icono o una imagen. Clave i18n. */
+  readonly ariaLabel = input<string | undefined>();
+
+  /**
+   * Colores para `linear-gradient`, separados por comas.
+   *
+   * El valor crudo y el CSS derivado van aparte a proposito. El par setter/getter anterior
+   * devolvia algo distinto de lo que entraba y nunca devolvia cadena vacia: sin colores
+   * producia "linear-gradient(-45deg, )", que es truthy, asi que TODOS los botones recibian
+   * la clase .gradient y un background-image invalido.
+   */
+  readonly gradientColors = input('');
+
+  readonly gradientCss = computed(() => {
+    const colores = this.gradientColors();
+    return colores ? `linear-gradient(-45deg, ${colores})` : '';
+  });
 
   /** Traduce la cadena de clases a lo que espera <fa-icon>. null si no es de FontAwesome. */
-  parsedIcon() { return parseIconClasses(this.icon); }
+  readonly parsedIcon = computed(() => parseIconClasses(this.icon()));
 
-  @Output() clicked: EventEmitter<MouseEvent> = new EventEmitter<MouseEvent>();
+  /**
+   * Se llamaba `click`, igual que el evento nativo. Angular registra AMBOS (listener nativo
+   * y salida), asi que cada clic ejecutaba el handler del padre dos veces. De ahi venian los
+   * `$event.stopPropagation()` repartidos por las plantillas, que eran un parche.
+   */
+  readonly clicked = output<MouseEvent>();
 
 }

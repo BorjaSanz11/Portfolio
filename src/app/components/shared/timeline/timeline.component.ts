@@ -2,7 +2,7 @@ import { NgClass } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { parseIconClasses } from '../../../services';
-import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, input } from '@angular/core';
 import { TypeofPipe } from '../../../pipes';
 import { ButtonComponent } from '../../widgets';
 
@@ -21,12 +21,12 @@ export interface TimelineNode {
   selector: 'app-timeline',
   imports: [TranslateModule, NgClass, FontAwesomeModule, TypeofPipe, ButtonComponent],
   templateUrl: './timeline.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './timeline.component.scss'
 })
 export class TimelineComponent {
 
-  @Input() nodes: TimelineNode[] = [];
+  readonly nodes = input<TimelineNode[]>([]);
 
   parseIcon(classes: string | undefined) { return parseIconClasses(classes); }
 

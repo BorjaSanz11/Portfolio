@@ -1,18 +1,19 @@
 <button type="button"
-    [ngClass]="[gradientColors ? 'gradient' : '', buttonClass, 'overflow-hidden text-wrap']" [style]="buttonStyle"
-    [ngStyle]="gradientCss ? { 'background-image': gradientCss } : {}"
-    [attr.aria-label]="ariaLabel ? (ariaLabel | translate) : null"
+    [ngClass]="[gradientColors() ? 'gradient' : '', buttonClass(), 'overflow-hidden text-wrap']" [style]="buttonStyle()"
+    [ngStyle]="gradientCss() ? { 'background-image': gradientCss() } : {}"
+    [attr.aria-label]="ariaLabel() ? (ariaLabel()! | translate) : null"
     (click)="clicked.emit($event)">
-    @if (!!imageSourcePath) { <img [ngClass]="['img-fluid', imageClass]" [src]="imageSourcePath" [alt]="label ? (label | translate) : ''"> }
-    @else {
-        <!-- parsedIcon es null cuando `icon` no es de FontAwesome: el selector de idioma
-             reutiliza este input para las clases de flag-icons ("fi fi-gb"). -->
+    @if (imageSourcePath()) {
+        <img [ngClass]="['img-fluid', imageClass()]" [src]="imageSourcePath()" [alt]="label() ? (label() | translate) : ''">
+    } @else {
+        <!-- parsedIcon() es null cuando `icon` no es de FontAwesome: el selector de idioma
+             reutilizaba este input para las clases de flag-icons. -->
         @if (parsedIcon(); as fa) {
             <fa-icon class="pe-1" [icon]="fa.icon" [size]="$any(fa.size)" [animation]="$any(fa.animation)"
                 [ngClass]="fa.extraClasses"></fa-icon>
-        } @else if (!!icon) {
-            <i class="{{icon}} pe-1" aria-hidden="true"></i>
+        } @else if (icon()) {
+            <i class="{{icon()}} pe-1" aria-hidden="true"></i>
         }
-        {{ label | translate }}
+        {{ label() | translate }}
     }
 </button>
