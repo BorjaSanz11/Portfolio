@@ -41,17 +41,21 @@ export class CardComponent {
    * texto depende del ancho, de la tipografia y del idioma, y eso no se sabe sin preguntarselo
    * al navegador.
    *
-   * Hay dos momentos en los que hay que medir, y olvidarse de cualquiera de ellos da un
-   * resultado falso:
+   * Lo dificil no es medir, es saber CUANDO. Hay tres cosas que cambian el resultado y llegan
+   * cada una por su lado; olvidar cualquiera da un resultado falso, y las tres me fallaron en
+   * este orden:
    *
-   * 1. `document.fonts.ready`. La web carga Lora con `display=swap`, asi que la primera
-   *    composicion usa la serif de respaldo. Midiendo solo entonces, tres tarjetas que SI se
-   *    recortan daban "no sobra nada" y se quedaban sin boton.
-   * 2. Cambios de ancho. Un ResizeObserver basta, y hay que observar la COLUMNA, no el parrafo:
-   *    el recorte fija la altura del texto, asi que su caja no cambia de tamano cuando aparece
-   *    el desbordamiento y el observer sobre el no se dispararia nunca.
+   * 1. **El texto.** Los JSON de i18n se piden por HTTP, asi que en la primera composicion los
+   *    parrafos aun estan vacios y no desborda nada. Con solo esta medida, en ingles las seis
+   *    tarjetas se quedaban sin boton aunque tres se recortaban 24-48 px. En espanol colaba de
+   *    milagro porque el JSON ya estaba en cache.
+   * 2. **La tipografia.** Lora carga con `display=swap`, asi que la primera composicion usa la
+   *    serif de respaldo y el texto ocupa otra cosa.
+   * 3. **El ancho.** Y el ResizeObserver tiene que ir sobre la COLUMNA, no sobre el parrafo: el
+   *    recorte fija la altura del parrafo, asi que su caja no cambia de tamano al aparecer el
+   *    desbordamiento y un observer sobre el no se disparara nunca.
    *
-   * Empieza en `false` para no ensenar un boton que luego haya que quitar.
+   * El MutationObserver cubre el punto 1 y, de paso, el cambio de idioma en caliente.
    */
   readonly hasOverflow = signal(false);
 
@@ -70,9 +74,15 @@ export class CardComponent {
         this.hasOverflow.set(el.scrollHeight > el.clientHeight + 1);
       };
 
-      const observer = new ResizeObserver(medir);
-      observer.observe(columna);
-      this.destroyRef.onDestroy(() => observer.disconnect());
+      const ancho = new ResizeObserver(medir);
+      ancho.observe(columna);
+
+      // Solo lee, y lo que escribe (el boton del pie) esta fuera del nodo observado, asi que no
+      // se realimenta.
+      const contenido = new MutationObserver(medir);
+      contenido.observe(el, { childList: true, characterData: true, subtree: true });
+
+      this.destroyRef.onDestroy(() => { ancho.disconnect(); contenido.disconnect(); });
 
       medir();
       document.fonts?.ready.then(medir);
