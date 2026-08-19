@@ -47,15 +47,34 @@ src/app/
   app.component.*        una sola página; monta todas las secciones
   app.config.ts          providers (router vacío, http, ngx-translate)
   app.routes.ts          VACÍO — no hay routing
-  sections/              presentation, carousel, experience, projects, about-me
+  content/               TODA la estructura de contenido (etapa 5)
+    models/              interfaces: TechBadge, TimelineEntry, Project, Metric...
+    tech.catalog.ts      las 12 tecnologias, con su atribucion de marca
+    *.data.ts            experiencia, formacion, proyectos, carruseles, redes, menu
+  sections/              presentation, carousel, experience, education, projects, about-me
   components/core/       navbar, footer
-  components/shared/     timeline, language-selector
+  components/shared/     timeline, language-selector, theme-toggle
   components/widgets/    button, card, circular-button
   directives/            count-up
-  pipes/                 typeof
-  services/              destroy, fontawesome
+  services/              fontawesome, theme, cv, icon.util
 public/assets/i18n/      en.json, es.json  <- TODO el texto visible
 ```
+
+### La capa de contenido manda
+
+**TS = estructura. JSON = solo cadenas traducibles.** Ids, rutas de imagen, urls, orden, fechas
+maquina y claves de i18n viven en `src/app/content/`; los componentes solo lo consumen. Actualizar
+la experiencia o anadir un proyecto es tocar un `.data.ts` y los dos JSON, **nunca un componente**.
+
+Tres reglas que se rompen con facilidad:
+
+- **Las claves de cuerpo (`text`) son SIEMPRE `string[]`**, aunque solo tengan un parrafo. Las
+  plantillas iteran sin comprobar el tipo. Meter una `string` suelta hace que se renderice letra a
+  letra. `scripts/check-i18n.mjs` verifica la paridad de claves, no esto.
+- **Las tecnologias se referencian por `TechId`**, que es una union de literales. Un id inventado
+  es un error de compilacion, que es justo lo que se busca.
+- **`attribution` y `licenseUrl` son obligatorios** en `TechBadge`. No es un descuido del tipo: es
+  lo que impide anadir un logo sin su atribucion de marca.
 
 Todos los componentes son **standalone**; no hay NgModules. Las plantillas ya usan el control flow
 nuevo (`@if`/`@for`/`@switch`). Cada carpeta tiene un `index.ts` de barril y los imports van por

@@ -1,72 +1,68 @@
-<div [ngClass]="['card w-100 overflow-hidden border-moccasin', cardClass() ?? '']" [ngStyle]="cardStyle() ?? {}">
+<div class="card w-100 overflow-hidden border-moccasin">
     <div class="row g-0">
         <div class="card-header p-2 bg-card-header">
-            @if (title()) {
-                <h3 class="card-title h4 py-1">{{ (title() ?? '') | translate }}</h3>
-            }
-            @if (subtitle()) {
-                <p class="card-subtitle h6 text-body-secondary py-1">{{ (subtitle() ?? '') | translate }}</p>
+            <h3 class="card-title h4 py-1">{{ project().titleKey | translate }}</h3>
+            @if (project().subtitleKey; as subtitleKey) {
+                <p class="card-subtitle h6 text-body-secondary py-1">{{ subtitleKey | translate }}</p>
             }
         </div>
-        @if (media(); as m) {
-        <div
-            class="col-md-4 d-flex justify-content-center align-items-center">
+        @if (project().media; as media) {
+        <div class="col-md-4 d-flex justify-content-center align-items-center">
             <div class="ratio ratio-16x9">
-                @switch (m.type) {
+                @switch (media.kind) {
                     @case ('image') {
                         <div class="d-flex align-items-center justify-content-center p-4">
-                            <img [ngClass]="[$any(m).classList ?? '', 'img-fluid']" [src]="m.path ?? ''" [alt]="$any(m).altText ?? ''" style="width: 100%; height: auto;">
+                            <!-- El alt sale de una clave obligatoria del modelo. Antes era un campo
+                                 opcional y renderizaba alt="undefined". -->
+                            <img class="img-fluid" [src]="media.src" [alt]="media.altKey | translate"
+                                style="width: 100%; height: auto;">
                         </div>
                     }
-                    @case ('video') {
+                    @case ('youtube') {
                         <!-- Sin [disablePlaceholder]: el propio youtube-player pinta una miniatura y NO
                              carga la API de YouTube ni el iframe hasta que se pulsa. Antes se le
                              desactivaba esa carga diferida a proposito, y los tres videos (a unos
-                             3.800px del inicio, el mas lento 5.487ms) se descargaban en el arranque. -->
-                        <!-- Sin [width]/[height]: la libreria escribiria esos valores INLINE sobre su
-                             placeholder y sobre el iframe. Se dejan sus defaults y el tamano real lo
-                             impone la caja .ratio desde styles.scss. -->
-                        <youtube-player [videoId]="m.path"></youtube-player>
+                             3.800px del inicio, el mas lento 5.487ms) se descargaban en el arranque.
+                             Sin [width]/[height]: los escribiria INLINE sobre su placeholder y su
+                             iframe. El tamano lo impone la caja .ratio desde styles.scss. -->
+                        <youtube-player [videoId]="media.videoId"></youtube-player>
                     }
                 }
             </div>
         </div>
         }
-        <div [ngClass]="media() ? { 'col-md-8': true } : { 'col-md-12': true }" class="card-body border-moccasin border-end-0 border-top-0 border-bottom-0">               
+        <div class="card-body border-moccasin border-end-0 border-top-0 border-bottom-0"
+            [class.col-md-8]="project().media" [class.col-md-12]="!project().media">
+            <!-- Las claves de cuerpo son SIEMPRE string[] en los JSON. -->
             <p class="card-text text-wrap text-break" [class.card-text--clamped]="!showMoreText()"
-                [class.card-text--wide]="!media()">
-                @if (((text() ?? '') | translate); as parts) {
-                    @if (parts | typeof:'string') {
-                        {{ parts }}
-                    } @else {
-                        @for (textPart of ((text() ?? '') | translate); track $index) {
-                            {{ textPart }}<br />
-                        }
-                    }
+                [class.card-text--wide]="!project().media">
+                @for (paragraph of (project().bodyKey | translate); track $index) {
+                    {{ paragraph }}<br />
                 }
             </p>
         </div>
-        <div
-                    class="card-footer bg-card-footer w-100 d-flex flex-row flex-wrap align-items-center p-2">                    
-                    <div class="p-2">
-                        @for (button of buttons(); track $index) {
-                            <app-circular-button [link]="button.link" [classList]="button.classList" [icon]="button.icon"
-                                [tooltip]="button.tooltip" [image]="button.image"></app-circular-button>
-                        }
-                    </div>
-                    <div class="flex-grow-1 d-flex justify-content-end p-2">
-                        @if (showMoreText()) {
-                            <app-button label="projects.showLess"
-                                gradientColors="var(--brand-accent), var(--brand-bg), var(--brand-accent-soft)" buttonClass="border border-moccasin rounded-pill"
-                                icon="fa-solid fa-chevron-up"
-                                (clicked)="toggleText()"></app-button>
-                        } @else {
-                            <app-button label="projects.showMore"                            
-                                gradientColors="var(--brand-accent), var(--brand-bg), var(--brand-accent-soft)" buttonClass="border border-moccasin rounded-pill"
-                                icon="fa-solid fa-chevron-down fa-bounce"
-                                (clicked)="toggleText()"></app-button>
-                        }
-                    </div>
+        <div class="card-footer bg-card-footer w-100 d-flex flex-row flex-wrap align-items-center p-2">
+            <div class="p-2">
+                @for (badge of badges(); track badge.id) {
+                    <app-circular-button [link]="badge.url" [classList]="badge.styleClass"
+                        [tooltip]="badge.label" [image]="badge.image"></app-circular-button>
+                }
+            </div>
+            <div class="flex-grow-1 d-flex justify-content-end p-2">
+                @if (showMoreText()) {
+                    <app-button label="projects.showLess"
+                        gradientColors="var(--brand-accent), var(--brand-bg), var(--brand-accent-soft)"
+                        buttonClass="border border-moccasin rounded-pill"
+                        icon="fa-solid fa-chevron-up"
+                        (clicked)="toggleText()"></app-button>
+                } @else {
+                    <app-button label="projects.showMore"
+                        gradientColors="var(--brand-accent), var(--brand-bg), var(--brand-accent-soft)"
+                        buttonClass="border border-moccasin rounded-pill"
+                        icon="fa-solid fa-chevron-down fa-bounce"
+                        (clicked)="toggleText()"></app-button>
+                }
+            </div>
         </div>
     </div>
 </div>

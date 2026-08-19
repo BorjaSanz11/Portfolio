@@ -1,9 +1,9 @@
 <div class="timeline">
-    @for (node of nodes(); track $index; let even = $even) {
+    @for (node of nodes(); track node.id; let even = $even) {
     <div [ngClass]="{ 'timeline-container': true, 'left-container': !even, 'right-container': even }">
         <div class="icon overflow-hidden d-flex justify-content-center align-items-center" style="width: 40px; height: 40px; background-color: white;">
-            @if (node.image) {
-                <img [src]="node.image" class="img-fluid object-fit-cover" alt="">
+            @if (node.logo) {
+                <img [src]="node.logo" class="img-fluid object-fit-cover" alt="">
             }
             @else if (node.icon) {
                 @if (parseIcon(node.icon); as fa) {
@@ -12,30 +12,26 @@
             }
         </div>
         <div class="text-box">
-            <h3 class="h4">{{ (node.title ?? '') | translate }}</h3>
-            @if (node.subtitle) {
-                <p class="h6">{{ node.subtitle | translate }}</p>
+            <h3 class="h4">{{ node.titleKey | translate }}</h3>
+            @if (node.subtitleKey) {
+                <p class="h6">{{ node.subtitleKey | translate }}</p>
             }
-            <small>{{ (node.time ?? '') | translate }}</small>
-            @if (((node.text ?? '') | translate); as parts) {                
-                @if (parts | typeof:'string') {
-                    <p class="py-1">{{ parts }}</p>
-                }
-                @else {
-                    @for (textPart of ((node.text ?? '') | translate); track $index) {
-                        <p class="pt-1">{{ textPart }}</p>
-                    }
-                }
+            <small>{{ node.timeKey | translate }}</small>
+            <!-- Las claves de cuerpo son SIEMPRE string[] en los JSON, asi que aqui no hace falta
+                 distinguir el caso de un solo parrafo. Antes esto era un @if con TypeofPipe
+                 repetido en tres plantillas. -->
+            @for (paragraph of (node.bodyKey | translate); track $index) {
+                <p class="pt-1">{{ paragraph }}</p>
             }
             <div [ngClass]="[even ? 'right-container-arrow' : 'left-container-arrow']"></div>
-            @if (node.link) {
+            @if (node.url) {
                 <!-- Antes el <app-button> (que renderiza un <button>) iba envuelto en un <a>:
                      HTML invalido y DOS paradas de tabulacion en las mismas coordenadas para
                      una sola accion, lo que hacia parecer que el teclado se atascaba. -->
                 <div class="w-100 d-flex justify-content-{{even ? 'end' : 'start'}} pt-3 pb-2">
                     <app-button label="experience.visitWebsite" icon="fa-solid fa-square-up-right"
                         gradientColors="var(--brand-accent), var(--brand-bg), var(--brand-accent-soft)" buttonClass="border border-moccasin rounded-pill"
-                        (clicked)="openLink(node.link)">
+                        (clicked)="openLink(node.url)">
                     </app-button>
                 </div>
             }

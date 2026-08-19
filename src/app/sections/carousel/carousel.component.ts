@@ -1,13 +1,7 @@
 import { AfterViewInit, Component, ElementRef, ChangeDetectionStrategy, input, viewChild } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { NgClass } from '@angular/common';
-
-export interface CarouselItem {
-  sourcePath: string;
-  label: string;
-  attribution?: string;
-  licenseLink?: string;
-}
+import { TechBadge } from '../../content';
 
 @Component({
   selector: 'app-carousel',
@@ -20,7 +14,7 @@ export class CarouselComponent implements AfterViewInit {
 
   readonly carouselWrap = viewChild.required<ElementRef>('carouselWrap');
 
-  readonly items = input<CarouselItem[]>([]);
+  readonly items = input<readonly TechBadge[]>([]);
   readonly reverseSlideDirection = input(false);
   readonly carouselClass = input('');
 

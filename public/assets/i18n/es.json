@@ -64,13 +64,17 @@
             "title": "Profesor y monitor de educación primaria en escuela de verano",
             "subtitle": "Ribaeduca",
             "time": "06/2017 - 08/2017",
-            "text": "Guié a alumnos en actividades educativas y recreativas, reforzando conceptos básicos y promoviendo el trabajo en equipo. También supervisé su progreso y bienestar durante el programa."
+            "text": [
+                "Guié a alumnos en actividades educativas y recreativas, reforzando conceptos básicos y promoviendo el trabajo en equipo. También supervisé su progreso y bienestar durante el programa."
+            ]
         },
         "freelance": {
             "title": "Profesor particular de repaso de asignaturas de instituto y bachiller",
             "subtitle": "",
             "time": "2016 - 2019",
-            "text": "Ayudé a estudiantes de instituto y bachillerato a mejorar en asignaturas clave mediante clases personalizadas. Logré que 5 alumnos alcanzaran sus objetivos académicos, adaptando la enseñanza a sus necesidades y preparándolos eficazmente para exámenes."
+            "text": [
+                "Ayudé a estudiantes de instituto y bachillerato a mejorar en asignaturas clave mediante clases personalizadas. Logré que 5 alumnos alcanzaran sus objetivos académicos, adaptando la enseñanza a sus necesidades y preparándolos eficazmente para exámenes."
+            ]
         },
         "visitWebsite": "Visitar web"
     },
@@ -148,37 +152,49 @@
             "title": "Máster en Gestión Portuaria y Transporte Intermodal",
             "subtitle": "Autoridad Portuaria de Valencia y UPV",
             "time": "10/2024 - 07/2025",
-            "text": "Me dio la visión de negocio del sector para el que llevo años programando. Mi trabajo final, sobre digitalizar la carga de mercancía en los puertos de Valenciaport, recibió Mención Especial."
+            "text": [
+                "Me dio la visión de negocio del sector para el que llevo años programando. Mi trabajo final, sobre digitalizar la carga de mercancía en los puertos de Valenciaport, recibió Mención Especial."
+            ]
         },
         "masterInformatica": {
             "title": "Máster en Ingeniería Informática",
             "subtitle": "Universitat Politècnica de València",
             "time": "2021 - 2023",
-            "text": "Mi trabajo final fue una aplicación para gestionar traslados de contenedores entre instalaciones logísticas. Recibió Mención Especial, se publicó en la memoria del Puerto de Valencia de 2023 y lo adoptaron empresas de la zona."
+            "text": [
+                "Mi trabajo final fue una aplicación para gestionar traslados de contenedores entre instalaciones logísticas. Recibió Mención Especial, se publicó en la memoria del Puerto de Valencia de 2023 y lo adoptaron empresas de la zona."
+            ]
         },
         "grado": {
             "title": "Grado en Ingeniería Informática",
             "subtitle": "Universitat Politècnica de València",
             "time": "2017 - 2021",
-            "text": "Cursado en el Grupo de Alto Rendimiento Académico, con la docencia en inglés."
+            "text": [
+                "Cursado en el Grupo de Alto Rendimiento Académico, con la docencia en inglés."
+            ]
         },
         "erasmus": {
             "title": "Programa Erasmus+",
             "subtitle": "University College Dublin, Irlanda",
             "time": "01/2021 - 06/2021",
-            "text": "Un semestre en Dublín. Más allá de las asignaturas, me acostumbró a trabajar en inglés a diario."
+            "text": [
+                "Un semestre en Dublín. Más allá de las asignaturas, me acostumbró a trabajar en inglés a diario."
+            ]
         },
         "certUx": {
             "title": "Certificado Profesional en Diseño UX",
             "subtitle": "Google · Coursera",
             "time": "09/2024 - 09/2025",
-            "text": "Lo hice para entender mejor a quien acaba usando lo que construyo, no solo para que funcione."
+            "text": [
+                "Lo hice para entender mejor a quien acaba usando lo que construyo, no solo para que funcione."
+            ]
         },
         "certSeguridad": {
             "title": "Certificado Profesional en Ciberseguridad",
             "subtitle": "Google · Coursera",
             "time": "09/2024 - 08/2025",
-            "text": "Seguridad aplicada al desarrollo: qué se puede romper y cómo evitarlo desde el propio código."
+            "text": [
+                "Seguridad aplicada al desarrollo: qué se puede romper y cómo evitarlo desde el propio código."
+            ]
         },
         "languagesList": "Español (nativo) · Catalán (C1) · Inglés (C1)"
     }

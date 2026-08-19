@@ -85,12 +85,14 @@
 <ng-template #logoInfo let-items="items">
     <div class="border-top mt-4 pt-3 px-4">
         <div class="d-flex flex-column flex-wrap">
-            @for (item of items; track $index) {
+            @for (item of items; track item.id) {
             <div class="d-flex flex-column justify-content-center">
-                <p class="h5">{{item.label}}</p>
+                <p class="h5">{{ item.label }}</p>
                 <p>
-                    <a [href]="item?.licenseLink ?? ''" target="_blank" rel="noopener noreferrer">
-                        {{ item?.attribution ?? '' }}
+                    <!-- Sin `?? ''`: en el modelo `attribution` y `licenseUrl` son obligatorios,
+                         asi que no puede haber un logo sin su atribucion de marca. -->
+                    <a [href]="item.licenseUrl" target="_blank" rel="noopener noreferrer">
+                        {{ item.attribution }}
                     </a>
                 </p>
             </div>

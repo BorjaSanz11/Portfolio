@@ -313,7 +313,7 @@ el JS global de Bootstrap. Se puede replantear después de la etapa 6, que elimi
 
 ---
 
-# Etapa 5 · Capa de contenido
+# Etapa 5 · Capa de contenido — ✅ HECHA (19/08/2026)
 
 **Rama:** `refactor/content-layer` · **Esfuerzo:** 2 días · **Riesgo: bajo** · **OPCIONAL**
 

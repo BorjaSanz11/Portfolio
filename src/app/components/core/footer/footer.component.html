@@ -1,7 +1,9 @@
 <div class="bg-surface border-top border-warning-subtle text-center p-1">
-    @for (item of socials; track $index) {
-    <app-circular-button [link]="item.link" [classList]="item.classList" [icon]="item.icon" [tooltip]="item.tooltip"
-        [image]="item.image"></app-circular-button>
+    @for (social of socials; track social.id) {
+    <!-- El `text-center` lo pone el consumidor, no el dato: era la unica diferencia entre las dos
+         copias de `socials` que habia antes, una aqui y otra en la cabecera. -->
+    <app-circular-button [link]="social.url" [classList]="social.styleClass + ' text-center'"
+        [icon]="social.icon" [tooltip]="social.label"></app-circular-button>
     }
     <app-circular-button classList="bg-surface text-body-emphasis text-center"
         icon="fa-solid fa-file fa-2x" tooltip="presentation.downloadCV"

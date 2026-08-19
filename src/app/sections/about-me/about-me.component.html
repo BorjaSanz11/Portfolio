@@ -4,14 +4,9 @@
             style="max-width: 500px; width: 100%; aspect-ratio: 1 / 1; object-fit: cover;" alt="">
     </div>
     <div class="px-2 w-100">
-        @if (('aboutMe.text' | translate); as content) {
-            @if (content | typeof:'string') {
-                <p class="w-100 text-wrap">{{ content }}</p>
-            } @else {
-                @for (item of content; track $index) {
-                    <p class="w-100 text-wrap">{{ item }}</p>
-                }
-            }
+        <!-- Las claves de cuerpo son SIEMPRE string[] en los JSON. -->
+        @for (paragraph of ('aboutMe.text' | translate); track $index) {
+            <p class="w-100 text-wrap">{{ paragraph }}</p>
         }
     </div>
 </div>

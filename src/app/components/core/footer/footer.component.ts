@@ -1,12 +1,9 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
-import { CircularButtonComponent, CircularButtonData } from '../../widgets';
+import { CircularButtonComponent } from '../../widgets';
 import { DatePipe } from '@angular/common';
-
-const socials: CircularButtonData[] = [
-  { tooltip: 'LinkedIn', icon: 'fab fa-linkedin fa-2x', classList: 'bg-surface text-primary-emphasis text-center', link: 'https://www.linkedin.com/in/borjasanzgresa/' },
-  { tooltip: 'GitHub', icon: 'fab fa-github fa-2x', classList: 'bg-surface text-body-emphasis text-center', link: 'https://github.com/BorjaSanz11' },
-];
+import { SOCIALS } from '../../../content';
+import { CvService } from '../../../services';
 
 @Component({
   selector: 'app-footer',
@@ -16,8 +13,10 @@ const socials: CircularButtonData[] = [
 })
 export class FooterComponent {
 
-  socials: CircularButtonData[] = socials;
-  currentYear: Date = new Date();
+  readonly socials = SOCIALS;
+  readonly currentYear = new Date();
+
+  private readonly cv = inject(CvService);
 
   // Aqui habia un campo screenWidth con su constructor, ngOnInit, ngOnDestroy y onResize,
   // que existian solo para mantenerlo. La plantilla nunca lo leia, asi que todo el bloque
@@ -26,8 +25,7 @@ export class FooterComponent {
   // otra funcion distinta.
 
   downloadCV(): void {
-    const assetPath = `assets/files/CV_Portfolio_${localStorage.getItem('lang')?.toUpperCase() ?? 'EN'}.pdf`;
-    window.open(assetPath, '_blank');
+    this.cv.download();
   }
 
 }

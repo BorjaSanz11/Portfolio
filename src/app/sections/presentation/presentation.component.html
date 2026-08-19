@@ -53,27 +53,27 @@
             <div class="w-75 d-flex flex-column">
                 <div class="h4 text-center pt-4 pb-1">{{ 'role' | translate }}</div>
                 <div class="d-flex flex-row flex-wrap justify-content-center">
-                    @for (item of dataFigures; track $index) {
-                        <ng-container *ngTemplateOutlet="dataFigure; context: { item: item }"></ng-container>
+                    @for (figure of figures; track figure.id) {
+                        <ng-container *ngTemplateOutlet="dataFigure; context: { figure: figure }"></ng-container>
                     }
                 </div>
             </div>
         </div>
         <div class="w-100 py-2 d-flex justify-content-center">
-            @for (item of socials; track $index) {
-                <app-circular-button [link]="item.link" [classList]="item.classList" [icon]="item.icon" [tooltip]="item.tooltip" [image]="item.image"></app-circular-button>
+            @for (social of socials; track social.id) {
+                <app-circular-button [link]="social.url" [classList]="social.styleClass"
+                    [icon]="social.icon" [tooltip]="social.label"></app-circular-button>
             }
         </div>
     </div>
 </div>
 <!-- Templates deinition -->
 <!-- Data figure template -->
-<ng-template #dataFigure let-item="item">
+<ng-template #dataFigure let-figure="figure">
     <div class="d-flex flex-row align-items-center text-wrap" style="max-width: 150px;">
         <div class="h1 pe-2 d-flex flex-row flex-nowrap justify-content-center align-items-center">
-            <div [appCountUp]="item.highlight"></div>
-            <p>{{ (item.unit ?? '') }}</p>
+            <div [appCountUp]="figure.value"></div>
         </div>
-        <p class="h6 text-secondary">{{ item.description | translate }}</p>
+        <p class="h6 text-secondary">{{ figure.labelKey | translate }}</p>
     </div>
 </ng-template>

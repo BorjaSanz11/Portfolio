@@ -3,10 +3,10 @@
         <div #carouselWrap class="wrap"
             [ngClass]="reverseSlideDirection() ? { 'slide-out': true } : { 'slide-in': true }">
             @for (i of [0, 1, 2, 3]; track $index) {
-            @for (item of items(); track $index) {
+            @for (item of items(); track item.id) {
             <div class="carousel-logo d-flex flex-column justify-content-center align-items-center">
                 <div class="h-75 d-flex align-items-end">
-                    <img style="max-width: 60px;" [src]="item.sourcePath" [alt]="item.label">
+                    <img style="max-width: 60px;" [src]="item.carouselImage ?? item.image" [alt]="item.label">
                 </div>
                 <div class="fs-5 pt-2 h-25">
                     <p>{{ item.label }}</p>

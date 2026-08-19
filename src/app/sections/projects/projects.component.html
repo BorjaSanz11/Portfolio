@@ -1,8 +1,7 @@
 <div class="w-100 p-4">
-    @for (card of cards; track card.title) {
+    @for (project of projects; track project.id) {
         <div class="my-3">
-            <app-card [buttons]="card.buttons" [cardClass]="card.cardClass" [cardStyle]="card.cardStyle"
-                [subtitle]="card.subtitle" [text]="card.text" [title]="card.title" [media]="card.media"></app-card>
+            <app-card [project]="project"></app-card>
         </div>
     }
 </div>

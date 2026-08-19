@@ -14,7 +14,7 @@
         </button>
         <div id="navbarNav" [ngbCollapse]="isCollapsed" [ngClass]="{'collapse navbar-collapse': true, 'ps-3': !isCollapsed }">
             <ul class="navbar-nav ms-auto">
-                @for (item of items; track $index; let index = $index) {
+                @for (item of items; track item.id; let index = $index) {
                     <ng-container *ngTemplateOutlet="navBarItem; context: { item: item, index: index }"></ng-container>
                 }
             </ul>
@@ -26,10 +26,11 @@
     </div>
 </nav>
 <ng-template #navBarItem let-item="item" let-index="index">
-    @if (item.name) {
-        <li class="nav-item">
-            <a [id]="item.name" [ngClass]="{ 'nav-link': true }" href="#{{item.name.split('.')[1]}}"
-                (click)="isCollapsed = !isCollapsed">{{ item.name | translate }}</a>
-        </li>
-    }
+    <li class="nav-item">
+        <!-- El ancla sale de `item.id`. Antes se derivaba partiendo la clave de i18n
+             (`item.name.split('.')[1]`), asi que renombrar una clave de traduccion rompia la
+             navegacion, y el atributo id del enlace acababa siendo la propia clave. -->
+        <a [id]="'nav-' + item.id" class="nav-link" href="#{{ item.id }}"
+            (click)="isCollapsed = !isCollapsed">{{ item.labelKey | translate }}</a>
+    </li>
 </ng-template>

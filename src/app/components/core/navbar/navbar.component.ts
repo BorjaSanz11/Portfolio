@@ -4,15 +4,8 @@ import { TranslateModule } from '@ngx-translate/core';
 import { NgClass, NgTemplateOutlet } from '@angular/common';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { NAVIGATION } from '../../../content';
 
-interface NavbarItem {
-  name: string;
-  path?: string;
-}
-
-const items: readonly NavbarItem[] = [
-  { name: 'sections.presentation' }, { name: 'sections.skills' }, { name: 'sections.workingExperience' }, { name: 'sections.education' }, { name: 'sections.projects' }, { name: 'sections.aboutMe' },
-];
 
 @Component({
   selector: 'app-navbar',
@@ -23,7 +16,7 @@ const items: readonly NavbarItem[] = [
 })
 export class NavbarComponent {
 
-  items: readonly NavbarItem[] = items;
+  readonly items = NAVIGATION;
   active = 0;
   isCollapsed = true;
 
