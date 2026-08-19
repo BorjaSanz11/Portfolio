@@ -51,7 +51,11 @@
     --brand-shadow: rgba(181, 181, 181, 0.9);
     // Aro de los botones circulares. Token propio y no --brand-border porque este ultimo
     // tambien viste tarjetas y separadores, que no necesitan el mismo peso.
-    --chip-ring: #d4bd8c;
+    // 3.86:1 sobre el chip blanco, 3.35 sobre el pie de tarjeta y 3.55 sobre la pagina.
+    // El valor anterior (#d4bd8c) se quedaba en 1.83 / 1.59 / 1.68: muy por debajo del 3:1
+    // que pide WCAG 1.4.11. El aro oscuro ya se corrigio en su momento y el claro se quedo
+    // sin comprobar, porque la auditoria solo medio los aros con el tema oscuro puesto.
+    --chip-ring: #967f4c;
 
     --bs-secondary-color: #{$text-secondary};
     --bs-secondary-rgb: #{$text-secondary-rgb};
@@ -100,6 +104,30 @@
    claro encima: 1.16 de contraste. Por eso existe .bg-surface-alt. */
 
 /* --- End of color set styles section --- */
+
+/* Reproductor de YouTube dentro de una caja .ratio.
+   La regla va en la hoja GLOBAL porque el placeholder y el iframe los crea la propia libreria:
+   no estan en la plantilla del card, asi que la encapsulacion de ese componente no los alcanza.
+
+   El !important es necesario y no es pereza: `youtube-player` escribe width y height EN LINEA
+   sobre su placeholder y sobre el iframe a partir de sus inputs, y un estilo en linea solo lo
+   gana una declaracion !important de hoja de autor.
+
+   Esto sustituye a un ResizeObserver que media el contenedor para pasarle esas medidas por input.
+   Aquel enfoque leia 0 en la primera medida (corria antes del layout) y dependia de que el
+   observer llegara luego a corregirlo. Con la caja .ratio el tamano ya lo decide el CSS: 16:9
+   sobre el ancho de la columna, y el reproductor solo tiene que llenarla. */
+.ratio > youtube-player {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+youtube-player > youtube-player-placeholder,
+youtube-player iframe {
+    width: 100% !important;
+    height: 100% !important;
+}
+
 
 /* Altura reservada para el navbar, que es fixed-top y por tanto esta fuera de flujo.
    Un unico valor para las dos cosas que dependen de el: el hueco inicial de la primera

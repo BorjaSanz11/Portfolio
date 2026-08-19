@@ -9,7 +9,7 @@
             }
         </div>
         @if (media(); as m) {
-        <div #mediaContainer
+        <div
             class="col-md-4 d-flex justify-content-center align-items-center">
             <div class="ratio ratio-16x9">
                 @switch (m.type) {
@@ -23,17 +23,18 @@
                              carga la API de YouTube ni el iframe hasta que se pulsa. Antes se le
                              desactivaba esa carga diferida a proposito, y los tres videos (a unos
                              3.800px del inicio, el mas lento 5.487ms) se descargaban en el arranque. -->
-                        <youtube-player [videoId]="m.path" [width]="mediaContainerSize().width" [height]="mediaContainerSize().height"></youtube-player>
+                        <!-- Sin [width]/[height]: la libreria escribiria esos valores INLINE sobre su
+                             placeholder y sobre el iframe. Se dejan sus defaults y el tamano real lo
+                             impone la caja .ratio desde styles.scss. -->
+                        <youtube-player [videoId]="m.path"></youtube-player>
                     }
                 }
             </div>
         </div>
         }
         <div [ngClass]="media() ? { 'col-md-8': true } : { 'col-md-12': true }" class="card-body border-moccasin border-end-0 border-top-0 border-bottom-0">               
-            <p #textContainer class="card-text text-wrap text-break" [ngStyle]="showMoreText() ? {} : {
-                'max-height.px': mediaContainerSize().height - 32, overflow: 'hidden',
-                '-webkit-line-clamp': lineNumber(), 'text-overflow': 'ellipsis', '-webkit-box-orient': 'vertical', display: '-webkit-box',
-            }">
+            <p class="card-text text-wrap text-break" [class.card-text--clamped]="!showMoreText()"
+                [class.card-text--wide]="!media()">
                 @if (((text() ?? '') | translate); as parts) {
                     @if (parts | typeof:'string') {
                         {{ parts }}

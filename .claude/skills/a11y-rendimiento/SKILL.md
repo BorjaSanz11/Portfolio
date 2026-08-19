@@ -154,3 +154,34 @@ fondos claros): no sirven para delimitar sobre una superficie oscura. Para eso e
 puede seguir saliendo de la copia vieja despues de un despliegue, y lo que mides no es lo que hay
 en produccion. Fuerza la entrada de cache antes de recargar:
 `await fetch(url, { cache: 'reload' }); location.reload();`
+
+### 6. ResizeObserver tampoco se dispara (misma causa que rAF)
+
+`document.hidden` es `true` y el panel no compone frames, asi que **la entrega de callbacks de
+ResizeObserver no ocurre nunca**. Ni siquiera la primera, la que la especificacion garantiza al
+llamar a `observe()`. Comprobado: observer recien registrado, 1,4 s de espera, **0 callbacks y 0
+frames**.
+
+Consecuencia practica, y ya me ha mordido: cualquier componente que mida el DOM con
+ResizeObserver **parece roto en este panel aunque este bien en produccion**. Vi el placeholder de
+los tres videos de proyectos a 0x0 y concluí que estaban rotos en produccion. No lo demostre: el
+0x0 es exactamente lo que se ve cuando la primera medida vale 0 y el observer que deberia
+corregirla no llega a ejecutarse.
+
+Antes de acusar a un componente que mide el DOM:
+
+```js
+let n = 0; const t0 = performance.now(); let frames = 0;
+const bucle = () => { frames++; if (performance.now() - t0 < 1000) requestAnimationFrame(bucle); };
+requestAnimationFrame(bucle);
+new ResizeObserver(() => n++).observe(elemento);
+// a los ~1,4 s: si frames === 0, el panel no compone y n === 0 no significa nada.
+```
+
+Si `frames === 0`, el panel no puede decidir nada sobre codigo que dependa del ciclo de
+renderizado. Lo unico que se puede afirmar desde aqui son las lecturas **sincronas** de layout
+(`getBoundingClientRect`, `offsetWidth`), que si son fiables.
+
+Regla que se saca de esto: **preferir `afterNextRender` a `ngAfterViewInit`** para medir. La
+primera corre despues del layout y da un valor bueno a la primera; la segunda corre antes y deja
+al componente colgado de un observer, que es justo lo que aqui no se puede verificar.

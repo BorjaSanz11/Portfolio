@@ -1114,3 +1114,58 @@ caliente, que da lecturas falsas — ver trampa 3 del apendice de instrumentos).
 Navegacion: `Presentacion · Competencias · Experiencia laboral · Formacion · Proyectos · Sobre mi`.
 Linea de idiomas: `Espanol (nativo) · Catalan (C1) · Ingles (C1)`.
 Rol: `Full Stack Software Engineer` en cabecera y en el nodo de experiencia, ya sin divergir.
+
+---
+
+## Hallazgos de la pasada de contenido P2/P3 (19/08/2026)
+
+Anadir dos tarjetas de proyecto obligo a entrar en `CardComponent`, y ahi habia dos cosas.
+
+### El aro de los chips nunca paso 3:1 en tema CLARO
+
+`--chip-ring` valia `#d4bd8c`: **1.83:1** sobre el chip blanco, **1.59** sobre el pie de tarjeta y
+**1.68** sobre la pagina. WCAG 1.4.11 pide 3:1 para delimitar un componente no textual.
+
+No es una regresion de esta pasada. El commit `6866f99` ("subir el aro de los chips para pasar 3:1
+con margen") **solo toco el token oscuro** (`#7a6d54` -> `#8a7c62`). El claro se quedo sin
+comprobar porque la verificacion de aros se hizo con el tema oscuro puesto y nunca se repitio con
+el claro. Es un fallo de mi metodo de auditoria, no del arreglo.
+
+Corregido a `#967f4c`: 3.86 / 3.35 / 3.55. Verificado sobre las 82 mediciones de aro de la pagina,
+minimo 3.35, todas por encima de 3.
+
+**Leccion de metodo:** una comprobacion de contraste hay que repetirla en los dos temas. Medir uno
+y dar por bueno el otro es exactamente como se colo esto.
+
+### La medicion de DOM del card se ha eliminado
+
+`CardComponent` tenia un `viewChild`, un `ResizeObserver` y dos signals para medir el contenedor
+del medio, y de ahi salian el tamano del `<youtube-player>` y el recorte del texto.
+
+La primera medida se tomaba en `ngAfterViewInit`, que corre **antes** del layout: valia 0. Eso daba
+un `max-height` negativo (invalido, el navegador lo descarta) y un recorte de una sola linea, hasta
+que el ResizeObserver llegaba a corregirlo. Es decir, un parpadeo en cada carga a cambio de nada,
+porque la igualdad de altura entre las dos columnas ya la daba el `.row` de Bootstrap.
+
+Ahora no se mide nada:
+
+- El recorte es `-webkit-line-clamp` en CSS. Ocho lineas junto a un medio 16:9, cinco cuando la
+  tarjeta ocupa el ancho completo.
+- El reproductor lo dimensiona la caja `.ratio` de Bootstrap. Hizo falta `!important` en la hoja
+  global porque la libreria escribe `width`/`height` **inline** sobre su placeholder y su iframe, y
+  eso solo lo gana una declaracion `!important` de hoja de autor.
+
+Verificado a 1280, 768 y 375 px: el reproductor encaja exactamente con su caja en los tres
+(405x228, y 326x183 en movil), con miniatura y sin scroll horizontal.
+
+### Aviso sobre una afirmacion que hice y no sostuve
+
+Durante el diagnostico afirme que los tres videos se renderizaban como cajas vacias en produccion.
+**No lo demostre.** Lo que vi era el placeholder a 0x0 en el panel del navegador, y ese panel no
+compone frames (`document.hidden === true`), asi que **ni `requestAnimationFrame` ni los
+`ResizeObserver` se ejecutan**: un componente que depende de un observer para corregir su primera
+medida parece roto aqui aunque funcione en un navegador de verdad.
+
+El cambio se sostiene igualmente, pero por otro motivo: quita la dependencia de un observer, no
+repara un fallo demostrado. Trampa anadida como la numero 6 de
+`.claude/skills/a11y-rendimiento/SKILL.md`.

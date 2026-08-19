@@ -9,3 +9,32 @@
 .bg-card-footer {
     background-color: var(--brand-surface-2);
 }
+
+/* Recorte del texto de la tarjeta.
+   Antes esto se calculaba en TypeScript: un ResizeObserver media la altura del contenedor del
+   medio y de ahi salian un `max-height` y un numero de lineas, para que la columna de texto
+   igualase a la del medio.
+
+   Se ha quitado por dos motivos. El primero es que la igualdad de altura entre las dos columnas
+   ya la da el `.row` de Bootstrap, asi que la medicion no aportaba nada que el CSS no hiciera
+   solo. El segundo es que la primera medida se tomaba en `ngAfterViewInit`, antes del layout, y
+   salia 0: eso daba `max-height: -32px` (invalido, el navegador lo descarta) y un recorte de una
+   sola linea hasta que el ResizeObserver llegaba a corregirlo. Un parpadeo garantizado en cada
+   carga, a cambio de nada.
+
+   Ahora el recorte es fijo y deterministico. Ocho lineas junto a un medio de 16:9, que es
+   aproximadamente la altura que la formula anterior pretendia alcanzar; cinco cuando la tarjeta
+   ocupa el ancho completo, porque ahi cabe casi el doble de texto por linea. */
+.card-text--clamped {
+    display: -webkit-box;
+    -webkit-line-clamp: 8;
+    line-clamp: 8;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.card-text--clamped.card-text--wide {
+    -webkit-line-clamp: 5;
+    line-clamp: 5;
+}
