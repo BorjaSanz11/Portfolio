@@ -66,8 +66,9 @@
     --brand-border: #{$dark-border};
     --brand-text: #{$dark-text};
     --brand-shadow: rgba(0, 0, 0, 0.6);
-    // 3.27:1 sobre el chip, 3.62 sobre la pagina y 3.00 sobre el pie de tarjeta.
-    --chip-ring: #7a6d54;
+    // 4.06:1 sobre el chip, 4.50 sobre la pagina y 3.72 sobre el pie de tarjeta. El tono
+    // anterior (#7a6d54) se quedaba en 2.99 sobre el pie: justo por debajo del 3:1.
+    --chip-ring: #8a7c62;
 
     --bs-secondary-color: #{$dark-text-secondary};
     --bs-secondary-rgb: #{$dark-text-secondary-rgb};
