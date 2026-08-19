@@ -4,8 +4,24 @@
     {
       "name": "portfolio-dev",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["start"],
+      "runtimeArgs": [
+        "start"
+      ],
       "port": 4200
+    },
+    {
+      "name": "portfolio-prod",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "-y",
+        "http-server",
+        "dist/portfolio/browser",
+        "-p",
+        "4300",
+        "-c-1",
+        "--silent"
+      ],
+      "port": 4300
     }
   ]
 }

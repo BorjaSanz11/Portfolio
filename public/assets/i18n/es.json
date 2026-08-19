@@ -46,8 +46,8 @@
             "time": "11/2021 - presente",
             "text": [
                 "Contribuyo al desarrollo y evolución del Port Community System (ValenciaportPCS), la plataforma tecnológica central que gestiona la operativa logística de más de 1.250 empresas del sector, utilizando un stack tecnológico basado en .NET, Angular y MongoDB bajo metodologías DevOps para la integración y el despliegue continuo (CI/CD).",
-                "Optimicé el proceso de sincronización de datos para empresas de transporte en la plataforma VIGÍA, eliminando el 100% de la entrada manual de cientos de registros, mediante la integración de la API del Registro de Empresas y Actividades de Transporte (REAT) del Ministerio de Transportes.",
-                "Desarrollé 5 aplicaciones web escalables con el stack MEAN, utilizando TypeScript y Bootstrap, diseñando arquitecturas escalables que incluían desde módulos de Blockchain hasta integraciones complejas mediante APIs con plataformas clave del sector como el Port Community System (PCS), logrando alta satisfacción de clientes."
+                "Optimicé la sincronización de datos de las empresas de transporte en la plataforma VIGÍA, integrando la API del Registro de Empresas y Actividades de Transporte (REAT) del Ministerio de Transportes. La verificación documental pasó a ser automática, en tiempo real y sin introducción manual de datos.",
+                "Desarrollé 5 aplicaciones web con el stack MEAN, TypeScript y Bootstrap, diseñando arquitecturas escalables que iban desde módulos de blockchain hasta integraciones vía API con plataformas clave del sector, entre ellas el propio Port Community System."
             ]
         },
         "upv": {
@@ -197,5 +197,8 @@
             ]
         },
         "languagesList": "Español (nativo) · Catalán (C1) · Inglés (C1)"
+    },
+    "nav": {
+        "home": "Borja Sanz Gresa, inicio"
     }
 }

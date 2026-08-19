@@ -78,7 +78,7 @@ export const TECH_CATALOG: Readonly<Record<TechId, TechBadge>> = {
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
   },
   git: {
-    id: 'git', label: 'GIT',
+    id: 'git', label: 'Git',
     image: 'assets/images/carousel/Git/Git_w60.png',
     url: 'https://git-scm.com/',
     styleClass: 'bg-surface text-danger-emphasis',

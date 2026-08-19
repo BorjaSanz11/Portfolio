@@ -36,3 +36,10 @@ jobs:
         # useDefaultLang hace que una clave ausente en es.json caiga a ingles EN SILENCIO,
         # asi que un desajuste no se ve hasta que alguien lo lee en la web.
         run: node scripts/check-i18n.mjs
+
+      - name: Coherencia de fechas
+        # Las fechas maquina de content/ y el periodo que la web muestra son dos
+        # representaciones de lo mismo. Divergieron una vez sin que nada avisara, porque los
+        # campos solo alimentan el calculo de anos y el orden: la web se veia bien y el dato
+        # estaba mal.
+        run: node scripts/check-dates.mjs

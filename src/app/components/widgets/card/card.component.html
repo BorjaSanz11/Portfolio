@@ -33,13 +33,17 @@
         }
         <div class="card-body border-moccasin border-end-0 border-top-0 border-bottom-0"
             [class.col-md-8]="project().media" [class.col-md-12]="!project().media">
-            <!-- Las claves de cuerpo son SIEMPRE string[] en los JSON. -->
-            <p class="card-text text-wrap text-break" [class.card-text--clamped]="!showMoreText()"
+            <!-- Un <p> por parrafo, no un unico <p> con <br> entre medias. Con <br> el navegador
+                 no aplica separacion entre parrafos y las tarjetas se leian como un muro de
+                 texto, mientras que la linea temporal si los separaba: dos estilos distintos en
+                 la misma pagina. El recorte se aplica al contenedor, no a cada parrafo. -->
+            <div #cardText class="card-text text-wrap text-break"
+                [class.card-text--clamped]="!showMoreText()"
                 [class.card-text--wide]="!project().media">
                 @for (paragraph of (project().bodyKey | translate); track $index) {
-                    {{ paragraph }}<br />
+                    <p>{{ paragraph }}</p>
                 }
-            </p>
+            </div>
         </div>
         <div class="card-footer bg-card-footer w-100 d-flex flex-row flex-wrap align-items-center p-2">
             <div class="p-2">
@@ -48,8 +52,12 @@
                         [tooltip]="badge.label" [image]="badge.image"></app-circular-button>
                 }
             </div>
+            <!-- El boton solo aparece si de verdad hay texto oculto. Antes salia siempre, asi que
+                 en dos tarjetas prometia mas contenido y al pulsarlo no cambiaba nada. -->
             <div class="flex-grow-1 d-flex justify-content-end p-2">
-                @if (showMoreText()) {
+                @if (!hasOverflow()) {
+                    <!-- nada que desplegar -->
+                } @else if (showMoreText()) {
                     <app-button label="projects.showLess"
                         gradientColors="var(--brand-accent), var(--brand-bg), var(--brand-accent-soft)"
                         buttonClass="border border-moccasin rounded-pill"

@@ -145,6 +145,23 @@ html {
     padding-top: var(--navbar-height);
 }
 
+/* Los atributos width/height del HTML evitan CLS, pero SIN height:auto deforman la imagen:
+   fijan las dos dimensiones a la vez. Bootstrap solo aporta esa regla via .img-fluid, y no
+   todas las imagenes la llevan. Con esto los atributos siguen reservando la caja y la
+   proporcion se respeta.
+
+   Esta regla ya existio y la borro por descuido el commit del modo oscuro (b35c4dd). Desde
+   entonces la foto de cabecera (980x980) se pintaba a 434x980 en escritorio y a 260x980 en
+   movil: un 55% y un 73% de deformacion, en el primer elemento que ve quien entra. No lo
+   detecto ninguna de las comprobaciones que tenia, porque median contraste, claves de i18n y
+   scroll horizontal, pero ninguna comparaba la proporcion pintada con la natural.
+
+   Si vuelve a desaparecer, la comprobacion que lo caza es: naturalWidth/naturalHeight frente a
+   rect.width/rect.height por cada <img>, con object-fit: fill. */
+img {
+    height: auto;
+}
+
 /* Font */
 body {
     font-family: "Lora", serif;

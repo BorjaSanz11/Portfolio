@@ -185,3 +185,34 @@ renderizado. Lo unico que se puede afirmar desde aqui son las lecturas **sincron
 Regla que se saca de esto: **preferir `afterNextRender` a `ngAfterViewInit`** para medir. La
 primera corre despues del layout y da un valor bueno a la primera; la segunda corre antes y deja
 al componente colgado de un observer, que es justo lo que aqui no se puede verificar.
+
+## Comprobar que ninguna imagen esta deformada
+
+Esta comprobacion no existia y costo cara: la regla global `img { height: auto }` desaparecio en un
+commit de tema, y la **foto de cabecera** (980x980) estuvo sirviendose a 434x980 en escritorio y
+260x980 en movil. Un 55% y un 73% de deformacion, en el primer elemento que ve quien entra, durante
+varios despliegues. Ninguna de las comprobaciones que habia lo detecto, porque median contraste,
+claves de i18n, imagenes rotas y scroll horizontal: **ninguna comparaba la proporcion pintada con la
+natural**.
+
+La causa de fondo es que `width` y `height` en el HTML son buenos para el CLS pero fijan las DOS
+dimensiones. Sin `height: auto`, cualquier ancho impuesto por CSS (aqui `max-width: 35%`) aplasta la
+imagen en vez de reescalarla.
+
+```js
+[...document.querySelectorAll('img')].map(i => {
+  const r = i.getBoundingClientRect();
+  if (!r.width || getComputedStyle(i).objectFit !== 'fill') return null;   // cover/contain recortan, no deforman
+  const natural = i.naturalWidth / i.naturalHeight, pintado = r.width / r.height;
+  const desviacion = Math.abs(natural - pintado) / natural * 100;
+  return desviacion > 3 ? { src: i.src, natural, pintado, desviacion } : null;
+}).filter(Boolean)
+```
+
+Dos matices para no perseguir fantasmas:
+
+- **Filtra por `object-fit`.** Con `cover` o `contain` la proporcion pintada NO tiene por que
+  coincidir con la natural: la imagen se recorta o se ajusta, que es lo que se le ha pedido. Solo
+  `fill` (el valor por defecto) deforma.
+- **Tolera un 3%.** Los redondeos a pixel entero en imagenes pequenas dan desviaciones de 1-2% que
+  no son un fallo.

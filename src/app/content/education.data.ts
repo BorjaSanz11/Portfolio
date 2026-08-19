@@ -1,38 +1,43 @@
 import { TimelineEntry } from './models';
+import { byMostRecent } from './timeline.util';
 
 /**
  * Formacion academica y certificaciones, en orden cronologico inverso.
  *
  * Comparte modelo con la experiencia laboral, que es justo por lo que las dos secciones
  * reutilizan `TimelineComponent` sin duplicar nada.
+ *
+ * El orden NO se mantiene a mano: lo calcula `byMostRecent` a partir de las fechas. Escrito a
+ * mano estaba agrupado por tipo (titulos y luego certificados), asi que en pantalla los
+ * certificados de 2024-2025 salian despues del grado de 2017-2021.
  */
-export const EDUCATION: readonly TimelineEntry[] = [
+const ENTRIES: readonly TimelineEntry[] = [
   {
     id: 'masterPuertos',
     titleKey: 'education.masterPuertos.title', subtitleKey: 'education.masterPuertos.subtitle',
     timeKey: 'education.masterPuertos.time', bodyKey: 'education.masterPuertos.text',
-    startDate: '2023-09', endDate: '2025-07',
+    startDate: '2024-10', endDate: '2025-07',
     icon: 'fa-solid fa-anchor text-primary-emphasis', url: 'https://www.upv.es/',
   },
   {
     id: 'masterInformatica',
     titleKey: 'education.masterInformatica.title', subtitleKey: 'education.masterInformatica.subtitle',
     timeKey: 'education.masterInformatica.time', bodyKey: 'education.masterInformatica.text',
-    startDate: '2021-09', endDate: '2023-07',
+    startDate: '2021', endDate: '2023',
     logo: 'assets/images/UPV.png', url: 'https://www.upv.es/',
   },
   {
     id: 'grado',
     titleKey: 'education.grado.title', subtitleKey: 'education.grado.subtitle',
     timeKey: 'education.grado.time', bodyKey: 'education.grado.text',
-    startDate: '2017-09', endDate: '2021-07',
+    startDate: '2017', endDate: '2021',
     logo: 'assets/images/UPV.png', url: 'https://www.upv.es/',
   },
   {
     id: 'erasmus',
     titleKey: 'education.erasmus.title', subtitleKey: 'education.erasmus.subtitle',
     timeKey: 'education.erasmus.time', bodyKey: 'education.erasmus.text',
-    startDate: '2020-09', endDate: '2021-06',
+    startDate: '2021-01', endDate: '2021-06',
     icon: 'fa-solid fa-plane-departure text-success-emphasis', url: 'https://www.ucd.ie/',
   },
   {
@@ -50,3 +55,5 @@ export const EDUCATION: readonly TimelineEntry[] = [
     icon: 'fa-solid fa-shield-halved text-primary-emphasis',
   },
 ];
+
+export const EDUCATION = byMostRecent(ENTRIES);

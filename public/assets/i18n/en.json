@@ -45,9 +45,9 @@
             "subtitle": "Valenciaport foundation",
             "time": "11/2021 - present",
             "text": [
-                "Contributing to the development and evolution of the Port Community System (ValenciaportPCS), the central technology platform that manages the logistics operations of more than 1,250 companies in the sector, using a technology stack based on .NET, Angular and MongoDB under DevOps methodologies for integration and continuous deployment (CI/CD).",
-                "I optimised the data synchronisation process for transport companies on the VIGÍA platform, eliminating 100% of the manual entry of hundreds of records by integrating the Register of Transport Companies and Activities (REAT) API of the Ministry of Transport.",
-                "Developed 5 scalable web applications using MEAN stack, TypeScript and Bootstrap, designing scalable architectures including Blockchain modules or complex API integrations with key industry platforms such as the Port Community System (PCS), achieving high customer satisfaction and system stability."
+                "I contribute to the development and evolution of the Port Community System (ValenciaportPCS), the central technology platform that runs the logistics operations of more than 1,250 companies in the sector, on a stack of .NET, Angular and MongoDB with DevOps practices for continuous integration and deployment (CI/CD).",
+                "I optimised how transport companies’ data is synchronised in the VIGÍA platform by integrating the API of the Ministry of Transport register of transport companies and activities (REAT). Document verification became automatic, real-time and free of manual data entry.",
+                "I built 5 web applications on the MEAN stack with TypeScript and Bootstrap, designing scalable architectures ranging from blockchain modules to API integrations with key platforms in the sector, the Port Community System among them."
             ]
         },
         "upv": {
@@ -197,5 +197,8 @@
             ]
         },
         "languagesList": "Spanish (native) · Catalan (C1) · English (C1)"
+    },
+    "nav": {
+        "home": "Borja Sanz Gresa, home"
     }
 }

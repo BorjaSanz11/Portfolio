@@ -25,6 +25,14 @@
    Ahora el recorte es fijo y deterministico. Ocho lineas junto a un medio de 16:9, que es
    aproximadamente la altura que la formula anterior pretendia alcanzar; cinco cuando la tarjeta
    ocupa el ancho completo, porque ahi cabe casi el doble de texto por linea. */
+.card-text p {
+    margin-bottom: 0.75rem;
+}
+
+.card-text p:last-child {
+    margin-bottom: 0;
+}
+
 .card-text--clamped {
     display: -webkit-box;
     -webkit-line-clamp: 8;
