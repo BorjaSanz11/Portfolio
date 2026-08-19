@@ -113,13 +113,33 @@
             ]
         },
         "showMore": "Mostrar más",
-        "showLess": "Mostrar menos"
+        "showLess": "Mostrar menos",
+        "transporte": {
+            "title": "Transporte Terrestre",
+            "subtitle": "Módulo del Port Community System · Autoridad Portuaria de Valencia",
+            "text": [
+                "El módulo de Transporte Terrestre del ValenciaportPCS conecta la operativa por carretera con el resto de la cadena logística del puerto: quién entra, con qué mercancía y bajo qué documentación.",
+                "Entré con dos sombreros. Por un lado el de frontend, construyendo la interfaz sobre Angular y TypeScript contra servicios .NET. Por otro el de análisis de negocio: sentarme con la Autoridad Portuaria de Valencia a traducir cómo trabajan de verdad en requisitos que un equipo pueda implementar.",
+                "Entregamos el Milestone 5 trabajando en Scrum sobre Azure DevOps, con integración y despliegue continuos. La mensajería asíncrona entre servicios va con ActiveMQ, que es lo que permite que el módulo hable con el resto de la plataforma sin acoplarse a ella."
+            ]
+        },
+        "libreria": {
+            "title": "Librería de componentes",
+            "subtitle": "Sistema de diseño Angular para todo el ecosistema del PCS",
+            "text": [
+                "Cada módulo nuevo del PCS empezaba rehaciendo los mismos componentes: tablas, formularios, filtros, diálogos. Cada uno con su propio criterio, así que la plataforma se veía y se comportaba distinto según dónde entrases.",
+                "Diseñé y construí una librería de componentes Angular centralizada para cortar eso de raíz. Hoy la usan todos los módulos del ValenciaportPCS.",
+                "Lo interesante no fue escribir los componentes, sino decidir sus contratos: qué se configura desde fuera, qué se queda dentro y qué no debe poder cambiarse. Un componente demasiado flexible no resuelve la inconsistencia, solo la traslada. Cuidé también el rendimiento de renderizado en cliente, porque un componente que se usa en cientos de pantallas multiplica cualquier descuido.",
+                "El resultado es que abrir un módulo nuevo ya no empieza por la interfaz, y que la experiencia es la misma en todo el ecosistema."
+            ]
+        }
     },
     "aboutMe": {
         "text": [
-            "¡Hola! Soy Borja, Desarrollador Web Full Stack con una gran vocación por la transformación digital. Me dedico a convertir desafíos operativos complejos en soluciones tecnológicas intuitivas y eficientes, buscando siempre un impacto real y positivo en el día a día de las personas.",
-            "Mi enfoque como desarrollador nace de una curiosidad innata por la resolución de problemas. Disfruto profundizando en los detalles de cada reto para comprenderlo a fondo y diseñar la solución más acertada y sostenible. Creo firmemente que la mejor tecnología es la que se construye con una comunicación clara, un espíritu colaborativo y un compromiso constante con el aprendizaje.",
-            "Esta pasión por el desarrollo me impulsa a mantenerme actualizado, explorando continuamente nuevas áreas como la Experiencia de Usuario (UX) y la Ciberseguridad. He complementado mi perfil técnico con un Máster en Gestión Portuaria, lo que me permite tener una visión completa del sector y conectar la tecnología con la estrategia de negocio para crear herramientas que realmente aporten valor.",
+            "¡Hola! Soy Borja, Full Stack Software Engineer con una gran vocación por la transformación digital. Me dedico a convertir desafíos operativos complejos en soluciones tecnológicas intuitivas y eficientes, buscando siempre un impacto real y positivo en el día a día de las personas.",
+            "Mi enfoque como desarrollador nace de una curiosidad innata por la resolución de problemas. Disfruto profundizando en los detalles de cada reto para comprenderlo a fondo y diseñar la solución más acertada y sostenible. Trabajo con SOLID, código limpio y arquitectura limpia como criterio del día a día, no como etiqueta: la revisión de código, las pruebas unitarias automatizadas y Scrum son parte de cómo entrego, no un extra.",
+            "También integro agentes de IA autónomos en mi propio flujo de desarrollo, y sobre todo los uso como revisores adversariales: que busquen el fallo en mi diseño antes de que llegue a producción. Es la forma más honesta que he encontrado de sostener la calidad cuando el ritmo aprieta.",
+            "Esta pasión por el desarrollo me impulsa a mantenerme actualizado. He completado los certificados profesionales de Google en Diseño UX y en Ciberseguridad, y he complementado mi perfil técnico con un Máster en Gestión Portuaria, lo que me permite tener una visión completa del sector y conectar la tecnología con la estrategia de negocio para crear herramientas que realmente aporten valor.",
             "Fuera del código, me encontrarás explorando el mundo del deporte y la nutrición. Si crees que podemos colaborar en un proyecto innovador o simplemente quieres conectar, estaré encantado de conversar."
         ]
     },

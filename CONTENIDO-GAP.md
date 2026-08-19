@@ -111,8 +111,8 @@ externa.
 
 | Proyecto | En la web |
 |---|---|
-| **P2 — Módulo "Transporte Terrestre" del PCS** (Milestone 5, Autoridad Portuaria de Valencia) | **No aparece** |
-| **P3 — Librería de componentes Angular UI/UX** (usada en todos los módulos del PCS) | **No aparece** |
+| **P2 — Módulo "Transporte Terrestre" del PCS** (Milestone 5, Autoridad Portuaria de Valencia) | ✅ **Publicado** (19/08/2026) |
+| **P3 — Librería de componentes Angular UI/UX** (usada en todos los módulos del PCS) | ✅ **Publicado** (19/08/2026) |
 
 P3 es especialmente relevante para un perfil frontend: **construir un sistema de diseño usado por
 todo un ecosistema** es una señal de seniority que hoy no cuentas.
@@ -122,17 +122,20 @@ todo un ecosistema** es una señal de seniority que hoy no cuentas.
 *«Agentes de IA autónomos integrados en el pipeline de desarrollo, usados como revisores de código
 adversariales para garantizar cero regresiones arquitectónicas y adherencia a SOLID.»*
 
-**Cero menciones en la web.** En 2026 esto es de lo más diferenciador que tienes y no aparece por
-ningún lado.
+~~**Cero menciones en la web.**~~ ✅ **Publicado** (19/08/2026), en el tercer párrafo de "Sobre mí",
+junto a las prácticas de ingeniería (SOLID, código limpio, revisión de código, pruebas unitarias,
+Scrum) que tampoco aparecían. Sin porcentajes: son métricas internas del empleador y quedaron
+excluidas por decisión explícita.
 
 ### 1.5 · Certificaciones
 
 - Google UX Design Professional Certificate (09/2024 – 09/2025)
 - Google Cybersecurity Professional Certificate (09/2024 – 08/2025)
 
-"Sobre mí" dice que exploras *«nuevas áreas como la Experiencia de Usuario (UX) y la
-Ciberseguridad»* — pero **no dice que tengas los dos certificados terminados**. Pasa de intención a
-credencial.
+~~"Sobre mí" dice que exploras *«nuevas áreas como la Experiencia de Usuario (UX) y la
+Ciberseguridad»* — pero **no dice que tengas los dos certificados terminados**.~~ ✅ **Resuelto**
+(19/08/2026): los dos certificados están en la sección de Formación como nodos propios, y "Sobre mí"
+ya dice "He completado los certificados profesionales de Google en Diseño UX y en Ciberseguridad".
 
 ## 🟠 Impacto medio
 
@@ -265,10 +268,10 @@ Ordenado por relación impacto/esfuerzo.
 | 5 | **Actualizar la tarjeta de ValenciaportPCS**: de futuro a entregado | 🟠 Medio | Muy bajo |
 | 6 | **Unificar el nombre** «Bolsa de cargas» / P6 y decidir cargo profesional | 🟠 Medio | Muy bajo |
 | 7 | **Ampliar VIGÍA** con OCR, biometría y control de accesos | 🟠 Medio | Bajo |
-| 8 | **Añadir P3 (librería de componentes)** — la mejor señal frontend que tienes | 🟠 Medio | Medio |
-| 9 | **Añadir el trabajo con agentes de IA** | 🟠 Medio | Bajo |
-| 10 | **Ampliar el carrusel**: Docker, Express.js, SQL Server, C#, Figma | 🟢 Bajo | Bajo |
-| 11 | **Añadir P2 (Transporte Terrestre)** | 🟢 Bajo | Medio |
+| 8 | ✅ **Añadir P3 (librería de componentes)** — la mejor señal frontend que tienes | 🟠 Medio | Medio |
+| 9 | ✅ **Añadir el trabajo con agentes de IA** | 🟠 Medio | Bajo |
+| 10 | **Ampliar el carrusel**: Docker, Express.js, SQL Server, C#, Figma | 🟢 Bajo | Bajo | ⛔ **Bloqueado**: faltan los ficheros de logo y su atribución de marca |
+| 11 | ✅ **Añadir P2 (Transporte Terrestre)** | 🟢 Bajo | Medio |
 | 12 | **Añadir idiomas** (ES nativo, CAT C1, EN C1) | 🟢 Bajo | Muy bajo |
 | 13 | **Reescribir tono** de los textos que se importen del CV | 🟠 Medio | Alto |
 

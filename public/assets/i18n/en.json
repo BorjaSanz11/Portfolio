@@ -113,14 +113,34 @@
             ]
         },
         "showMore": "Show more",
-        "showLess": "Show less"
+        "showLess": "Show less",
+        "transporte": {
+            "title": "Road Transport",
+            "subtitle": "Port Community System module · Port Authority of Valencia",
+            "text": [
+                "The ValenciaportPCS Road Transport module connects road operations with the rest of the port logistics chain: who comes in, carrying what, and under which paperwork.",
+                "I wore two hats here. One was frontend, building the interface in Angular and TypeScript against .NET services. The other was business analysis: sitting down with the Port Authority of Valencia to turn how they actually work into requirements a team can build.",
+                "We delivered Milestone 5 working in Scrum on Azure DevOps, with continuous integration and deployment. Asynchronous messaging between services runs on ActiveMQ, which is what lets the module talk to the rest of the platform without being coupled to it."
+            ]
+        },
+        "libreria": {
+            "title": "Component library",
+            "subtitle": "Angular design system for the whole PCS ecosystem",
+            "text": [
+                "Every new PCS module started by rebuilding the same components: tables, forms, filters, dialogs. Each one to its own taste, so the platform looked and behaved differently depending on where you came in.",
+                "I designed and built a centralised Angular component library to stop that at the root. Every ValenciaportPCS module uses it today.",
+                "The interesting part was not writing the components but deciding their contracts: what is configurable from outside, what stays inside, and what must not be changeable at all. A component that is too flexible does not fix inconsistency, it just relocates it. I also looked after client-side rendering performance, because a component used across hundreds of screens multiplies any carelessness.",
+                "The result is that starting a new module no longer starts with the interface, and the experience is the same across the whole ecosystem."
+            ]
+        }
     },
     "aboutMe": {
         "text": [
-            "Hello! I'm Borja, a Full Stack Web Developer with a strong passion for digital transformation. I am dedicated to turning complex operational challenges into intuitive and efficient technological solutions, always seeking to have a real and positive impact on people's daily lives.",
-            "My approach as a developer stems from an innate curiosity for problem solving. I enjoy delving into the details of each challenge to understand it thoroughly and design the most appropriate and sustainable solution. I firmly believe that the best technology is built on clear communication, a collaborative spirit, and a constant commitment to learning.",
-            "This passion for development drives me to stay up to date, continually exploring new areas such as User Experience (UX) and Cybersecurity. I complemented my technical profile with a Master's Degree in Port Management, which gives me a comprehensive view of the sector and allows me to connect technology with business strategy to create tools that truly add value.",
-            "Outside of coding, you will find me exploring the world of sports and nutrition. If you think we can collaborate on an innovative project or simply want to connect, I would be delighted to chat."
+            "Hi! I am Borja, a Full Stack Software Engineer with a strong calling for digital transformation. I turn complex operational challenges into intuitive, efficient technical solutions, always looking for real, positive impact on the way people work day to day.",
+            "My approach comes from an innate curiosity for problem solving. I enjoy digging into the details of a challenge to understand it properly and design the soundest, most sustainable solution. SOLID, clean code and clean architecture are everyday criteria for me rather than labels: code review, automated unit testing and Scrum are part of how I deliver, not an extra.",
+            "I also integrate autonomous AI agents into my own development pipeline, and I mostly use them as adversarial reviewers: let them find the flaw in my design before it reaches production. It is the most honest way I have found to hold quality when the pace tightens.",
+            "That passion keeps me learning. I have completed the Google Professional Certificates in UX Design and in Cybersecurity, and I complemented my technical profile with a Master in Port Management, which gives me a full view of the sector and lets me connect technology with business strategy to build tools that genuinely add value.",
+            "Away from the code, you will find me exploring sport and nutrition. If you think we could work together on an innovative project, or you simply want to connect, I would be glad to talk."
         ]
     },
     "education": {
