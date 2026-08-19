@@ -3,8 +3,8 @@
     <app-circular-button [link]="item.link" [classList]="item.classList" [icon]="item.icon" [tooltip]="item.tooltip"
         [image]="item.image"></app-circular-button>
     }
-    <app-circular-button classList="bg-offwhite text-warning-emphasis text-center border border-warning-subtle"
-        icon="fa-solid fa-file fa-2x text-warning-emphasis" tooltip="presentation.downloadCV"
+    <app-circular-button classList="bg-surface text-body-emphasis text-center"
+        icon="fa-solid fa-file fa-2x" tooltip="presentation.downloadCV"
         (clicked)="downloadCV()"></app-circular-button>
     <div class="text-center p-3 bg-surface">
         © {{ 'author' | translate }} {{ currentYear | date: 'yyyy' }}. {{ 'rights' | translate }}.

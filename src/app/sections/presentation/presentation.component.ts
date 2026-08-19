@@ -15,8 +15,8 @@ const dataFigures: { highlight?: number; unit?: string; description?: string; }[
 ];
 
 const socials: Partial<CircularButtonComponent>[] = [
-  { tooltip: 'LinkedIn', icon: 'fab fa-linkedin fa-2x', classList: 'bg-white text-primary', link: 'https://www.linkedin.com/in/borjasanzgresa/' },
-  { tooltip: 'GitHub', icon: 'fab fa-github fa-2x', classList: 'bg-white text-dark', link: 'https://github.com/BorjaSanz11' },
+  { tooltip: 'LinkedIn', icon: 'fab fa-linkedin fa-2x', classList: 'bg-surface text-primary-emphasis', link: 'https://www.linkedin.com/in/borjasanzgresa/' },
+  { tooltip: 'GitHub', icon: 'fab fa-github fa-2x', classList: 'bg-surface text-body-emphasis', link: 'https://github.com/BorjaSanz11' },
 ];
 
 @Component({

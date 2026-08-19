@@ -107,3 +107,43 @@ npx http-server dist/portfolio/browser -p 4300
 
 Y luego Lighthouse en Chrome DevTools (modo incógnito, throttling móvil) o `npx lighthouse`.
 Guarda el número de antes y el de después.
+
+
+## Limitaciones del panel de navegador al medir
+
+Comprobado a base de tropezar con ellas. Antes de dar por bueno un hallazgo, descártalas:
+
+1. **`requestAnimationFrame` no se ejecuta.** El panel no compone la página
+   (`document.hidden === true`, 0 frames en 1 s). Cualquier cosa basada en rAF —contadores,
+   animaciones— sale vacía aquí aunque funcione en un navegador real.
+2. **`resize_window` no dispara el evento `resize`.** Cambia el viewport por CDP y ya. Si
+   pruebas lógica que reacciona a `resize`, lanza `window.dispatchEvent(new Event('resize'))`
+   a mano.
+3. **Los estilos calculados NO se recalculan al cambiar un atributo en caliente.** Poner
+   `data-bs-theme` por JS y leer `getComputedStyle` devuelve valores obsoletos: llegué a ver
+   `--chip-ring` con el valor claro y `border-top-color` con el oscuro **en la misma llamada**.
+   Para validar un tema hay que **recargar la página** con la preferencia ya puesta en
+   `localStorage`, no alternar el atributo en caliente.
+4. **Sirve builds cacheados.** Más de una vez cargó un `styles-*.css` con hash que ya no
+   existía en `dist/`. Ante un resultado raro, comprueba que el nombre del archivo cargado
+   coincide con el del build actual, o usa un puerto nuevo.
+
+Lo que sí es fiable: layout (`getBoundingClientRect`), CSSOM, `elementFromPoint`, red y árbol
+de accesibilidad.
+
+## Utilidades de color de Bootstrap y modo oscuro
+
+No todas responden a `data-bs-theme`. Medido:
+
+| Responden al tema | NO responden (valor fijo) |
+|---|---|
+| `text-*-emphasis`, `border-*-subtle` | `text-primary`, `text-success`, `text-danger`, `text-dark` |
+| `bg-body-*`, `text-body-emphasis` | `bg-light`, `bg-dark`, `bg-white`, `text-white`, `text-black` |
+
+Usar una de las fijas en un componente que debe cambiar de tema deja contrastes de 1.16:1.
+Y ojo: `bg-white` y `text-black` llevan `!important`, así que **no se pueden redefinir**; por
+eso las clases de marca se llaman `.bg-surface` y `.text-brand`.
+
+Los `border-*-subtle` sí responden, pero en oscuro se vuelven **oscuros** (están pensados para
+fondos claros): no sirven para delimitar sobre una superficie oscura. Para eso está
+`--chip-ring`.

@@ -4,8 +4,8 @@ import { CircularButtonComponent } from '../../widgets';
 import { DatePipe } from '@angular/common';
 
 const socials: Partial<CircularButtonComponent>[] = [
-  { tooltip: 'LinkedIn', icon: 'fab fa-linkedin fa-2x', classList: 'bg-offwhite text-primary border border-primary text-center', link: 'https://www.linkedin.com/in/borjasanzgresa/' },
-  { tooltip: 'GitHub', icon: 'fab fa-github fa-2x', classList: 'bg-offwhite text-dark border border-dark text-center', link: 'https://github.com/BorjaSanz11' },
+  { tooltip: 'LinkedIn', icon: 'fab fa-linkedin fa-2x', classList: 'bg-surface text-primary-emphasis text-center', link: 'https://www.linkedin.com/in/borjasanzgresa/' },
+  { tooltip: 'GitHub', icon: 'fab fa-github fa-2x', classList: 'bg-surface text-body-emphasis text-center', link: 'https://github.com/BorjaSanz11' },
 ];
 
 @Component({

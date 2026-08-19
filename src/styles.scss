@@ -49,6 +49,9 @@
     --brand-border: #{$moccasin};
     --brand-text: #212529;
     --brand-shadow: rgba(181, 181, 181, 0.9);
+    // Aro de los botones circulares. Token propio y no --brand-border porque este ultimo
+    // tambien viste tarjetas y separadores, que no necesitan el mismo peso.
+    --chip-ring: #d4bd8c;
 
     --bs-secondary-color: #{$text-secondary};
     --bs-secondary-rgb: #{$text-secondary-rgb};
@@ -63,6 +66,8 @@
     --brand-border: #{$dark-border};
     --brand-text: #{$dark-text};
     --brand-shadow: rgba(0, 0, 0, 0.6);
+    // 3.27:1 sobre el chip, 3.62 sobre la pagina y 3.00 sobre el pie de tarjeta.
+    --chip-ring: #7a6d54;
 
     --bs-secondary-color: #{$dark-text-secondary};
     --bs-secondary-rgb: #{$dark-text-secondary-rgb};
@@ -84,6 +89,10 @@
 .text-brand { color: var(--brand-text); }
 .text-moccasin { color: var(--brand-accent-soft); }
 .border-moccasin { border-color: var(--brand-border); }
+
+/* Aro de los botones circulares. Va en la hoja GLOBAL y no en el SCSS del componente:
+   los tokens de tema se declaran aqui y asi se evita depender de la encapsulacion. */
+.wrapper .icon { border: 1px solid var(--chip-ring); }
 
 /* Ojo con las utilidades de color de Bootstrap: .bg-light tiene un valor FIJO (#f8f9fa) y no
    voltea con data-bs-theme. Usarla dejaba la seccion de conocimientos en gris claro con texto

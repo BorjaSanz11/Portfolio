@@ -4,6 +4,11 @@
     padding: 0;
 }
 
+/* Aro unico para todos los chips.
+   Antes cada uno traia su propio borde de acento de Bootstrap (border-primary-subtle,
+   border-danger-subtle...), y esas variantes se vuelven OSCURAS con data-bs-theme=dark:
+   estan pensadas para fondos claros, asi que sobre una superficie oscura no delimitaban
+   nada (1.61:1 medido). Un token propio da un resultado coherente en los dos temas. */
 .wrapper .icon {
     position: relative;
     border-radius: 50%;
