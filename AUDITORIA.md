@@ -1060,3 +1060,57 @@ ausencia de nodos SVG, y el arreglo se verificó con las mismas medidas.
 La directiva se reescribió igualmente, pero por un motivo distinto y menor: ahora garantiza
 que la cifra aparece aunque rAF esté pausado (pestaña en segundo plano, ahorro de energía) en
 vez de quedarse en blanco, y respeta `prefers-reduced-motion`.
+
+---
+
+## Verificacion en produccion del despliegue de contenido (19/08/2026)
+
+Sobre `https://www.borjasanzgresa.com/`, despues del commit `f253402`.
+
+### Un fallo real, y era mio
+
+La primera pasada de verificacion dio esto: el rol seguia siendo el antiguo
+("Full-stack web developer"), los subtitulos de proyecto eran los viejos y **29 claves de i18n
+salian crudas en pantalla** (`education.grado.title`, `sections.languages`,
+`projects.bolsa.subtitle`...). Parecia un despliegue a medias.
+
+No lo era. `curl` contra el CDN devolvia el contenido nuevo y correcto en los dos idiomas, y
+`scripts/check-i18n.mjs` daba paridad de 85 claves. Lo que fallaba era **la cabecera de cache que yo
+mismo puse en la etapa de rendimiento**: `en.json` y `es.json` viven en `public/assets/i18n/` con
+nombre fijo, **no pasan por el hashing del build**, y la regla generica `/assets/(.*)` les aplicaba
+`max-age=86400`. El navegador reutilizaba una copia de hasta 24 h antes.
+
+Consecuencia practica, que es lo que importa: **cualquier cambio de texto de esta web tardaba hasta
+un dia en llegar al usuario**, sin ningun sintoma que lo delatara. Es un fallo de la configuracion
+de despliegue, no del contenido.
+
+Arreglado en `a66a786`: regla propia `/assets/i18n/(.*)` con `max-age=0, must-revalidate`, colocada
+**despues** de `/assets/(.*)` en el array porque en Vercel gana la ultima que casa. Verificado que
+la cabecera servida cambio (`public, max-age=0, must-revalidate`). Son 10 kB por idioma y devuelven
+304 cuando no cambian.
+
+Anotado ademas un metodo de verificacion que me faltaba: `location.reload(true)` **no** invalida
+subrecursos (el flag esta deprecado y los navegadores lo ignoran). Hay que forzar la entrada de
+cache con `fetch(url, { cache: 'reload' })` antes de recargar. Sin eso mides la copia vieja y
+concluyes cualquier cosa.
+
+### Resultado tras el arreglo
+
+Medido con recarga real y el tema persistido en `localStorage` (no cambiando `data-bs-theme` en
+caliente, que da lecturas falsas — ver trampa 3 del apendice de instrumentos).
+
+| Comprobacion | ES / oscuro | EN / claro |
+|---|---|---|
+| Claves de i18n crudas | 0 | 0 |
+| Fallos de contraste de texto (1.4.3) | 0 | 0 |
+| Aro de chip mas bajo (1.4.11, minimo 3:1) | 3.72 | — |
+| Secciones renderizadas | 7 | 7 |
+| Nodos de Formacion | 6 | 6 |
+| Cifras de cabecera | 4 / 7 / 5 / 2 | 4 / 7 / 5 / 2 |
+| Menciones de TFM en subtitulos | 2 | 2 |
+| Imagenes rotas | 0 | 0 |
+| Scroll horizontal | 0 px | 0 px |
+
+Navegacion: `Presentacion · Competencias · Experiencia laboral · Formacion · Proyectos · Sobre mi`.
+Linea de idiomas: `Espanol (nativo) · Catalan (C1) · Ingles (C1)`.
+Rol: `Full Stack Software Engineer` en cabecera y en el nodo de experiencia, ya sin divergir.

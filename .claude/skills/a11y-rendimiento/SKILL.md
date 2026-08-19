@@ -147,3 +147,10 @@ eso las clases de marca se llaman `.bg-surface` y `.text-brand`.
 Los `border-*-subtle` sí responden, pero en oscuro se vuelven **oscuros** (están pensados para
 fondos claros): no sirven para delimitar sobre una superficie oscura. Para eso está
 `--chip-ring`.
+
+### 5. El panel sirve subrecursos desde cache aunque recargues
+
+`location.reload(true)` no invalida nada: el flag esta deprecado. Un JSON de i18n o un CSS sin hash
+puede seguir saliendo de la copia vieja despues de un despliegue, y lo que mides no es lo que hay
+en produccion. Fuerza la entrada de cache antes de recargar:
+`await fetch(url, { cache: 'reload' }); location.reload();`

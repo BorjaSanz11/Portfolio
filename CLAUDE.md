@@ -96,10 +96,27 @@ manda sobre el dashboard de Vercel en el siguiente despliegue.
 Angular 22 exige Node `^22.22.3 || ^24.15.0 || >=26.0.0`. **Usa Node 24 en local**; con el 22.12.0
 anterior el CLI aborta.
 
-`vercel.json` existe y es deliberadamente mínimo: solo cabeceras de caché y `rewrites: []`.
+`vercel.json` existe y es deliberadamente mínimo: **solo cabeceras de caché**.
 **No fija `outputDirectory` ni `framework` a propósito** — el proyecto tiene todos los Override
 apagados en el dashboard y el preset de Angular autodetecta `dist/portfolio/browser`
 correctamente. Fijarlo a mano cambiaría una autodetección que acierta por un valor rígido.
+(`"rewrites": []` se probó y **no** desactiva el catch-all de Vercel; se quitó por ser una clave
+muerta. Las rutas desconocidas siguen devolviendo 200 con el index.)
+
+Cuatro reglas de caché, y el orden del array importa porque la última que casa gana:
+
+| `source` | `Cache-Control` | Por qué |
+|---|---|---|
+| `/(.*)\.(js\|css)` | `max-age=31536000, immutable` | llevan hash del build |
+| `/assets/(.*)` | `max-age=86400, stale-while-revalidate=604800` | imágenes y PDFs, cambian poco |
+| `/index.html` | `max-age=0, must-revalidate` | apunta a los bundles hasheados |
+| `/assets/i18n/(.*)` | `max-age=0, must-revalidate` | **no llevan hash** |
+
+Los JSON de i18n son la excepción importante: al no pasar por el hashing del build, con la regla
+genérica de `/assets/*` un cambio de texto tardaba **hasta un día** en verse y parecía un despliegue
+fallido. Pasó de verdad al desplegar la sección de Formación. Por eso su regla va **después** de la
+de `/assets/(.*)`, para ganarle. Detalle y método de verificación en
+`.claude/skills/contenido-i18n/SKILL.md`.
 
 ## Infraestructura de agentes de este repo
 

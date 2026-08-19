@@ -75,3 +75,42 @@ iteración aparte (ver `CONTENIDO-GAP.md`).
 ```bash
 node -e "const a=require('./public/assets/i18n/en.json'),b=require('./public/assets/i18n/es.json');const f=(o,p='')=>Object.entries(o).flatMap(([k,v])=>v&&typeof v==='object'&&!Array.isArray(v)?f(v,p+k+'.'):[p+k]);const A=f(a),B=f(b);console.log('solo en EN:',A.filter(k=>!B.includes(k)));console.log('solo en ES:',B.filter(k=>!A.includes(k)));"
 ```
+
+## Los JSON de i18n no llevan hash: cuidado con la cache
+
+`en.json` y `es.json` se sirven desde `public/assets/i18n/` con **nombre fijo**. No pasan por el
+hashing del build, asi que la cabecera `Cache-Control` es lo unico que decide cuando el usuario ve
+un cambio de texto.
+
+Esto ya rompio un despliegue: la regla general de `vercel.json` para `/assets/*` era
+`max-age=86400, stale-while-revalidate=604800`. Al desplegar la seccion de Formacion, el JSON en el
+CDN ya tenia el contenido nuevo (`curl` lo confirmaba) pero el navegador seguia pintando el rol
+antiguo y `education.languagesList` **en crudo**, porque reutilizaba su copia de hasta un dia antes.
+Diagnosticarlo como "no se ha desplegado" habria sido falso.
+
+`vercel.json` tiene ahora una regla especifica, **colocada despues** de la de `/assets/(.*)` para
+que gane sobre ella:
+
+```json
+{ "source": "/assets/i18n/(.*)",
+  "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }] }
+```
+
+Son 10 kB por idioma y devuelven 304 cuando no cambian, asi que el coste es un round-trip
+condicional a cambio de que el texto sea inmediato.
+
+### Como verificar contenido en produccion sin enganarte
+
+1. **El CDN y el navegador se comprueban por separado.** `curl -H 'Cache-Control: no-cache'` te dice
+   que hay desplegado; no te dice que esta viendo el usuario.
+2. **`location.reload(true)` no sirve.** El segundo argumento esta deprecado y los navegadores lo
+   ignoran: recarga el documento pero los subrecursos siguen saliendo de cache. Para forzar la
+   revalidacion hay que tocar la entrada de cache antes:
+   ```js
+   await fetch('/assets/i18n/en.json', { cache: 'reload' });
+   location.reload();
+   ```
+3. **Una clave cruda en pantalla (`education.grado.title`) casi nunca es un fallo del build.** Con
+   `useDefaultLang: true` una clave que falte en un idioma cae al otro en silencio; que salga cruda
+   significa que **falta en los dos**, o que el JSON cargado es viejo. Antes de tocar codigo,
+   compara `scripts/check-i18n.mjs` (local) con lo que sirve el CDN.
