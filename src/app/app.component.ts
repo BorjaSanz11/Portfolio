@@ -2,14 +2,14 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 import { ButtonComponent } from './components/widgets';
 import { FontawesomeService } from './services';
 import { TranslateModule } from '@ngx-translate/core';
-import { AboutMeComponent, CarouselComponent, CarouselItem, ExperienceComponent, PresentationComponent, ProjectsComponent } from './sections';
+import { AboutMeComponent, CarouselComponent, CarouselItem, EducationComponent, ExperienceComponent, PresentationComponent, ProjectsComponent } from './sections';
 import { NgTemplateOutlet } from '@angular/common';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { FooterComponent, NavbarComponent } from './components/core';
 
 @Component({
   selector: 'app-root',
-  imports: [NgTemplateOutlet, TranslateModule, FontAwesomeModule, ButtonComponent, NavbarComponent, FooterComponent, PresentationComponent, CarouselComponent, ExperienceComponent, ProjectsComponent, AboutMeComponent],
+  imports: [NgTemplateOutlet, TranslateModule, FontAwesomeModule, ButtonComponent, NavbarComponent, FooterComponent, PresentationComponent, CarouselComponent, ExperienceComponent, EducationComponent, ProjectsComponent, AboutMeComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './app.component.html'
 })

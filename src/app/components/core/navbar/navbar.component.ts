@@ -11,7 +11,7 @@ interface NavbarItem {
 }
 
 const items: readonly NavbarItem[] = [
-  { name: 'sections.presentation' }, { name: 'sections.skills' }, { name: 'sections.workingExperience' }, { name: 'sections.projects' }, { name: 'sections.aboutMe' },
+  { name: 'sections.presentation' }, { name: 'sections.skills' }, { name: 'sections.workingExperience' }, { name: 'sections.education' }, { name: 'sections.projects' }, { name: 'sections.aboutMe' },
 ];
 
 @Component({

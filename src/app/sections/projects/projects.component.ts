@@ -35,7 +35,7 @@ export class ProjectsComponent {
       title: 'projects.vigia.title', subtitle: 'projects.vigia.subtitle', text: 'projects.vigia.text', media: { path: 'JhAwU8AoZSg', type: 'video' }, buttons: fvTechs,
     },
     {
-      title: 'projects.bolsa.title', text: 'projects.bolsa.text', media: { path: 'Cw7chxYzoos', type: 'video' }, buttons: fvTechs,
+      title: 'projects.bolsa.title', subtitle: 'projects.bolsa.subtitle', text: 'projects.bolsa.text', media: { path: 'Cw7chxYzoos', type: 'video' }, buttons: fvTechs,
     },
     {
       title: 'projects.seamless.title', subtitle: 'projects.seamless.subtitle', text: 'projects.seamless.text', media: { type: 'video', path: 'nRx_toc24nw' }, buttons: fvTechs,

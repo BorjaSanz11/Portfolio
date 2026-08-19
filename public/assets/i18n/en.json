@@ -10,7 +10,7 @@
         "toggleTheme": "Toggle dark mode"
     },
     "author": "Borja Sanz Gresa",
-    "role": "Full-stack web developer",
+    "role": "Full Stack Software Engineer",
     "rights": "All rights reserved",
     "valueProposition": "I drive digital transformation with innovative solutions that optimise processes and enhance user experience, ensuring success in every project",
     "speechBubbles": {
@@ -25,25 +25,27 @@
         "furtherKnowledge": "Further knowledge",
         "workingExperience": "Working experience",
         "projects": "Projects",
-        "aboutMe": "About me"
+        "aboutMe": "About me",
+        "education": "Education",
+        "languages": "Languages"
     },
     "presentation": {
         "yearsOfExperience": "Years of experience",
         "technologiesMastered": "Technologies mastered",
         "applicationsDeveloped": "Web applications developed",
-        "customerSatisfaction": "Satisfied clients",
-        "downloadCV": "Download CV"
+        "downloadCV": "Download CV",
+        "awards": "Special mentions for final projects"
     },
     "carousel": {
         "seeLogosRelevantInfo": "Logo usage information"
     },
     "experience": {
         "fv": {
-            "title": "Full-stack web developer",
+            "title": "Full Stack Software Engineer",
             "subtitle": "Valenciaport foundation",
             "time": "11/2021 - present",
             "text": [
-                "Contributing to the development and evolution of the Port Community System (ValenciaportPCS), the central technology platform that manages the logistics operations of more than 1,200 companies in the sector, using a technology stack based on .NET, Angular and MongoDB under DevOps methodologies for integration and continuous deployment (CI/CD).",
+                "Contributing to the development and evolution of the Port Community System (ValenciaportPCS), the central technology platform that manages the logistics operations of more than 1,250 companies in the sector, using a technology stack based on .NET, Angular and MongoDB under DevOps methodologies for integration and continuous deployment (CI/CD).",
                 "I optimised the data synchronisation process for transport companies on the VIGÍA platform, eliminating 100% of the manual entry of hundreds of records by integrating the Register of Transport Companies and Activities (REAT) API of the Ministry of Transport.",
                 "Developed 5 scalable web applications using MEAN stack, TypeScript and Bootstrap, designing scalable architectures including Blockchain modules or complex API integrations with key industry platforms such as the Port Community System (PCS), achieving high customer satisfaction and system stability."
             ]
@@ -75,34 +77,39 @@
     "projects": {
         "pcs": {
             "title": "ValenciaportPCS",
-            "subtitle": "Port Community System",
+            "subtitle": "Port Community System · Special Mention, final project (2025)",
             "text": [
-                "ValenciaportPCS is the digital platform of the Port Authority of Valencia that orchestrates the supply chain of the Port of Valencia, serving more than 1,200 companies in the port community to optimise their logistics processes.",
-                "This project consists of the modernisation and functional improvement of the Maritime Lists module, adapting it to current technological and operational needs. In addition, improvements are being made to integrate with key entities such as Customs, with the aim of streamlining the validation of goods and increasing the efficiency of the process."
+                "ValenciaportPCS is the Port Authority of Valencia digital platform that orchestrates the Port of Valencia supply chain. Over 1,250 companies across the port community use it to coordinate their logistics processes.",
+                "I owned the Maritime Lists module end to end, from gathering requirements with the port authorities to shipping it to production. We replaced a rigid legacy system with a microservices-oriented architecture that processes partial updates to vessel loading and discharge instructions, instead of overwriting the whole file every time.",
+                "The part that taught me most was message interchange: I built the parsing and mapping pipelines for the international UN/EDIFACT standards and for several custom XML formats, so shipping lines, customs networks and terminal systems could understand each other without manual work.",
+                "This was also my final project for the Master in Port Management, and it received a Special Mention."
             ]
         },
         "vigia": {
             "title": "VIGÍA",
-            "subtitle": "Validation, Exchange and Information Management of logistic and business activities",
+            "subtitle": "Validation, Exchange and Information Management for logistics and business activities",
             "text": [
-                "VIGIA is an innovative blockchain-based platform designed to streamline, validate, and manage documentation for logistic and business activities within the port sector. Developed using the versatile MEAN stack (MongoDB, Express.js, Angular, and Node.js) and enhanced by Hyperledger Fabric, this platform provides a secure and decentralized solution for managing complex access requirements in ports and logistics installations.",
-                "Key achievements in the project include integrating real-time data validation through external APIs (such as the national REAT database) and leveraging RPA (Robotic Process Automation) to automate document processing, significantly reducing administrative overhead.",
-                "This project not only showcases my expertise in modern web development technologies but also my ability to deliver scalable, secure, and user-focused solutions to complex logistical challenges."
+                "VIGÍA is an access control platform for port and logistics facilities, built on the MEAN stack with Hyperledger Fabric for document traceability.",
+                "I developed the automated vehicle identification and document verification modules. That meant integrating OCR to read licence plates on trucks, containers and trailers, and facial recognition to authenticate drivers at port checkpoints.",
+                "On the server side, the compliance logic talks to third-party registries such as the Ministry of Transport REAT database, validating driver, vehicle and company paperwork in real time before authorising entry. Automating that integration removed the manual entry of hundreds of weekly records entirely."
             ]
         },
         "bolsa": {
             "title": "Freight exchange",
             "text": [
-                "The freight exchange is a unique digital platform solution designed to optimize container transfers between logistics facilities. Developed using the MEAN stack (MongoDB, Express.js, Angular, Node.js) and containerized with Kubernetes for seamless deployment. The platform streamlines operations for logistics companies, allowing transporters to view and reserve available transfers in real-time, directly from any device.",
-                "Key achievements include the implementation of a responsive web design for both office-based managers and mobile users (drivers), an intuitive user interface, and a robust role-based access control system to ensure data integrity. Additionally, the application integrates automated notifications, reducing manual coordination efforts, and contributes to environmental sustainability by minimizing empty vehicle trips within port facilities. This project showcases my capability to develop user-centric, efficient solutions for the logistics sector."
-            ]
+                "A solution to optimise container transfers between logistics facilities, built with the MEAN stack and continuous integration and deployment.",
+                "Hauliers see and book available transfers in real time from any device, so I designed the interface around two very different uses: someone managing from an office, and someone opening it on a phone inside a truck. It has role-based access control and automatic notifications that cut down manual coordination.",
+                "Beyond speeding up operations, it avoids empty vehicle movements inside the port, which is a measurable environmental gain.",
+                "This was my final project for the Master in Computer Engineering. It received a Special Mention, was published in the Port of Valencia 2023 bibliographic report and was adopted by local companies."
+            ],
+            "subtitle": "Container transfer management · Special Mention, final project (2023)"
         },
         "seamless": {
             "title": "SEAMLESS",
             "subtitle": "Safe, Efficient and Autonomous: Multimodal Library of European Shortsea and inland Solutions",
             "text": [
-                "ModalNET, part of the European SEAMLESS project, is a revolutionary platform for secure and efficient management of multimodal logistics in short sea and river transport. The platform implements key functions such as vessel service management, freight itinerary planning, bookings (shipment) management, event tracking and automation of freight intake and delivery.",
-                "The platform is characterized by its secure architecture and its ability to integrate multiple modes of transport in real time, optimizing port operations and improving the traceability of goods. This project reflects my experience in developing advanced and adaptable solutions to the complexities of the European logistics chain."
+                "ModalNET, part of the European SEAMLESS project, is the central platform for managing multimodal logistics in short-sea and inland waterway transport. It covers vessel service management, cargo itinerary planning, bookings, event tracking and automated cargo admission and delivery.",
+                "I handled the design, build and deployment. The challenge was less technical than about interoperability: orchestrating real-time data exchange across more than five enterprise partners in different countries, each with their own systems."
             ]
         },
         "showMore": "Show more",
@@ -115,5 +122,44 @@
             "This passion for development drives me to stay up to date, continually exploring new areas such as User Experience (UX) and Cybersecurity. I complemented my technical profile with a Master's Degree in Port Management, which gives me a comprehensive view of the sector and allows me to connect technology with business strategy to create tools that truly add value.",
             "Outside of coding, you will find me exploring the world of sports and nutrition. If you think we can collaborate on an innovative project or simply want to connect, I would be delighted to chat."
         ]
+    },
+    "education": {
+        "masterPuertos": {
+            "title": "Master's Degree in Port Management and Intermodal Transport",
+            "subtitle": "Port Authority of Valencia & UPV",
+            "time": "10/2024 - 07/2025",
+            "text": "It gave me the business view of the sector I had been building software for. My final project, on digitising cargo loading at the Valenciaport ports, received a Special Mention."
+        },
+        "masterInformatica": {
+            "title": "Master's Degree in Computer Engineering",
+            "subtitle": "Universitat Politècnica de València",
+            "time": "2021 - 2023",
+            "text": "My final project was an application to manage container transfers between logistics facilities. It received a Special Mention, was published in the Port of Valencia 2023 report and was adopted by local companies."
+        },
+        "grado": {
+            "title": "Bachelor's Degree in Computer Engineering",
+            "subtitle": "Universitat Politècnica de València",
+            "time": "2017 - 2021",
+            "text": "Completed within the High Academic Performance Group, taught in English."
+        },
+        "erasmus": {
+            "title": "Erasmus+ Exchange Programme",
+            "subtitle": "University College Dublin, Ireland",
+            "time": "01/2021 - 06/2021",
+            "text": "A semester in Dublin. Beyond the coursework, it got me used to working in English every day."
+        },
+        "certUx": {
+            "title": "UX Design Professional Certificate",
+            "subtitle": "Google · Coursera",
+            "time": "09/2024 - 09/2025",
+            "text": "I took it to better understand the people who end up using what I build, not just to make it work."
+        },
+        "certSeguridad": {
+            "title": "Cybersecurity Professional Certificate",
+            "subtitle": "Google · Coursera",
+            "time": "09/2024 - 08/2025",
+            "text": "Security applied to development: what can break and how to prevent it from the code itself."
+        },
+        "languagesList": "Spanish (native) · Catalan (C1) · English (C1)"
     }
 }

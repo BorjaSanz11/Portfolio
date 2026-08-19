@@ -7,11 +7,32 @@ import { ButtonComponent, CircularButtonComponent, CircularButtonData } from '..
 /** Ancho a partir del cual se muestran los bocadillos. Coincide con el `md` de Bootstrap. */
 const BUBBLES_MIN_WIDTH = 768;
 
+/** Inicio en Fundacion Valenciaport. De aqui se calculan los anos de experiencia. */
+const CAREER_START = new Date(2021, 10); // noviembre de 2021
+
+function yearsOfExperience(): number {
+  const ahora = new Date();
+  const meses = (ahora.getFullYear() - CAREER_START.getFullYear()) * 12 + (ahora.getMonth() - CAREER_START.getMonth());
+  return Math.floor(meses / 12);
+}
+
+/**
+ * Cifras de cabecera. Las cuatro son verificables:
+ *
+ * - Los anos se CALCULAN. Antes era un 4 a fuego que ya estaba desfasado y se desactualizaba
+ *   solo cada mes.
+ * - 7 tecnologias son las que se dominan de verdad (Angular, TypeScript, Node.js, MongoDB,
+ *   JavaScript, HTML, CSS), no las 12 que muestra el carrusel: ese incluye herramientas que
+ *   se han usado, que no es lo mismo que dominar.
+ * - 5 aplicaciones, no 6: el propio texto de experiencia de la web decia 5 y se contradecia
+ *   con esta cifra.
+ * - Las menciones de TFM sustituyen a un "100% clientes satisfechos" que no era verificable.
+ */
 const dataFigures: { highlight?: number; unit?: string; description?: string; }[] = [
-  { highlight: 4, description: 'presentation.yearsOfExperience' },
-  { highlight: 5, description: 'presentation.technologiesMastered' },
-  { highlight: 6, description: 'presentation.applicationsDeveloped' },
-  { highlight: 100, unit: '%', description: 'presentation.customerSatisfaction' },
+  { highlight: yearsOfExperience(), description: 'presentation.yearsOfExperience' },
+  { highlight: 7, description: 'presentation.technologiesMastered' },
+  { highlight: 5, description: 'presentation.applicationsDeveloped' },
+  { highlight: 2, description: 'presentation.awards' },
 ];
 
 const socials: CircularButtonData[] = [

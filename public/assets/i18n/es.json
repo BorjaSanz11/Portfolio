@@ -10,7 +10,7 @@
         "toggleTheme": "Cambiar a modo oscuro"
     },
     "author": "Borja Sanz Gresa",
-    "role": "Desarrollador web full stack",
+    "role": "Full Stack Software Engineer",
     "rights": "Todos los derechos reservados",
     "valueProposition": "Impulso la transformación digital con soluciones innovadoras que optimizan procesos y elevan la experiencia del usuario, garantizando el éxito en cada proyecto",
     "speechBubbles": {
@@ -25,25 +25,27 @@
         "furtherKnowledge": "Otros conocimientos",
         "workingExperience": "Experiencia laboral",
         "projects": "Proyectos",
-        "aboutMe": "Sobre mí"
+        "aboutMe": "Sobre mí",
+        "education": "Formación",
+        "languages": "Idiomas"
     },
     "presentation": {
         "yearsOfExperience": "Años de experiencia",
         "technologiesMastered": "Tecnologías dominadas",
         "applicationsDeveloped": "Aplicaciones web desarrolladas",
-        "customerSatisfaction": "Clientes satisfechos",
-        "downloadCV": "Descargar CV"
+        "downloadCV": "Descargar CV",
+        "awards": "Menciones especiales de TFM"
     },
     "carousel": {
         "seeLogosRelevantInfo": "Información de uso de los logos"
     },
     "experience": {
         "fv": {
-            "title": "Desarrollador web full stack",
+            "title": "Full Stack Software Engineer",
             "subtitle": "Fundación Valenciaport",
             "time": "11/2021 - presente",
             "text": [
-                "Contribuyo al desarrollo y evolución del Port Community System (ValenciaportPCS), la plataforma tecnológica central que gestiona la operativa logística de más de 1.200 empresas del sector, utilizando un stack tecnológico basado en .NET, Angular y MongoDB bajo metodologías DevOps para la integración y el despliegue continuo (CI/CD).",
+                "Contribuyo al desarrollo y evolución del Port Community System (ValenciaportPCS), la plataforma tecnológica central que gestiona la operativa logística de más de 1.250 empresas del sector, utilizando un stack tecnológico basado en .NET, Angular y MongoDB bajo metodologías DevOps para la integración y el despliegue continuo (CI/CD).",
                 "Optimicé el proceso de sincronización de datos para empresas de transporte en la plataforma VIGÍA, eliminando el 100% de la entrada manual de cientos de registros, mediante la integración de la API del Registro de Empresas y Actividades de Transporte (REAT) del Ministerio de Transportes.",
                 "Desarrollé 5 aplicaciones web escalables con el stack MEAN, utilizando TypeScript y Bootstrap, diseñando arquitecturas escalables que incluían desde módulos de Blockchain hasta integraciones complejas mediante APIs con plataformas clave del sector como el Port Community System (PCS), logrando alta satisfacción de clientes."
             ]
@@ -75,34 +77,39 @@
     "projects": {
         "pcs": {
             "title": "ValenciaportPCS",
-            "subtitle": "Port Community System",
+            "subtitle": "Port Community System · Mención Especial de TFM (2025)",
             "text": [
-                "ValenciaportPCS es la plataforma digital de la Autoridad Portuaria de Valencia que orquesta la cadena de suministro del Puerto de Valencia, dando servicio a más de 1200 empresas de la comunidad portuaria para optimizar sus procesos logísticos.",
-                "El presente proyecto consiste en la modernización y mejora funcional del módulo de Listas Marítimas, adaptándolo a las necesidades tecnológicas y operativas actuales. Adicionalmente, se incorporarán mejoras de integración con entidades clave como la Aduana, con el objetivo de agilizar las validaciones sobre la mercancía y aumentar la eficiencia del proceso."
+                "ValenciaportPCS es la plataforma digital de la Autoridad Portuaria de Valencia que orquesta la cadena de suministro del Puerto de Valencia. La usan más de 1.250 empresas de la comunidad portuaria para coordinar sus procesos logísticos.",
+                "Me encargué del módulo de Listas Marítimas de punta a punta: desde recoger los requisitos con las autoridades portuarias hasta ponerlo en producción. Sustituimos un sistema rígido por una arquitectura orientada a microservicios que procesa actualizaciones parciales de las instrucciones de carga y descarga, en vez de reemplazar el fichero entero cada vez.",
+                "La parte que más me enseñó fue el intercambio de mensajes: construí las tuberías de parseo y mapeo para los estándares internacionales UN/EDIFACT y para varios formatos XML propios, de modo que navieras, aduanas y terminales pudieran entenderse sin intervención manual.",
+                "Este trabajo fue también mi Trabajo Final del Máster en Gestión Portuaria y recibió Mención Especial."
             ]
         },
         "vigia": {
             "title": "VIGÍA",
             "subtitle": "Validación, Intercambio y Gestión de Información de Actividades logísticas y empresariales",
             "text": [
-                "VIGIA es una innovadora plataforma basada en blockchain diseñada para agilizar, validar y gestionar la documentación de las actividades logísticas y empresariales dentro del sector portuario. Desarrollada utilizando la versátil pila MEAN (MongoDB, Express.js, Angular y Node.js) y mejorada por Hyperledger Fabric, esta plataforma proporciona una solución segura y descentralizada para gestionar los complejos requisitos de acceso en puertos e instalaciones logísticas.",
-                "Los logros clave del proyecto incluyen la integración de la validación de datos en tiempo real a través de API externas (como la base de datos nacional REAT) y el aprovechamiento de RPA (Robotic Process Automation) para automatizar el procesamiento de documentos, lo que reduce significativamente los gastos administrativos.",
-                "Este proyecto no solo demuestra mi experiencia en tecnologías de desarrollo web modernas, sino también su capacidad para ofrecer soluciones escalables, seguras y centradas en el usuario para desafíos logísticos complejos."
+                "VIGÍA es una plataforma de control de accesos para instalaciones portuarias y logísticas, construida sobre el stack MEAN y con Hyperledger Fabric para la trazabilidad de la documentación.",
+                "Desarrollé los módulos de identificación automática de vehículos y de verificación documental. Eso incluyó integrar OCR para leer matrículas de camiones, contenedores y remolques, y reconocimiento facial para autenticar a los conductores en los puntos de control.",
+                "Del lado del servidor, la lógica de cumplimiento se conecta con registros de terceros, como el REAT del Ministerio de Transportes, para validar en tiempo real los papeles de conductores, vehículos y empresas antes de autorizar una entrada. Automatizar esa integración eliminó por completo la introducción manual de cientos de registros semanales."
             ]
         },
         "bolsa": {
             "title": "Bolsa de cargas",
             "text": [
-                "La bolsa de cargas es una solución digital única diseñada para optimizar los traslados de contenedores entre instalaciones logísticas. Desarrollada utilizando el stack MEAN (MongoDB, Express.js, Angular, Node.js). Cuenta con una continua integración y despliegue facilitando atender la demanda cambiante del sector. La plataforma agiliza las operaciones de las empresas de logística, permitiendo a los transportistas ver y reservar los traslados disponibles en tiempo real, directamente desde cualquier dispositivo.",
-                "Los principales logros incluyen la implementación de un diseño web responsivo tanto para los administradores que gestionan dentro de una oficina como para los usuarios móviles (conductores), una interfaz de usuario intuitiva y un sólido sistema de control de acceso basado en roles para garantizar la integridad de los datos. Además, la aplicación integra notificaciones automáticas, lo que reduce los esfuerzos de coordinación manual, y contribuye a la sostenibilidad medioambiental al minimizar los desplazamientos de vehículos sin carga dentro de las instalaciones portuarias. Este proyecto pone de manifiesto mi capacidad para desarrollar soluciones centradas en el usuario y eficientes para el sector logístico."
-            ]
+                "Una solución para optimizar los traslados de contenedores entre instalaciones logísticas, hecha con el stack MEAN y con integración y despliegue continuos.",
+                "Los transportistas ven y reservan los traslados disponibles en tiempo real desde cualquier dispositivo, así que diseñé la interfaz pensando en dos usos muy distintos: quien gestiona desde una oficina y quien la abre en el móvil dentro de un camión. Lleva control de acceso por roles y notificaciones automáticas que reducen la coordinación manual.",
+                "Además de agilizar la operativa, evita desplazamientos de vehículos vacíos dentro del recinto portuario, que es una mejora ambiental medible.",
+                "Fue mi Trabajo Final del Máster en Ingeniería Informática. Recibió Mención Especial, se publicó en la memoria bibliográfica del Puerto de Valencia de 2023 y lo adoptaron empresas de la zona."
+            ],
+            "subtitle": "Gestión de traslados de contenedores · Mención Especial de TFM (2023)"
         },
         "seamless": {
             "title": "SEAMLESS",
             "subtitle": "Seguro, eficiente y autónomo: biblioteca multimodal de soluciones europeas para el transporte marítimo de corta distancia e interior",
             "text": [
-                "ModalNET, parte del proyecto europeo SEAMLESS, es una plataforma revolucionaria para gestionar de forma segura y eficiente la logística multimodal en el transporte marítimo y fluvial de corta distancia. La plataforma implementa funciones clave como  la gestión de servicios de buque, la planificación de itinerarios de mercancías, la gestión de bookings (envíos), el seguimiento de eventos y la automatización de la admisión y entrega de mercancías.",
-                "La plataforma se caracteriza por su arquitectura segura y su capacidad para integrar en tiempo real múltiples modos de transporte, optimizando operaciones portuarias y mejorando la trazabilidad de las mercancías. Este proyecto refleja mi experiencia en el desarrollo de soluciones avanzadas y adaptables a las complejidades de la cadena logística europea."
+                "ModalNET, dentro del proyecto europeo SEAMLESS, es la plataforma central para gestionar logística multimodal en transporte marítimo y fluvial de corta distancia. Cubre la gestión de servicios de buque, la planificación de itinerarios, las reservas, el seguimiento de eventos y la automatización de admisión y entrega de mercancías.",
+                "Me ocupé del diseño, la construcción y el despliegue. El reto no era tanto técnico como de interoperabilidad: orquestar el intercambio de datos en tiempo real entre más de cinco socios empresariales de distintos países, cada uno con sus propios sistemas."
             ]
         },
         "showMore": "Mostrar más",
@@ -115,5 +122,44 @@
             "Esta pasión por el desarrollo me impulsa a mantenerme actualizado, explorando continuamente nuevas áreas como la Experiencia de Usuario (UX) y la Ciberseguridad. He complementado mi perfil técnico con un Máster en Gestión Portuaria, lo que me permite tener una visión completa del sector y conectar la tecnología con la estrategia de negocio para crear herramientas que realmente aporten valor.",
             "Fuera del código, me encontrarás explorando el mundo del deporte y la nutrición. Si crees que podemos colaborar en un proyecto innovador o simplemente quieres conectar, estaré encantado de conversar."
         ]
+    },
+    "education": {
+        "masterPuertos": {
+            "title": "Máster en Gestión Portuaria y Transporte Intermodal",
+            "subtitle": "Autoridad Portuaria de Valencia y UPV",
+            "time": "10/2024 - 07/2025",
+            "text": "Me dio la visión de negocio del sector para el que llevo años programando. Mi trabajo final, sobre digitalizar la carga de mercancía en los puertos de Valenciaport, recibió Mención Especial."
+        },
+        "masterInformatica": {
+            "title": "Máster en Ingeniería Informática",
+            "subtitle": "Universitat Politècnica de València",
+            "time": "2021 - 2023",
+            "text": "Mi trabajo final fue una aplicación para gestionar traslados de contenedores entre instalaciones logísticas. Recibió Mención Especial, se publicó en la memoria del Puerto de Valencia de 2023 y lo adoptaron empresas de la zona."
+        },
+        "grado": {
+            "title": "Grado en Ingeniería Informática",
+            "subtitle": "Universitat Politècnica de València",
+            "time": "2017 - 2021",
+            "text": "Cursado en el Grupo de Alto Rendimiento Académico, con la docencia en inglés."
+        },
+        "erasmus": {
+            "title": "Programa Erasmus+",
+            "subtitle": "University College Dublin, Irlanda",
+            "time": "01/2021 - 06/2021",
+            "text": "Un semestre en Dublín. Más allá de las asignaturas, me acostumbró a trabajar en inglés a diario."
+        },
+        "certUx": {
+            "title": "Certificado Profesional en Diseño UX",
+            "subtitle": "Google · Coursera",
+            "time": "09/2024 - 09/2025",
+            "text": "Lo hice para entender mejor a quien acaba usando lo que construyo, no solo para que funcione."
+        },
+        "certSeguridad": {
+            "title": "Certificado Profesional en Ciberseguridad",
+            "subtitle": "Google · Coursera",
+            "time": "09/2024 - 08/2025",
+            "text": "Seguridad aplicada al desarrollo: qué se puede romper y cómo evitarlo desde el propio código."
+        },
+        "languagesList": "Español (nativo) · Catalán (C1) · Inglés (C1)"
     }
 }
