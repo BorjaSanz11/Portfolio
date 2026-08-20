@@ -11,7 +11,9 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "lint": "ng lint",
-    "prebuild": "node scripts/build-id.mjs"
+    "prebuild": "node scripts/build-id.mjs",
+    "cv:pdf": "node scripts/cv-to-pdf.mjs docs/cv/cv-generico-es.md public/assets/files/CV_Portfolio_ES.pdf && node scripts/cv-to-pdf.mjs docs/cv/cv-generico-en.md public/assets/files/CV_Portfolio_EN.pdf && node scripts/check-cv.mjs --update",
+    "cv:check": "node scripts/check-cv.mjs"
   },
   "private": true,
   "dependencies": {

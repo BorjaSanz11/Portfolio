@@ -43,3 +43,9 @@ jobs:
         # campos solo alimentan el calculo de anos y el orden: la web se veia bien y el dato
         # estaba mal.
         run: node scripts/check-dates.mjs
+
+      - name: CV descargable
+        # Los PDF anteriores se hacian a mano y se quedaron 3 meses y medio por detras de la web,
+        # con el rol antiguo y sin la mitad del contenido. Un PDF no se revisa en un diff, asi que
+        # si no lo comprueba nadie, no lo comprueba nadie.
+        run: node scripts/check-cv.mjs

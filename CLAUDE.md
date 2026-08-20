@@ -101,8 +101,8 @@ ahí; respétalo.
 2. **No copies contenido de `cv-optimizer` a la web** salvo que se pida explícitamente. El volcado
    de contenido nuevo es una iteración aparte (ver `CONTENIDO-GAP.md`).
 3. **`public/assets/files/CV_Portfolio_{EN,ES}.pdf`** — los nombres están acoplados a
-   `downloadCV()` en `presentation.component.ts` y `footer.component.ts`, que los construye a
-   partir de `localStorage['lang']`. Renombrar un PDF rompe la descarga.
+   `CvService`, que los construye a partir de `localStorage['lang']`. Renombrar un PDF rompe la
+   descarga. **No se editan a mano: se generan con `/cv`** (ver más abajo).
 4. **Los textos de atribución de logos** en `app.component.ts` (`expertiseCarouselItems`,
    `furtherKnowledgeCarouselItems`) son cumplimiento de licencias de marca, no relleno. No los
    resumas ni los borres.
@@ -146,6 +146,44 @@ genérica de `/assets/*` un cambio de texto tardaba **hasta un día** en verse y
 fallido. Pasó de verdad al desplegar la sección de Formación. Por eso su regla va **después** de la
 de `/assets/(.*)`, para ganarle. Detalle y método de verificación en
 `.claude/skills/contenido-i18n/SKILL.md`.
+
+## El CV descargable se genera, no se mantiene
+
+Los dos PDF de `public/assets/files/` salen de `../cv-optimizer/knowledge/cv-base.md`, que es la
+fuente de verdad profesional. El comando es **`/cv`** (`.claude/commands/cv.md`).
+
+```bash
+npm run cv:pdf     # regenera los dos PDF desde docs/cv/*.md y sella el hash del catalogo
+npm run cv:check   # verifica (tambien corre en CI)
+```
+
+Cadena completa: `cv-base.md` -> `docs/cv/cv-generico-{es,en}.md` -> `CV_Portfolio_{ES,EN}.pdf`.
+El Markdown intermedio se versiona a propósito: un PDF no se revisa en un `git diff`, y un CV que
+se regenera sin poder ver qué cambió es justo el problema que esto viene a resolver.
+
+**`cv-optimizer` es de solo lectura, también aquí.** El comando lee su conocimiento y no escribe
+nada ahí.
+
+**No se usa su `/optimizar`**: ese pipeline está construido alrededor de una oferta (input
+obligatorio, cribado de viabilidad, investigación de la empresa, QA contra las keywords de la
+oferta, reporte de alineación puntuado) y deriva el idioma de la oferta, produciendo **un** CV
+cuando la web necesita dos. Inventar una "oferta genérica" para poder usarlo es la peor opción:
+aplicaría con toda diligencia unas keywords inventadas y el sesgo no se notaría.
+
+Tres decisiones que están tomadas y no se reabren sin motivo:
+
+- **Formato ATS plano**, el mismo que un CV de candidatura: una columna, sin imágenes, texto
+  extraíble, máximo 2 páginas. El reclutador que lo descarga suele volcarlo a su propio ATS.
+- **Sin teléfono.** Este PDF lo descarga cualquiera y es indexable; el que se manda a una empresa
+  concreta sí lo lleva. Sí van email, web, LinkedIn y GitHub.
+- **La titulación técnica va primero** en Formación, no la más reciente. Es la §4.5 de la skill
+  `cv-optimization`, y contradice a propósito el orden cronológico que usa la web: son dos
+  documentos con trabajos distintos.
+
+`scripts/check-cv.mjs` comprueba lo mecánico: páginas, ausencia de imágenes, fuentes embebidas, que
+no se cuele el teléfono, que el PDF no sea más antiguo que su Markdown, que el titular del CV
+coincida con `role` de los JSON de i18n, y que `cv-base.md` no haya cambiado desde la última
+generación (esto último se salta si `cv-optimizer` no está accesible, como en CI).
 
 ## Infraestructura de agentes de este repo
 
