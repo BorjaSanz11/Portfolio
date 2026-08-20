@@ -94,3 +94,43 @@ y comprobar en `http://localhost:4200` a 375 px, 768 px, 1024 px y 1440 px. Los 
 repo usa a mano son 600 px (timeline), 767 px (`value-proposition`) y 768 px (bocadillos, en
 TypeScript vía `window.innerWidth`), y no coinciden con los de Bootstrap (576/768/992/1200). Esa
 descoordinación es fuente de bugs en la franja 600–768 px.
+
+## Posicionar con una rejilla, no midiendo el DOM
+
+Los tres bocadillos de la cabecera se colocaban desde TypeScript: se media la foto en cada
+`resize` y cada bocadillo se situaba restando **su propio ancho** dividido por 2, 2.25 o 2.5.
+
+Nunca funciono, y el motivo es estructural: ese ancho depende de `max-width: 25vw` (el viewport)
+**y del largo del texto traducido**. O sea que la posicion se movia al cambiar de tamano de
+pantalla Y al cambiar de idioma, mientras que los tres divisores eran constantes fijas ajustadas
+a ojo en una combinacion concreta. Fuera de ella, mal.
+
+La sustitucion es una rejilla superpuesta cuya columna central mide **lo mismo que la foto**,
+compartiendo un token:
+
+```scss
+.hero-figure   { --foto-ancho: max(260px, 35%); position: relative; display: flex; }
+.hero-figure__photo { width: var(--foto-ancho); }
+.hero-bubbles  {
+    position: absolute; inset: 0; display: grid;
+    grid-template-columns: 1fr var(--foto-ancho) 1fr;   /* hueco | foto | hueco */
+    grid-template-rows: repeat(12, 1fr);
+}
+.hero-bubble--uno { grid-column: 1; grid-row: 3 / span 2; justify-self: end; }
+```
+
+Lo que se gana no es solo quitar codigo: colocar en la columna 1 o 3 hace **imposible** por
+construccion que un bocadillo tape la foto, que era el otro problema. Medido a 768, 1280 y 1920
+px: el hueco con la foto es de 14 px en los tres, y las posiciones son identicas en espanol y en
+ingles.
+
+Dos detalles que se pagan al pasar de JS a CSS:
+
+- **`justify-content` del padre no alinea a un hijo `position: absolute`.** El `h1` del nombre
+  quedo descentrado hasta ponerle `left: 0; right: 0; text-align: center`.
+- **`pointer-events: none` en la rejilla** y `auto` en los bocadillos: si no, la capa que cubre
+  toda la figura se come los clics de lo que hay debajo.
+
+Y una trampa al verificar: para comprobar si algo esta centrado, compara contra
+`document.documentElement.clientWidth`, **no contra `innerWidth`**. El segundo incluye la barra de
+scroll (15 px aqui) y da una desviacion de 8 px que no existe.

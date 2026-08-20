@@ -1,19 +1,129 @@
+/* --- Figura de cabecera y bocadillos -------------------------------------------------------
+   La foto y la rejilla de bocadillos comparten el MISMO ancho a traves de --foto-ancho. Es lo
+   que garantiza que la columna central de la rejilla coincida con la foto y, por tanto, que los
+   bocadillos caigan siempre en los huecos laterales.
+
+   Esto sustituye a `updateSpeechBubblePositions()`, que media la imagen en cada resize y
+   colocaba cada bocadillo restando su propio ancho dividido por 2, 2.25 o 2.5. Ese ancho depende
+   de `max-width: 25vw` y del largo del texto traducido, asi que la posicion cambiaba con el
+   viewport Y con el idioma: solo era correcta en la combinacion en la que se ajustaron esas tres
+   constantes a ojo. Una rejilla no necesita medir nada. */
+.hero-figure {
+    --foto-ancho: max(260px, 35%);
+
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+.hero-figure__photo {
+    width: var(--foto-ancho);
+    max-width: 100%;
+    height: auto;
+}
+
+/* `left: 0; right: 0` no es decoracion: al ser `position: absolute` dentro de un contenedor
+   flex, `justify-content` del padre ya NO lo alinea, asi que sin estirarlo de lado a lado el
+   nombre queda descentrado. */
+.hero-figure__name {
+    left: 0;
+    right: 0;
+    bottom: -5vh;
+    font-size: 6vw;
+    text-align: center;
+}
+
+.hero-bubbles {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    /* Hueco izquierdo | la foto | hueco derecho. La columna central mide exactamente lo que la
+       foto, asi que un bocadillo colocado en la 1 o en la 3 no puede solaparla. */
+    grid-template-columns: 1fr var(--foto-ancho) 1fr;
+    grid-template-rows: repeat(12, 1fr);
+    /* La rejilla cubre la figura entera; solo los bocadillos capturan el raton. */
+    pointer-events: none;
+}
+
+.hero-bubble {
+    position: relative;
+    /* El tope en rem evita que en pantallas muy anchas 25vw los convierta en parrafos enormes. */
+    max-width: min(25vw, 20rem);
+    margin: 0;
+    padding: 0.55rem 0.8rem;
+    font-size: 0.85rem;
+    line-height: 1.35;
+    /* Fondo solido, no el acento translucido de antes: estos textos se leen SOBRE una foto y ahi
+       la legibilidad manda sobre el color de marca. */
+    background-color: var(--brand-surface);
+    border: 1px solid var(--brand-border);
+    border-radius: 0.5rem;
+    color: var(--bs-secondary-color);
+    box-shadow: 0 2px 12px var(--brand-shadow);
+    pointer-events: auto;
+}
+
+/* El pico. Un cuadrado girado 45 grados que hereda fondo y borde, asi que sigue al tema sin
+   duplicar colores. Apunta hacia la foto. */
+.hero-bubble::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 0.55rem;
+    height: 0.55rem;
+    background-color: inherit;
+    border: inherit;
+    transform: translateY(-50%) rotate(45deg);
+}
+
+.hero-bubble--uno,
+.hero-bubble--tres {
+    grid-column: 1;
+    justify-self: end;
+    align-self: center;
+    margin-right: 0.9rem;
+}
+
+.hero-bubble--uno::after,
+.hero-bubble--tres::after {
+    right: -0.31rem;
+    border-left: 0;
+    border-bottom: 0;
+}
+
+.hero-bubble--dos {
+    grid-column: 3;
+    justify-self: start;
+    align-self: center;
+    margin-left: 0.9rem;
+}
+
+.hero-bubble--dos::after {
+    left: -0.31rem;
+    border-right: 0;
+    border-top: 0;
+}
+
+/* Escalonados en vertical, sin coincidir entre si. */
+.hero-bubble--uno  { grid-row: 3 / span 2; }
+.hero-bubble--dos  { grid-row: 6 / span 2; }
+.hero-bubble--tres { grid-row: 9 / span 2; }
+
+/* Por debajo de `md` no hay hueco lateral que ocupar, asi que no se pintan. Antes esto era un
+   `@if (screenWidth() >= 768)` alimentado por un listener de resize; una media query hace lo
+   mismo sin JavaScript y sin poder desincronizarse. */
+@media (max-width: 767.98px) {
+    .hero-bubbles {
+        display: none;
+    }
+}
+
 .drop-shadow {
     filter: drop-shadow(1px 1px 20px var(--brand-shadow));
 }
 
 .image-fade-bottom {
     mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 70%, rgba(0, 0, 0, 0));
-}
-
-.bubble-border {
-    border: 1px solid var(--brand-border);
-}
-
-/* Antes usaban .text-secondary de Bootstrap, que sobre $moccasin da 3.80:1 y falla AA.
-   Toma el token global corregido en styles.scss. */
-.bubble-text {
-    color: var(--bs-secondary-color);
 }
 
 /* El texto se estrechaba un 37% al ensanchar la ventana de 767 a 768px, porque 50vw
