@@ -5,7 +5,7 @@ Másteres sin recortar de los que salen los assets de `public/assets/images/`. V
 
 | Fichero | Deriva en |
 |---|---|
-| `profile-original.png` (1792×2380) | `profile.webp` y `og-card.png` |
+| `profile-original.png` (1792×2380) | `profile-v2.webp` y `og-card-v2.png` |
 
 ## Regenerar la foto de perfil
 
@@ -20,7 +20,7 @@ x0, y0, x1, y1 = src.split()[-1].getbbox()          # caja del contenido no tran
 rec = src.crop((max(0, x0 - 25), max(0, y0 - 55), min(w, x1 + 25), y1))   # algo de aire sobre el pelo
 ancho = 900                                          # cubre 1920 a 1x y 1280 a 2x
 rec.resize((ancho, round(rec.height * ancho / rec.width)), Image.LANCZOS) \
-   .save('public/assets/images/profile.webp', 'WEBP', quality=82, method=6)
+   .save('public/assets/images/profile-v2.webp', 'WEBP', quality=82, method=6)
 ```
 
 Después hay que **actualizar `width` y `height`** en `presentation.component.html` con las
@@ -28,5 +28,22 @@ dimensiones reales. Esos atributos reservan la caja para evitar el CLS: si mient
 proporción, el hueco reservado no coincide con lo que la imagen acaba ocupando. Se quedaron en
 `980x980`, la proporción de la foto anterior, al cambiar de foto.
 
-Y regenerar `og-card.png`, que si no sigue enseñando la foto vieja en LinkedIn y WhatsApp: fondo
-`#faf5e9`, franja inferior `#ffe4b5` de 12 px, sujeto al 55% del ancho, lienzo 1200×630.
+Y regenerar `og-card-v2.png`, que si no sigue enseñando la foto vieja en LinkedIn y WhatsApp:
+fondo `#faf5e9`, franja inferior `#ffe4b5` de 12 px, sujeto al 55% del ancho, lienzo 1200×630.
+
+## Al cambiar de foto, SUBE EL SUFIJO DEL NOMBRE
+
+`profile-v2.webp` → `profile-v3.webp`, y lo mismo con `og-card-v2.png`. No es manía: las imágenes
+se sirven con `max-age=86400, stale-while-revalidate=604800`, así que reemplazar el contenido
+manteniendo el nombre deja a quien ya visitó la web viendo **la foto anterior hasta una semana**.
+Cambiar el nombre cambia la URL y no hay copia vieja que reutilizar.
+
+Pasó justo así al subir esta foto: el fichero nuevo estaba desplegado y el CDN seguía devolviendo
+el antiguo con `Age: 2021`.
+
+No se resuelve con un sello de build en la query (como sí se hace con los JSON de i18n) porque eso
+obligaría a redescargar la foto en **cada** despliegue, y es el recurso del LCP. Renombrar solo
+cuesta cuando de verdad cambia la imagen, que es una vez cada mucho.
+
+Los enlaces ya compartidos en LinkedIn seguirán mostrando la tarjeta antigua hasta que su
+rastreador la refresque: se fuerza desde su Post Inspector.
