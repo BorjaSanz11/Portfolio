@@ -1,23 +1,46 @@
 <!-- Main content -->
 <div class="pt-4 w-100 position-relative">
-    <!-- Background: decorativo. Antes usaba las clases inset-0 y border-box, que no existen
+  <!-- Background: decorativo. Antes usaba las clases inset-0 y border-box, que no existen
          ni en el repo ni en Bootstrap, asi que el contenedor colapsaba a 0x0 y su
          overflow:hidden recortaba las tres formas: nunca llegaron a verse. -->
-    <div class="position-absolute top-0 start-0 w-100 h-100 overflow-hidden" aria-hidden="true">
-        <div class="position-absolute top-0 start-0 w-100 h-100 d-flex justify-content-center align-items-start">
-            <div class="position-relative bg-shape-one bg-khaki opacity-50 bg-blur"></div>
-            <div class="position-relative bg-shape-two bg-surface opacity-50 bg-blur"></div>
-            <div class="position-relative bg-shape-two bg-moccasin opacity-50 bg-blur"></div>
-        </div>
+  <div
+    class="position-absolute top-0 start-0 w-100 h-100 overflow-hidden"
+    aria-hidden="true"
+  >
+    <div
+      class="position-absolute top-0 start-0 w-100 h-100 d-flex justify-content-center align-items-start"
+    >
+      <div
+        class="position-relative bg-shape-one bg-khaki opacity-50 bg-blur"
+      ></div>
+      <div
+        class="position-relative bg-shape-two bg-surface opacity-50 bg-blur"
+      ></div>
+      <div
+        class="position-relative bg-shape-two bg-moccasin opacity-50 bg-blur"
+      ></div>
     </div>
-    <!-- Author introduction -->
-    <div class="container-fluid position-relative">
-        <div class="hero-figure">
-            <img class="hero-figure__photo z-2 drop-shadow image-fade-bottom"
-                src="assets/images/profile.webp" width="980" height="980" fetchpriority="high"
-                alt="Borja Sanz Gresa">
+  </div>
+  <!-- Author introduction -->
+  <div class="container-fluid position-relative">
+    <div class="hero-figure">
+      <!-- 900x1069 son las dimensiones REALES del fichero. width/height reservan la caja
+           para evitar el CLS, asi que si mienten sobre la proporcion el hueco reservado no
+           coincide con lo que la imagen acaba ocupando. Habian quedado en 980x980, que era la
+           relacion de la foto anterior.
+           La imagen va recortada en ORIGEN: el PNG traia 761 px transparentes por arriba, un
+           32% del alto, que en pantalla eran unos 184 px de vacio entre la cabeza y el navbar.
+           Eso se arregla en el fichero, no compensandolo con margenes. -->
+      <img
+        class="hero-figure__photo z-2 drop-shadow image-fade-bottom"
+        src="assets/images/profile.webp"
+        width="900"
+        height="1069"
+        fetchpriority="high"
+        alt="Borja Sanz Gresa"
+      />
 
-            <!-- Bocadillos. La posicion la decide una rejilla CSS superpuesta a la figura, no
+      <!-- Bocadillos. La posicion la decide una rejilla CSS superpuesta a la figura, no
                  JavaScript. Antes se calculaba midiendo la imagen y restando el ancho del propio
                  bocadillo dividido por 2, 2.25 y 2.5 (tres constantes ajustadas a ojo). Ese ancho
                  depende de `max-width: 25vw` y del largo del texto, o sea del IDIOMA, asi que la
@@ -25,52 +48,78 @@
                  la combinacion en la que se afino.
                  Ahora caen en las columnas laterales, que por construccion estan FUERA de la
                  foto: ademas de no descolocarse, ya no la tapan. -->
-            <div class="hero-bubbles">
-                <p class="hero-bubble hero-bubble--uno">{{ 'speechBubbles.1' | translate }}</p>
-                <p class="hero-bubble hero-bubble--dos">{{ 'speechBubbles.2' | translate }}</p>
-                <p class="hero-bubble hero-bubble--tres">{{ 'speechBubbles.3' | translate }}</p>
-            </div>
+      <div class="hero-bubbles">
+        <p class="hero-bubble hero-bubble--uno">
+          {{ "speechBubbles.1" | translate }}
+        </p>
+        <p class="hero-bubble hero-bubble--dos">
+          {{ "speechBubbles.2" | translate }}
+        </p>
+        <p class="hero-bubble hero-bubble--tres">
+          {{ "speechBubbles.3" | translate }}
+        </p>
+      </div>
 
-            <!-- Unico h1 de la pagina. Antes era un div, asi que el arbol de encabezados
+      <!-- Unico h1 de la pagina. Antes era un div, asi que el arbol de encabezados
                  empezaba en h4 y solo existia dentro de las tarjetas de proyectos. -->
-            <h1 class="hero-figure__name z-3 position-absolute text-brand fw-bold mb-0">
-                {{ 'author' | translate }}
-            </h1>
-        </div>
-        <div class="w-100 d-flex justify-content-center text-center" style="margin-top: 4vh">
-            <p class="value-proposition">{{ 'valueProposition' | translate }}</p>
-        </div>
-        <div class="w-100 pt-2 d-flex justify-content-center">
-            <app-button label="presentation.downloadCV" icon="fa-regular fa-circle-down"
-                gradientColors="var(--brand-accent), var(--brand-bg), var(--brand-accent-soft)" buttonClass="border border-moccasin rounded-pill"
-                (clicked)="downloadCV()">
-            </app-button>            
-        </div>
-        <div class="w-100 py-2 d-flex justify-content-center">
-            <div class="w-75 d-flex flex-column">
-                <div class="h4 text-center pt-4 pb-1">{{ 'role' | translate }}</div>
-                <div class="d-flex flex-row flex-wrap justify-content-center">
-                    @for (figure of figures; track figure.id) {
-                        <ng-container *ngTemplateOutlet="dataFigure; context: { figure: figure }"></ng-container>
-                    }
-                </div>
-            </div>
-        </div>
-        <div class="w-100 py-2 d-flex justify-content-center">
-            @for (social of socials; track social.id) {
-                <app-circular-button [link]="social.url" [classList]="social.styleClass"
-                    [icon]="social.icon" [tooltip]="social.label"></app-circular-button>
-            }
-        </div>
+      <h1
+        class="hero-figure__name z-3 position-absolute text-brand fw-bold mb-0"
+      >
+        {{ "author" | translate }}
+      </h1>
     </div>
+    <div
+      class="w-100 d-flex justify-content-center text-center"
+      style="margin-top: 4vh"
+    >
+      <p class="value-proposition">{{ "valueProposition" | translate }}</p>
+    </div>
+    <div class="w-100 pt-2 d-flex justify-content-center">
+      <app-button
+        label="presentation.downloadCV"
+        icon="fa-regular fa-circle-down"
+        gradientColors="var(--brand-accent), var(--brand-bg), var(--brand-accent-soft)"
+        buttonClass="border border-moccasin rounded-pill"
+        (clicked)="downloadCV()"
+      >
+      </app-button>
+    </div>
+    <div class="w-100 py-2 d-flex justify-content-center">
+      <div class="w-75 d-flex flex-column">
+        <div class="h4 text-center pt-4 pb-1">{{ "role" | translate }}</div>
+        <div class="d-flex flex-row flex-wrap justify-content-center">
+          @for (figure of figures; track figure.id) {
+            <ng-container
+              *ngTemplateOutlet="dataFigure; context: { figure: figure }"
+            ></ng-container>
+          }
+        </div>
+      </div>
+    </div>
+    <div class="w-100 py-2 d-flex justify-content-center">
+      @for (social of socials; track social.id) {
+        <app-circular-button
+          [link]="social.url"
+          [classList]="social.styleClass"
+          [icon]="social.icon"
+          [tooltip]="social.label"
+        ></app-circular-button>
+      }
+    </div>
+  </div>
 </div>
 <!-- Templates deinition -->
 <!-- Data figure template -->
 <ng-template #dataFigure let-figure="figure">
-    <div class="d-flex flex-row align-items-center text-wrap" style="max-width: 150px;">
-        <div class="h1 pe-2 d-flex flex-row flex-nowrap justify-content-center align-items-center">
-            <div [appCountUp]="figure.value"></div>
-        </div>
-        <p class="h6 text-secondary">{{ figure.labelKey | translate }}</p>
+  <div
+    class="d-flex flex-row align-items-center text-wrap"
+    style="max-width: 150px"
+  >
+    <div
+      class="h1 pe-2 d-flex flex-row flex-nowrap justify-content-center align-items-center"
+    >
+      <div [appCountUp]="figure.value"></div>
     </div>
+    <p class="h6 text-secondary">{{ figure.labelKey | translate }}</p>
+  </div>
 </ng-template>
