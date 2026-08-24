@@ -1,6 +1,23 @@
 {
   "name": "portfolio",
   "version": "0.0.0",
+  "description": "Web personal de Borja Sanz Gresa. Angular 22, TypeScript y Bootstrap 5, bilingue y con tema claro/oscuro.",
+  "author": "Borja Sanz Gresa (https://www.borjasanzgresa.com/)",
+  "license": "MIT",
+  "homepage": "https://www.borjasanzgresa.com/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BorjaSanz11/Portfolio.git"
+  },
+  "keywords": [
+    "angular",
+    "typescript",
+    "portfolio",
+    "bootstrap",
+    "i18n",
+    "accessibility"
+  ],
+  "private": true,
   "engines": {
     "node": "24.x"
   },
@@ -15,7 +32,6 @@
     "cv:pdf": "node scripts/cv-to-pdf.mjs docs/cv/cv-generico-es.md public/assets/files/CV_Portfolio_ES.pdf && node scripts/cv-to-pdf.mjs docs/cv/cv-generico-en.md public/assets/files/CV_Portfolio_EN.pdf && node scripts/check-cv.mjs --update",
     "cv:check": "node scripts/check-cv.mjs"
   },
-  "private": true,
   "dependencies": {
     "@angular/common": "^22.1.2",
     "@angular/compiler": "^22.1.2",

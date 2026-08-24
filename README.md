@@ -132,11 +132,30 @@ decisiones se pueden leer.
 
 ---
 
-## Licencia
+## Licencia y reutilización
 
 El **código** está bajo licencia MIT (ver [LICENSE](LICENSE)).
 
-El **contenido no**: los textos, las fotografías, el CV y la marca son míos y quedan fuera de esa
-licencia. Los logotipos de tecnologías pertenecen a sus titulares y se usan bajo sus respectivas
-guías de marca; la atribución de cada uno está en el propio sitio y en
+El **contenido no**: los textos, las fotografías, el CV y la marca personal son míos y quedan fuera
+de esa licencia. Los logotipos de tecnologías pertenecen a sus titulares y se usan bajo sus
+respectivas guías de marca; la atribución de cada uno está en el propio sitio y en
 [`tech.catalog.ts`](src/app/content/tech.catalog.ts).
+
+### Si quieres usarlo como base para tu portfolio
+
+Adelante, para eso está la licencia. Dos cosas, una obligatoria y otra no:
+
+**Obligatoria.** MIT dice que *«el aviso de copyright y esta nota de permiso se incluirán en todas
+las copias o partes sustanciales del software»*. En la práctica: mantén el fichero
+[`LICENSE`](LICENSE) tal cual. No es una formalidad, es la condición bajo la que se te cede el uso.
+
+**No obligatoria, pero se agradece.** Un enlace de vuelta a
+[borjasanzgresa.com](https://www.borjasanzgresa.com/) o al repositorio.
+
+Y lo que **no** puedes llevarte: sustituye `public/assets/i18n/`, las imágenes de
+`public/assets/images/` y `docs/cv/` por lo tuyo. Ahí están mi biografía, mi cara y mi CV, que no
+te sirven de nada y no entran en la licencia.
+
+Dónde está declarada la autoría, por si la buscas: en [`LICENSE`](LICENSE), en el campo `author` de
+[`package.json`](package.json), en la cabecera de [`src/main.ts`](src/main.ts), en un comentario de
+[`src/index.html`](src/index.html) y en el historial de commits.
