@@ -1,7 +1,7 @@
 # Plan de cambios — Portfolio
 
 **Fecha:** 17 de agosto de 2026 · **Estado: pendiente de tu visto bueno. No se ejecuta nada.**
-Entrada: `AUDITORIA.md` (hallazgos técnicos) y `CONTENIDO-GAP.md` (contenido, iteración siguiente).
+Entrada: `auditoria.md` (hallazgos técnicos) y un informe de contenido privado, fuera del repositorio (iteración siguiente).
 
 ---
 
@@ -317,7 +317,7 @@ el JS global de Bootstrap. Se puede replantear después de la etapa 6, que elimi
 
 **Rama:** `refactor/content-layer` · **Esfuerzo:** 2 días · **Riesgo: bajo** · **OPCIONAL**
 
-Modelo completo en `AUDITORIA.md`, sección «Arquitectura de contenido».
+Modelo completo en `auditoria.md`, sección «Arquitectura de contenido».
 
 - **5.1** — Crear `src/app/content/` con las interfaces y el catálogo de tecnologías.
 - **5.2** — Mover experiencia, proyectos, métricas, redes y navegación. **Unificar el `socials`
@@ -406,7 +406,7 @@ Modelo completo en `AUDITORIA.md`, sección «Arquitectura de contenido».
 
 ## Actualización real del contenido
 
-**No se ejecuta ahora.** Entrada: `CONTENIDO-GAP.md`.
+**No se ejecuta ahora.** Entrada: el informe de contenido, privado y fuera del repositorio.
 
 Cubre: añadir formación (2 másteres y un grado, hoy **invisibles**), los 2 premios de TFM, las
 certificaciones de Google, corregir las 4 métricas de cabecera —incluida la contradicción interna
@@ -417,7 +417,7 @@ está redactada en futuro, ampliar VIGÍA, y reescribir de tono lo que venga del
 `education.data.ts` y sus claves. Sin ella, es tocar componentes. Hacerlo antes cuesta el doble y
 hay que repetirlo.
 
-⚠️ **`CONTENIDO-GAP.md` incluye una lista de exclusión de datos que NO deben publicarse** (teléfono,
+⚠️ **El informe de contenido (privado, fuera del repositorio) incluye una lista de exclusión de datos que NO deben publicarse** (teléfono,
 email personal, y métricas internas del empleador). Es vinculante en esa iteración.
 
 ## Zoneless y prerender (SSG)

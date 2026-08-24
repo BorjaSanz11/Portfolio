@@ -19,7 +19,7 @@ module.exports = defineConfig([
       // Eager para PRESERVAR el comportamiento. Activar OnPush ahora rompe el render: tres
       // componentes (card, presentation, carousel) miden el DOM a mano desde handlers
       // registrados fuera del flujo de Angular. Pasar a OnPush va detras de la migracion a
-      // signals (etapa 4 de PLAN.md); hasta entonces la regla solo seria ruido.
+      // signals (etapa 4 de docs/plan-de-modernizacion.md); hasta entonces la regla solo seria ruido.
       "@angular-eslint/prefer-on-push-component-change-detection": "off",
       "@angular-eslint/directive-selector": [
         "error",

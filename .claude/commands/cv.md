@@ -84,7 +84,7 @@ se manda a una empresa concreta.
 
 - **Sí:** ubicación, email, web, LinkedIn, GitHub.
 - **No:** el teléfono de `cv-base.md`. Decisión explícita del usuario, coherente con la
-  lista de exclusión de `CONTENIDO-GAP.md`. Si aparece un teléfono en el PDF, es un fallo.
+  lista de exclusión del informe de contenido, que es privado y vive fuera del repositorio. Si aparece un teléfono en el PDF, es un fallo.
 
 # Idioma
 

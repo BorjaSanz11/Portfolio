@@ -68,7 +68,7 @@ variantes de estilo por consumidor.
 
 **Al ejecutar ese refactor, el texto se migra literal.** Ni una palabra distinta. Cambiar contenido
 y cambiar arquitectura en el mismo commit hace el diff irrevisable, y el contenido nuevo es una
-iteración aparte (ver `CONTENIDO-GAP.md`).
+iteración aparte (el informe de contenido que la guía es privado y no está en el repositorio).
 
 ## Comprobar que las dos traducciones cuadran
 

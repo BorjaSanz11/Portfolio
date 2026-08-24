@@ -14,7 +14,7 @@ const STORAGE_KEY = 'theme';
  *
  * Se aplica de forma imperativa y NO con effect(). Un effect que escribe una signal provoca
  * ciclos extra de deteccion de cambios, y con los 13 componentes todavia en Eager (ver
- * PLAN.md, etapa 4) eso se paga en tiempo de bloqueo del hilo principal.
+ * docs/plan-de-modernizacion.md, etapa 4) eso se paga en tiempo de bloqueo del hilo principal.
  */
 @Injectable({ providedIn: 'root' })
 export class ThemeService {

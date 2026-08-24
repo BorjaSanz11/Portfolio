@@ -7,7 +7,7 @@ exactamente para poder cerrarla, para que retomarla no cueste una investigación
 
 ## 1 · Ampliar el carrusel de tecnologías
 
-**Origen:** `CONTENIDO-GAP.md`, punto 10 de la tabla de prioridades.
+**Origen:** informe de contenido (privado, fuera del repositorio), punto 10 de la tabla de prioridades.
 **Estado:** bloqueado por falta de material, no por trabajo pendiente.
 
 El carrusel muestra 12 logos. Del inventario profesional faltan cinco tecnologías que sí se usan y
@@ -42,7 +42,7 @@ carrusel va cada una). Antes de la Etapa 5 esto vivía en `app.component.ts`.
 
 ## 2 · Rutas desconocidas devuelven 200
 
-**Origen:** `AUDITORIA.md`.
+**Origen:** `auditoria.md`.
 **Estado:** conocido y deliberadamente no arreglado.
 
 Vercel sirve el `index.html` con estado 200 para cualquier ruta que no existe, así que
@@ -57,7 +57,7 @@ beneficio para una web de una sola página sin rutas. Documentado en `CLAUDE.md`
 
 ## 3 · Migrar ngx-translate 15 → 18
 
-**Origen:** `PLAN.md`, etapa 4.
+**Origen:** `plan-de-modernizacion.md`, etapa 4.
 **Estado:** aplazado a propósito.
 
 Toca 11 archivos, elimina `TranslateModule` y **cambia la semántica de `useDefaultLang`**, que es
@@ -69,7 +69,7 @@ lenguas, no ir de acompañante de otra cosa.
 
 ## 4 · Medición fiable de Lighthouse
 
-**Origen:** `AUDITORIA.md`.
+**Origen:** `auditoria.md`.
 **Estado:** pendiente de una máquina en reposo.
 
 Accesibilidad, SEO y buenas prácticas están en 100 y son estables. **Rendimiento no es fiable**: la

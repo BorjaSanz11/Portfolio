@@ -103,7 +103,7 @@ saber si esto ya está ardiendo.
 **Segundo agravante, que no estaba en el planteamiento inicial:** tu Node local es **v22.12.0**,
 por debajo del suelo de Angular 22 (`^22.22.3`). La máquina de desarrollo también hay que subirla.
 
-**Arreglo:** Angular 20+ primero, `engines` + `.nvmrc` después. Detalle en `PLAN.md`, etapas 1-2.
+**Arreglo:** Angular 20+ primero, `engines` + `.nvmrc` después. Detalle en `plan-de-modernizacion.md`, etapas 1-2.
 
 ---
 
@@ -649,7 +649,7 @@ Todas las claves de cuerpo pasan a ser **siempre `string[]`**, incluso con un so
 ### Regla de ejecución
 
 **El texto se migra literal. Ni una palabra distinta.** El contenido nuevo es otra iteración
-(`CONTENIDO-GAP.md`).
+(recogido en el informe de contenido, privado y fuera del repositorio).
 
 ---
 

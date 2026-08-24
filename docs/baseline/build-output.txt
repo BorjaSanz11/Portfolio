@@ -25,5 +25,5 @@ Application bundle generation complete. [13.761 seconds]
   .form-floating>~label -> Did not expect successive traversals.[0m
 
 [39m[22m
-Output location: C:\Users\bsanz\Documents\Proyectos\Portfolio\dist\portfolio
+Output location: <repo>\dist\portfolio
 

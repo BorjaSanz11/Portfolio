@@ -99,7 +99,7 @@ ahí; respétalo.
 1. **`cv-optimizer` es de solo lectura.** Está adjunto como directorio adicional para consultar
    información profesional. Nunca escribas ahí. Hay un hook que lo bloquea.
 2. **No copies contenido de `cv-optimizer` a la web** salvo que se pida explícitamente. El volcado
-   de contenido nuevo es una iteración aparte (ver `CONTENIDO-GAP.md`).
+   de contenido nuevo es una iteración aparte (se guía por un informe de contenido privado, fuera del repositorio).
 3. **`public/assets/files/CV_Portfolio_{EN,ES}.pdf`** — los nombres están acoplados a
    `CvService`, que los construye a partir de `localStorage['lang']`. Renombrar un PDF rompe la
    descarga. **No se editan a mano: se generan con `/cv`** (ver más abajo).

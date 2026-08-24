@@ -36,27 +36,35 @@ if (-not (Test-Path (Join-Path $projectDir 'node_modules'))) {
     exit 0
 }
 
-# Resolver npm. El symlink de nvm4w se rompe si 'nvm use' no llega a completarse (necesita
-# elevacion en Windows), asi que se busca tambien entre las versiones instaladas por nvm,
-# prefiriendo la que fija .nvmrc.
-$npm = (Get-Command npm -ErrorAction SilentlyContinue).Source
-if (-not $npm) {
-    $nvmRoot = $env:NVM_HOME
-    if ($nvmRoot -and (Test-Path $nvmRoot)) {
-        $wanted = $null
-        $nvmrc = Join-Path $projectDir '.nvmrc'
-        if (Test-Path $nvmrc) { $wanted = 'v' + (Get-Content $nvmrc -Raw).Trim() }
+# Resolver npm. Se prefiere SIEMPRE la version que fija .nvmrc, no la que tenga activa nvm.
+#
+# Antes se hacia al reves: si `Get-Command npm` encontraba algo, se usaba y no se miraba .nvmrc.
+# Como el shim de nvm4w apunta a la version activa del sistema, el hook acababa lanzando la build
+# con Node 22 en un proyecto que exige Node 24, el CLI de Angular abortaba y el hook lo reportaba
+# como "la build falla". Es el peor fallo posible en un guardarrail: bloquea un commit correcto y
+# senala al sitio equivocado.
+$npm = $null
+$nvmRoot = $env:NVM_HOME
+if (-not $nvmRoot) { $nvmRoot = Join-Path $env:LOCALAPPDATA 'nvm' }
 
-        $candidates = @(Get-ChildItem $nvmRoot -Directory -Filter 'v*' -ErrorAction SilentlyContinue |
-            Sort-Object { [version]($_.Name.TrimStart('v')) } -Descending)
-        if ($wanted) {
-            $candidates = @($candidates | Where-Object { $_.Name -eq $wanted }) +
-                          @($candidates | Where-Object { $_.Name -ne $wanted })
-        }
-        foreach ($c in $candidates) {
-            $try = Join-Path $c.FullName 'npm.cmd'
-            if (Test-Path $try) { $npm = $try; break }
-        }
+$wanted = $null
+$nvmrc = Join-Path $projectDir '.nvmrc'
+if (Test-Path $nvmrc) { $wanted = 'v' + (Get-Content $nvmrc -Raw).Trim() }
+
+if ($wanted -and (Test-Path $nvmRoot)) {
+    $exacta = Join-Path (Join-Path $nvmRoot $wanted) 'npm.cmd'
+    if (Test-Path $exacta) { $npm = $exacta }
+}
+
+# Sin .nvmrc, o si esa version no esta instalada, se usa lo que haya en el PATH.
+if (-not $npm) { $npm = (Get-Command npm -ErrorAction SilentlyContinue).Source }
+
+# Y como ultimo recurso, la mas reciente que tenga nvm.
+if (-not $npm -and (Test-Path $nvmRoot)) {
+    foreach ($c in @(Get-ChildItem $nvmRoot -Directory -Filter 'v*' -ErrorAction SilentlyContinue |
+                     Sort-Object { [version]($_.Name.TrimStart('v')) } -Descending)) {
+        $try = Join-Path $c.FullName 'npm.cmd'
+        if (Test-Path $try) { $npm = $try; break }
     }
 }
 
@@ -84,6 +92,14 @@ try {
 } finally {
     Pop-Location
     $ErrorActionPreference = 'Stop'
+}
+
+# Distinguir "tu codigo esta roto" de "he usado el Node equivocado". Si el CLI aborta por la
+# version de Node, el hook no ha llegado a verificar nada, asi que se aplica su regla general: si
+# no puede verificar, NO bloquea.
+if ($failed -and $output -match 'requires a minimum Node\.js version|Node\.js version v[\d.]+ detected') {
+    Write-Skip 'la version de Node activa no cumple los engines del proyecto, no se ha podido verificar'
+    exit 0
 }
 
 if ($failed) {

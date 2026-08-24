@@ -1,6 +1,6 @@
 # Línea base — 17 de agosto de 2026
 
-Estado del proyecto **antes** de empezar el plan de `PLAN.md`. Sirve para demostrar la mejora:
+Estado del proyecto **antes** de empezar el plan de `plan-de-modernizacion.md`. Sirve para demostrar la mejora:
 sin el "antes", el "después" no prueba nada.
 
 ## Entorno

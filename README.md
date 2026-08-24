@@ -1,27 +1,142 @@
-# Portfolio
+# Portfolio · borjasanzgresa.com
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.2.0.
+Web personal de una sola página, bilingüe (ES/EN), con tema claro y oscuro.
+Angular 22 · TypeScript · Bootstrap 5 · desplegada en Vercel.
 
-## Development server
+**→ [www.borjasanzgresa.com](https://www.borjasanzgresa.com/)**
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+> *English: single-page bilingual personal site built with Angular 22 and TypeScript. The
+> comments and docs in this repository are in Spanish; the code is not. Sections below cover
+> architecture, quality gates and how to run it.*
 
-## Code scaffolding
+---
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## Por qué este repositorio es público
 
-## Build
+Es el sitio que enseño a quien quiere ver cómo trabajo, así que el código debería poder mirarse
+igual que la web. Lo que hay aquí no es solo una landing: es una aplicación pequeña con decisiones
+de arquitectura explicadas, verificaciones automáticas y un historial que muestra cómo evolucionó
+desde una primera versión bastante más simple.
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+---
 
-## Running unit tests
+## Stack
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+| Pieza | Versión | Nota |
+|---|---|---|
+| Angular | 22.1 | Standalone, signals, control flow `@if`/`@for`, todos los componentes OnPush |
+| TypeScript | 6.0 | `strict` y `strictTemplates` activos |
+| Bootstrap | 5.3 | Importado por módulos, no entero; tema vía `data-bs-theme` |
+| ngx-translate | 15 | Todo el texto visible pasa por aquí |
+| Node | 24.x | Fijado en `engines` y `.nvmrc` |
 
-## Running end-to-end tests
+Sin estado global ni router: es una sola página con navegación por anclas.
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+---
 
-## Further help
+## La decisión de diseño que importa: la capa de contenido
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+**TypeScript es estructura. JSON son solo cadenas traducibles.**
+
+Los ids, las rutas de imagen, las urls, el orden, las fechas máquina y las claves de i18n viven en
+[`src/app/content/`](src/app/content/); los componentes solo lo consumen. Añadir un proyecto o
+actualizar la experiencia es tocar un `.data.ts` y los dos JSON, nunca un componente.
+
+Lo que el tipado impide, que es de lo que más orgulloso estoy:
+
+- Las tecnologías se referencian por `TechId`, una unión de literales. Un id inventado **no
+  compila**, en vez de renderizar un hueco silencioso.
+- `ProjectMedia` es una unión discriminada, así que el tipo no admite «imagen y vídeo a la vez» ni
+  «ninguno de los dos», y obliga a que toda imagen lleve su texto alternativo.
+- `attribution` y `licenseUrl` son obligatorios en `TechBadge`: no se puede añadir el logo de una
+  marca sin su atribución de licencia.
+
+Antes de esto, la misma tecnología estaba escrita hasta en tres sitios distintos.
+
+---
+
+## Verificaciones automáticas
+
+El CI ejecuta seis pasos. Los tres últimos son propios de este proyecto, y cada uno existe porque
+algo se rompió sin que nadie se enterara:
+
+| Comprobación | Qué caza |
+|---|---|
+| `npm run lint` | ESLint con las reglas de Angular |
+| `npx tsc --noEmit` | tipos |
+| `npm run build` | es lo único que ejecuta `strictTemplates`: un `.html` puede pasar `tsc` y romper la build |
+| [`check-i18n.mjs`](scripts/check-i18n.mjs) | paridad de claves entre `en.json` y `es.json`. Con `useDefaultLang: true` una clave ausente en español cae al inglés **en silencio** |
+| [`check-dates.mjs`](scripts/check-dates.mjs) | que las fechas máquina de `content/` digan lo mismo que el periodo que la web muestra. Divergieron una vez sin avisar |
+| [`check-cv.mjs`](scripts/check-cv.mjs) | que los PDF del CV existan, quepan en 2 páginas, sean texto extraíble y no vayan por detrás de su fuente |
+
+---
+
+## El CV se genera, no se mantiene
+
+Los dos PDF descargables salen de un Markdown versionado mediante
+[`cv-to-pdf.mjs`](scripts/cv-to-pdf.mjs) (Markdown → HTML con plantilla propia → Chrome headless).
+El script se ajusta solo para caber en dos páginas, apretando primero el espaciado y solo después
+la tipografía, sin bajar nunca de 9,5 pt.
+
+Se versiona el Markdown a propósito: un PDF no se revisa en un `git diff`.
+
+```bash
+npm run cv:pdf     # regenera los dos PDF
+npm run cv:check   # verifica
+```
+
+---
+
+## Arranque
+
+Requiere **Node 24** (Angular 22 no arranca con versiones anteriores).
+
+```bash
+npm ci
+npm start          # http://localhost:4200
+npm run build      # dist/portfolio/browser
+```
+
+---
+
+## Estructura
+
+```
+src/app/
+  content/            estructura de contenido: modelos, catálogo de tecnologías y datos
+  sections/           presentation, carousel, experience, education, projects, about-me
+  components/         core (navbar, footer), shared (timeline, selectores), widgets
+  directives/         count-up
+  services/           tema, FontAwesome, CV
+  pipes/              paragraphs
+public/assets/i18n/   en.json · es.json — todo el texto visible
+scripts/              generación del CV y comprobaciones del CI
+docs/                 auditoría, plan de trabajo, backlog y fuentes del CV
+```
+
+---
+
+## Cómo se construyó, y con qué
+
+Las primeras versiones (2024 y principios de 2025) las escribí yo solo. La modernización posterior
+—migración de Angular 18 a 22, paso a signals y OnPush, modo oscuro, accesibilidad, la capa de
+contenido y las verificaciones automáticas— la hice **emparejado con Claude Code**, y los commits
+correspondientes lo indican con `Co-Authored-By`.
+
+Lo digo aquí por dos motivos. El primero es que el historial es público y prefiero explicarlo yo.
+El segundo es que me parece parte del trabajo, no algo que ocultar: en
+[`.claude/`](.claude/) están las *skills* de dominio, los subagentes y los hooks que escribí para
+esa colaboración, incluido uno que **bloquea el commit si la build está rota**. Decidir qué
+verificar, qué reglas imponer y qué revisar es donde está el criterio; y en este repositorio esas
+decisiones se pueden leer.
+
+---
+
+## Licencia
+
+El **código** está bajo licencia MIT (ver [LICENSE](LICENSE)).
+
+El **contenido no**: los textos, las fotografías, el CV y la marca son míos y quedan fuera de esa
+licencia. Los logotipos de tecnologías pertenecen a sus titulares y se usan bajo sus respectivas
+guías de marca; la atribución de cada uno está en el propio sitio y en
+[`tech.catalog.ts`](src/app/content/tech.catalog.ts).
