@@ -71,6 +71,24 @@ algo se rompió sin que nadie se enterara:
 
 ---
 
+## Estadísticas de uso
+
+Vercel Web Analytics, plan gratuito. Se eligió frente a Google Analytics porque **no usa cookies**:
+identifica al visitante con un hash derivado de la petición que se descarta a las 24 h, no guarda
+la IP y no cruza datos entre sitios. Al no haber datos personales ni almacenamiento en el
+dispositivo, no hace falta banner de consentimiento, que en un portfolio es justo lo que no
+quieres. Cuesta 1,3 kB comprimidos.
+
+Además de las visitas se registran tres eventos propios, porque en una web de una sola página el
+recuento de visitas dice poco: descarga de CV (la única conversión real), cambio de idioma y cambio
+de tema. Solo la acción deliberada; la restauración de la preferencia guardada al arrancar no
+cuenta, o el dato dejaría de significar nada.
+
+En desarrollo no se envía nada: `AnalyticsService` deriva el modo de `isDevMode()` y los eventos se
+quedan en la consola.
+
+---
+
 ## El CV se genera, no se mantiene
 
 Los dos PDF descargables salen de un Markdown versionado mediante

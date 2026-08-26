@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { ButtonComponent } from './components/widgets';
-import { FontawesomeService } from './services';
+import { AnalyticsService, FontawesomeService } from './services';
 import { TranslateModule } from '@ngx-translate/core';
 import { AboutMeComponent, CarouselComponent, EducationComponent, ExperienceComponent, PresentationComponent, ProjectsComponent } from './sections';
 import { EXPERTISE_TECH, FURTHER_KNOWLEDGE_TECH, techBadges } from './content';
@@ -21,6 +21,16 @@ export class AppComponent {
    * Si se "limpia" esta linea, desaparecen todos los iconos de la web.
    */
   private readonly fontawesomeService = inject(FontawesomeService);
+
+  /**
+   * Estadisticas de uso. Se arranca aqui y no en `main.ts` para que quede junto al resto de
+   * servicios de arranque y sea evidente que existe.
+   */
+  private readonly analytics = inject(AnalyticsService);
+
+  constructor() {
+    this.analytics.start();
+  }
 
   readonly hideLogoUsageInfo = signal(true);
 

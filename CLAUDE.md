@@ -185,6 +185,25 @@ no se cuele el teléfono, que el PDF no sea más antiguo que su Markdown, que el
 coincida con `role` de los JSON de i18n, y que `cv-base.md` no haya cambiado desde la última
 generación (esto último se salta si `cv-optimizer` no está accesible, como en CI).
 
+## Estadisticas de uso
+
+Vercel Web Analytics (`@vercel/analytics`), plan gratuito de Hobby: 50.000 eventos al mes y 1 mes
+de retencion. Vive en `AnalyticsService`, que lo arranca `AppComponent`.
+
+Tres cosas que no se tocan sin pensarlo:
+
+- **El modo se deriva de `isDevMode()`**, no de la deteccion automatica del paquete. Esa se apoya
+  en variables tipo `NODE_ENV` que un build de Angular no expone al navegador, asi que sin esto
+  una sesion de `ng serve` contaria como trafico real.
+- **Los eventos propios registran solo la accion deliberada.** `language_change` compara antes de
+  emitir y `theme_change` esta en `toggle()`, no en `aplicar()`: si se emitieran en el arranque,
+  cada visita generaria un evento y el dato dejaria de significar "alguien lo cambio".
+- **Nunca se pasan datos personales a `event()`.** La herramienta no los recoge por diseno y no
+  vamos a introducirlos nosotros por la puerta de atras.
+
+La nota del pie (`privacy` en los JSON de i18n) no es obligatoria, porque sin cookies ni datos
+personales no hay deber de consentimiento. Esta porque cuesta una linea.
+
 ## Infraestructura de agentes de este repo
 
 - **`.mcp.json`** → servidor MCP `angular-cli` (`npx -y @angular/cli@21 mcp`). Da acceso a la

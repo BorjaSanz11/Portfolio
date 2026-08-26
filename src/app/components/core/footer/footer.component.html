@@ -9,6 +9,10 @@
         icon="fa-solid fa-file fa-2x" tooltip="presentation.downloadCV"
         (clicked)="downloadCV()"></app-circular-button>
     <div class="text-center p-3 bg-surface">
-        © {{ 'author' | translate }} {{ currentYear | date: 'yyyy' }}. {{ 'rights' | translate }}.
+        <div>© {{ 'author' | translate }} {{ currentYear | date: 'yyyy' }}. {{ 'rights' | translate }}.</div>
+        <!-- La analitica de esta web no pone cookies ni guarda datos personales, asi que no exige
+             banner de consentimiento. Se dice de todas formas: cuesta una linea y quien entra
+             merece saberlo. -->
+        <div class="small text-body-secondary pt-1">{{ 'privacy' | translate }}</div>
     </div>
 </div>
