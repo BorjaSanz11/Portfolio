@@ -79,10 +79,11 @@ la IP y no cruza datos entre sitios. Al no haber datos personales ni almacenamie
 dispositivo, no hace falta banner de consentimiento, que en un portfolio es justo lo que no
 quieres. Cuesta 1,3 kB comprimidos.
 
-Además de las visitas se registran tres eventos propios, porque en una web de una sola página el
-recuento de visitas dice poco: descarga de CV (la única conversión real), cambio de idioma y cambio
-de tema. Solo la acción deliberada; la restauración de la preferencia guardada al arrancar no
-cuenta, o el dato dejaría de significar nada.
+**Solo visitas.** Los eventos propios (`track()`) existen en el paquete pero son exclusivos del
+plan Pro: la [tabla de límites](https://vercel.com/docs/analytics/limits-and-pricing) da
+*«Custom Events: –»* para Hobby. Se llegaron a implementar la descarga de CV, el cambio de idioma
+y el de tema, y se retiraron al comprobarlo. Volver a ponerlos, si algún día hay Pro, son cuatro
+líneas.
 
 En desarrollo no se envía nada: `AnalyticsService` deriva el modo de `isDevMode()` y los eventos se
 quedan en la consola.

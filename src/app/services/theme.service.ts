@@ -1,5 +1,4 @@
 import { Injectable, signal, inject, DOCUMENT } from '@angular/core';
-import { AnalyticsService } from './analytics.service';
 
 export type ThemePreference = 'light' | 'dark' | 'system';
 
@@ -25,8 +24,6 @@ export class ThemeService {
 
   private preference: ThemePreference = this.leerPreferencia();
 
-  private readonly analytics = inject(AnalyticsService);
-
   /** Lo que se esta pintando de verdad, ya resuelto. Lo lee la plantilla del conmutador. */
   readonly resolved = signal<'light' | 'dark'>('light');
 
@@ -40,9 +37,6 @@ export class ThemeService {
   toggle(): void {
     // Alterna respecto a lo que se ve, que es lo que el usuario espera al pulsar.
     this.preference = this.resolved() === 'dark' ? 'light' : 'dark';
-    // Solo el cambio manual. La resolucion inicial (incluida la que viene de `prefers-color-scheme`)
-    // no es una decision del usuario y contarla falsearia el dato.
-    this.analytics.event('theme_change', { to: this.preference });
     localStorage.setItem(STORAGE_KEY, this.preference);
     this.aplicar();
   }

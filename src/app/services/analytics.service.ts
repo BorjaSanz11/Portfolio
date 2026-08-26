@@ -1,5 +1,5 @@
 import { Injectable, isDevMode } from '@angular/core';
-import { inject as injectAnalytics, track } from '@vercel/analytics';
+import { inject as injectAnalytics } from '@vercel/analytics';
 
 /**
  * Estadisticas de uso con Vercel Web Analytics.
@@ -15,6 +15,14 @@ import { inject as injectAnalytics, track } from '@vercel/analytics';
  * Datos que recoge: URL, referrer, pais y ciudad, sistema operativo, navegador y tipo de
  * dispositivo. Nada mas.
  *
+ * **Solo visitas, sin eventos propios.** Los eventos personalizados (`track()`) existen en el
+ * paquete pero **son exclusivos del plan Pro**: la tabla de limites da "Custom Events: -" para
+ * Hobby, y la propia documentacion lista "send custom events" entre los motivos para actualizar.
+ * Se llego a implementar `cv_download`, `language_change` y `theme_change` y se retiraron al
+ * comprobarlo: no aportaban nada y no hay garantia de que no consumieran de la cuota de 50.000
+ * eventos al mes. Si algun dia se pasa a Pro, volver a ponerlos son cuatro lineas.
+ *
+ * @see https://vercel.com/docs/analytics/limits-and-pricing
  * @see https://vercel.com/docs/analytics/privacy-policy
  */
 @Injectable({ providedIn: 'root' })
@@ -29,23 +37,6 @@ export class AnalyticsService {
    */
   start(): void {
     injectAnalytics({ mode: isDevMode() ? 'development' : 'production' });
-  }
-
-  /**
-   * Registra un evento propio.
-   *
-   * Las visitas solas dicen poco en una web de una sola pagina: sin router, una visita es un
-   * evento y ya. Lo que de verdad interesa saber es si la web sirve para algo, y eso son las
-   * descargas de CV, el idioma que elige la gente y poco mas.
-   *
-   * En desarrollo no se envia nada: `injectAnalytics` en modo `development` deja los eventos en
-   * la consola en vez de mandarlos.
-   *
-   * Nunca se pasan datos personales aqui. Cuentan contra la misma cuota de 50.000 eventos al mes
-   * del plan gratuito, que para este trafico sobra de largo.
-   */
-  event(nombre: string, datos?: Record<string, string | number | boolean | null>): void {
-    track(nombre, datos);
   }
 
 }

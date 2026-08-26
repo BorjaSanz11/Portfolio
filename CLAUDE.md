@@ -190,15 +190,18 @@ generación (esto último se salta si `cv-optimizer` no está accesible, como en
 Vercel Web Analytics (`@vercel/analytics`), plan gratuito de Hobby: 50.000 eventos al mes y 1 mes
 de retencion. Vive en `AnalyticsService`, que lo arranca `AppComponent`.
 
-Tres cosas que no se tocan sin pensarlo:
+**Solo paginas vistas. Los eventos propios son de pago** y no se usan: la tabla de
+https://vercel.com/docs/analytics/limits-and-pricing da "Custom Events: -" para Hobby, y la propia
+documentacion lista "send custom events" entre los motivos para pasar a Pro. Se implementaron
+`cv_download`, `language_change` y `theme_change` y se retiraron al verificarlo: no aportaban nada
+y no hay garantia de que no consumieran cuota. **No los vuelvas a anadir sin comprobar el plan.**
+
+Lo que si hay que respetar:
 
 - **El modo se deriva de `isDevMode()`**, no de la deteccion automatica del paquete. Esa se apoya
   en variables tipo `NODE_ENV` que un build de Angular no expone al navegador, asi que sin esto
   una sesion de `ng serve` contaria como trafico real.
-- **Los eventos propios registran solo la accion deliberada.** `language_change` compara antes de
-  emitir y `theme_change` esta en `toggle()`, no en `aplicar()`: si se emitieran en el arranque,
-  cada visita generaria un evento y el dato dejaria de significar "alguien lo cambio".
-- **Nunca se pasan datos personales a `event()`.** La herramienta no los recoge por diseno y no
+- **Nunca pasar datos personales a la analitica.** La herramienta no los recoge por diseno y no
   vamos a introducirlos nosotros por la puerta de atras.
 
 La nota del pie (`privacy` en los JSON de i18n) no es obligatoria, porque sin cookies ni datos

@@ -1,2 +1,2 @@
 // GENERADO por scripts/build-id.mjs en cada build. No editar a mano.
-export const BUILD_ID = '20260826113152';
+export const BUILD_ID = '20260826114954';

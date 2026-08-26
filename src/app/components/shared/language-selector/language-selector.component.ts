@@ -2,7 +2,6 @@ import { Component, ChangeDetectionStrategy, OnInit, inject } from '@angular/cor
 import { DOCUMENT } from '@angular/core';
 import { TranslateService, TranslateModule } from '@ngx-translate/core';
 import { ButtonComponent } from '../../widgets/button/button.component';
-import { AnalyticsService } from '../../../services';
 
 export const MAP_LANGUAGES: { code: string; country: string; lang: string; }[] = [
   { code: 'en', country: 'gb', lang: 'english' },
@@ -24,7 +23,6 @@ export class LanguageSelectorComponent implements OnInit {
   language = 'en';
 
   private readonly document = inject(DOCUMENT);
-  private readonly analytics = inject(AnalyticsService);
 
   ngOnInit(): void {
     this.languageList = this.languages.map((item: { code: string; country: string; lang: string; }) => item.code);
@@ -39,12 +37,6 @@ export class LanguageSelectorComponent implements OnInit {
   }
 
   useLanguage(language: string): void {
-    // Solo se registra el cambio DELIBERADO, no la restauracion del idioma guardado al arrancar:
-    // si no, cada visita generaria un evento de idioma y el dato dejaria de significar "alguien
-    // decidio cambiarlo".
-    if (this.language !== language) {
-      this.analytics.event('language_change', { to: language });
-    }
     this.translateService.use(language);
     this.language = language;
     localStorage.setItem('lang', language);
