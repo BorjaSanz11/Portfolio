@@ -8,7 +8,7 @@ https://www.borjasanzgresa.com/.
 | Pieza | Versión | Nota |
 |---|---|---|
 | Angular | **22.1** | Soporte activo hasta 06/2027, LTS hasta 06/2028 |
-| Node | **24.x** | Fijado en `engines` y `.nvmrc`. `engines` manda sobre Vercel |
+| Node | **26.x** | Fijado en `engines` y `.nvmrc`. `engines` manda sobre Vercel |
 | TypeScript | ~6.0.3 | `strict` + `strictTemplates` activos |
 | RxJS | ~7.8 | Uso mínimo: solo `CountUpDirective` |
 | zone.js | ~0.15.1 | `provideZoneChangeDetection({ eventCoalescing: true })` |
@@ -113,11 +113,15 @@ ahí; respétalo.
 ## Node y despliegue — resuelto
 
 Vercel deshabilita Node.js 20 el **1 de octubre de 2026**. **Ya está desbloqueado:** el proyecto
-está en Angular 22 con `engines: { "node": "24.x" }` y `.nvmrc` con `24.19.0`. El campo `engines`
+está en Angular 22 con `engines: { "node": "26.x" }` y `.nvmrc` con `26.14.0`. El campo `engines`
 manda sobre el dashboard de Vercel en el siguiente despliegue.
 
-Angular 22 exige Node `^22.22.3 || ^24.15.0 || >=26.0.0`. **Usa Node 24 en local**; con el 22.12.0
-anterior el CLI aborta.
+**Por qué 26 y no 24 (decidido el 08/12/2026):** Node 26 es Active LTS desde el 28/10/2026 y es la
+versión por defecto de Vercel (que admite 22.x, 24.x y 26.x); Node 24 pasó a Maintenance el
+20/10/2026. En local la versión la pone `fnm` leyendo `.nvmrc` al entrar en la carpeta.
+
+Angular 22 exige Node `^22.22.3 || ^24.15.0 || >=26.0.0`. **Usa la de `.nvmrc` en local** (`fnm use`);
+con el 22.12.0 anterior el CLI aborta.
 
 `vercel.json` existe y es deliberadamente mínimo: **solo cabeceras de caché**.
 **No fija `outputDirectory` ni `framework` a propósito** — el proyecto tiene todos los Override
@@ -209,17 +213,12 @@ personales no hay deber de consentimiento. Esta porque cuesta una linea.
 
 ## Infraestructura de agentes de este repo
 
-- **`.mcp.json`** → servidor MCP `angular-cli` (`npx -y @angular/cli@21 mcp`). Da acceso a la
+- **`.mcp.json`** → servidor MCP `angular-cli` (`npx -y @angular/cli@22 mcp`). Da acceso a la
   documentación oficial, la guía de best practices y el analizador de migración a OnPush/zoneless.
   **Úsalo antes de decidir sobre cualquier API de Angular**; no cites APIs de memoria.
 
-  Dos motivos para esa versión exacta, ambos comprobados ejecutándolo:
-  - No puede ser el CLI del proyecto: `ng mcp` no existe hasta el CLI **20.2** y aquí hay 18.2.
-  - No puede ser `@latest`: hoy resuelve a 22.1.4, que exige Node `^22.22.3 || ^24.15.0 ||
-    >=26.0.0` y **aborta** con el Node v22.12.0 de esta máquina. El CLI 21 sí lo soporta
-    (`^20.19.0 || ^22.12.0 || ^24.0.0`).
-
-  Cuando subas el Node local por encima de 24.15, puedes pasar a `@22` o a `@latest`.
+  Va fijado al major del proyecto (22) y no a `@latest`, para que un major nuevo del CLI no cambie
+  las respuestas sin que se note. `ng mcp` existe desde el CLI 20.2.
 - **`.claude/skills/`** → `angular-moderno`, `typescript-estricto`, `migracion-angular`,
   `a11y-rendimiento`, `estilos-bootstrap-scss`, `contenido-i18n`.
 - **`.claude/agents/`** → `explorador` (solo lectura), `revisor-angular` (revisión),

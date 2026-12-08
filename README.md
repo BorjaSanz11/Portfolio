@@ -28,7 +28,7 @@ desde una primera versión bastante más simple.
 | TypeScript | 6.0 | `strict` y `strictTemplates` activos |
 | Bootstrap | 5.3 | Importado por módulos, no entero; tema vía `data-bs-theme` |
 | ngx-translate | 15 | Todo el texto visible pasa por aquí |
-| Node | 24.x | Fijado en `engines` y `.nvmrc` |
+| Node | 26.x | Fijado en `engines` y `.nvmrc` |
 
 Sin estado global ni router: es una sola página con navegación por anclas.
 
@@ -108,7 +108,7 @@ npm run cv:check   # verifica
 
 ## Arranque
 
-Requiere **Node 24** (Angular 22 no arranca con versiones anteriores).
+Requiere **Node 26**, la versión de `.nvmrc` (con `fnm` o `nvm`: `fnm use`).
 
 ```bash
 npm ci
