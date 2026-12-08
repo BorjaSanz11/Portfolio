@@ -101,7 +101,7 @@
             "subtitle": "Port Community System · Mención Especial de TFM (2025)",
             "text": [
                 "ValenciaportPCS es la plataforma digital de la Autoridad Portuaria de Valencia que orquesta la cadena de suministro del Puerto de Valencia. La usan más de 1.250 empresas de la comunidad portuaria para coordinar sus procesos logísticos.",
-                "Me encargué del módulo de Listas Marítimas de punta a punta: desde recoger los requisitos con las autoridades portuarias hasta ponerlo en producción. Sustituimos un sistema rígido por una arquitectura orientada a microservicios que procesa actualizaciones parciales de las instrucciones de carga y descarga, en vez de reemplazar el fichero entero cada vez.",
+                "Me encargué del módulo de Listas Marítimas de punta a punta: desde recoger los requisitos con las autoridades portuarias hasta su implementación. Sustituimos un sistema rígido por una arquitectura orientada a microservicios que procesa actualizaciones parciales de las instrucciones de carga y descarga, en vez de reemplazar el fichero entero cada vez.",
                 "La parte que más me enseñó fue el intercambio de mensajes: construí las tuberías de parseo y mapeo para los estándares internacionales UN/EDIFACT y para varios formatos XML propios, de modo que navieras, aduanas y terminales pudieran entenderse sin intervención manual.",
                 "Este trabajo fue también mi Trabajo Final del Máster en Gestión Portuaria y recibió Mención Especial."
             ]
@@ -121,7 +121,7 @@
                 "Una solución para optimizar los traslados de contenedores entre instalaciones logísticas, hecha con el stack MEAN y con integración y despliegue continuos.",
                 "Los transportistas ven y reservan los traslados disponibles en tiempo real desde cualquier dispositivo, así que diseñé la interfaz pensando en dos usos muy distintos: quien gestiona desde una oficina y quien la abre en el móvil dentro de un camión. Lleva control de acceso por roles y notificaciones automáticas que reducen la coordinación manual.",
                 "Además de agilizar la operativa, evita desplazamientos de vehículos vacíos dentro del recinto portuario, que es una mejora ambiental medible.",
-                "Fue mi Trabajo Final del Máster en Ingeniería Informática. Recibió Mención Especial, se publicó en la memoria bibliográfica del Puerto de Valencia de 2023 y lo adoptaron empresas de la zona."
+                "Fue mi Trabajo Final del Máster en Ingeniería Informática. Recibió Mención Especial, se publicó en la memoria bibliográfica del Puerto de Valencia de 2023 y se validó con usuarios finales en TransBase SOLER."
             ],
             "subtitle": "Gestión de traslados de contenedores · Mención Especial de TFM (2023)"
         },
@@ -149,8 +149,8 @@
             "subtitle": "Sistema de diseño Angular para todo el ecosistema del PCS",
             "text": [
                 "Cada módulo nuevo del PCS empezaba rehaciendo los mismos componentes: tablas, formularios, filtros, diálogos. Cada uno con su propio criterio, así que la plataforma se veía y se comportaba distinto según dónde entrases.",
-                "Diseñé y construí una librería de componentes Angular centralizada para cortar eso de raíz. Hoy la usan todos los módulos del ValenciaportPCS.",
-                "Lo interesante no fue escribir los componentes, sino decidir sus contratos: qué se configura desde fuera, qué se queda dentro y qué no debe poder cambiarse. Un componente demasiado flexible no resuelve la inconsistencia, solo la traslada. Cuidé también el rendimiento de renderizado en cliente, porque un componente que se usa en cientos de pantallas multiplica cualquier descuido.",
+                "Formé parte del equipo que construyó una librería de componentes Angular centralizada para cortar eso de raíz. Hoy la usan todos los módulos del ValenciaportPCS.",
+                "Lo que más aprendí no fue a escribir componentes, sino cómo se deciden sus contratos: qué se configura desde fuera, qué se queda dentro y qué no debe poder cambiarse. Un componente demasiado flexible no resuelve la inconsistencia, solo la traslada. En la parte que me tocó, cuidé también el rendimiento de renderizado en cliente, porque un componente que se usa en cientos de pantallas multiplica cualquier descuido.",
                 "El resultado es que abrir un módulo nuevo ya no empieza por la interfaz, y que la experiencia es la misma en todo el ecosistema."
             ]
         }
@@ -160,7 +160,7 @@
             "¡Hola! Soy Borja, Product Full Stack Engineer con una gran vocación por la transformación digital. Me dedico a convertir desafíos operativos complejos en soluciones tecnológicas intuitivas y eficientes, buscando siempre un impacto real y positivo en el día a día de las personas.",
             "Mi enfoque como desarrollador nace de una curiosidad innata por la resolución de problemas. Disfruto profundizando en los detalles de cada reto para comprenderlo a fondo y diseñar la solución más acertada y sostenible. Trabajo con SOLID, código limpio y arquitectura limpia como criterio del día a día, no como etiqueta: la revisión de código, las pruebas unitarias automatizadas y Scrum son parte de cómo entrego, no un extra.",
             "También integro agentes de IA autónomos en mi propio flujo de desarrollo, y sobre todo los uso como revisores adversariales: que busquen el fallo en mi diseño antes de que llegue a producción. Es la forma más honesta que he encontrado de sostener la calidad cuando el ritmo aprieta.",
-            "Esta pasión por el desarrollo me impulsa a mantenerme actualizado. He completado los certificados profesionales de Google en Diseño UX y en Ciberseguridad, y he complementado mi perfil técnico con un Máster en Gestión Portuaria, lo que me permite tener una visión completa del sector y conectar la tecnología con la estrategia de negocio para crear herramientas que realmente aporten valor.",
+            "Esta pasión por el desarrollo me impulsa a mantenerme actualizado. He completado el certificado profesional de Google en Ciberseguridad, me he formado en diseño UX con el programa de Google y he complementado mi perfil técnico con un Máster en Gestión Portuaria, lo que me permite tener una visión completa del sector y conectar la tecnología con la estrategia de negocio para crear herramientas que realmente aporten valor.",
             "Fuera del código, me encontrarás explorando el mundo del deporte y la nutrición. Si crees que podemos colaborar en un proyecto innovador o simplemente quieres conectar, estaré encantado de conversar."
         ]
     },
@@ -178,7 +178,7 @@
             "subtitle": "Universitat Politècnica de València",
             "time": "2021 - 2023",
             "text": [
-                "Mi trabajo final fue una aplicación para gestionar traslados de contenedores entre instalaciones logísticas. Recibió Mención Especial, se publicó en la memoria del Puerto de Valencia de 2023 y lo adoptaron empresas de la zona."
+                "Mi trabajo final fue una aplicación para gestionar traslados de contenedores entre instalaciones logísticas. Recibió Mención Especial, se publicó en la memoria del Puerto de Valencia de 2023 y se validó con usuarios finales en TransBase SOLER."
             ]
         },
         "grado": {
@@ -195,14 +195,6 @@
             "time": "01/2021 - 06/2021",
             "text": [
                 "Un semestre en Dublín. Más allá de las asignaturas, me acostumbró a trabajar en inglés a diario."
-            ]
-        },
-        "certUx": {
-            "title": "Certificado Profesional en Diseño UX",
-            "subtitle": "Google · Coursera",
-            "time": "09/2024 - 09/2025",
-            "text": [
-                "Lo hice para entender mejor a quien acaba usando lo que construyo, no solo para que funcione."
             ]
         },
         "certSeguridad": {

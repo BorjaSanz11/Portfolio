@@ -41,13 +41,6 @@ const ENTRIES: readonly TimelineEntry[] = [
     icon: 'fa-solid fa-plane-departure text-success-emphasis', url: 'https://www.ucd.ie/',
   },
   {
-    id: 'certUx',
-    titleKey: 'education.certUx.title', subtitleKey: 'education.certUx.subtitle',
-    timeKey: 'education.certUx.time', bodyKey: 'education.certUx.text',
-    startDate: '2024-09', endDate: '2025-09',
-    icon: 'fa-solid fa-pen-ruler text-danger-emphasis',
-  },
-  {
     id: 'certSeguridad',
     titleKey: 'education.certSeguridad.title', subtitleKey: 'education.certSeguridad.subtitle',
     timeKey: 'education.certSeguridad.time', bodyKey: 'education.certSeguridad.text',
