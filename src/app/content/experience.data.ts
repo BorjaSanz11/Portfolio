@@ -4,10 +4,17 @@ import { byMostRecent } from './timeline.util';
 /** Experiencia laboral, en orden cronologico inverso. */
 export const EXPERIENCE: readonly TimelineEntry[] = [
   {
+    id: 'eaship',
+    titleKey: 'experience.eaship.title', subtitleKey: 'experience.eaship.subtitle',
+    timeKey: 'experience.eaship.time', bodyKey: 'experience.eaship.text',
+    startDate: '2026-10', endDate: null,
+    logo: 'assets/images/eaship.svg', url: 'https://eaship.io/',
+  },
+  {
     id: 'fv',
     titleKey: 'experience.fv.title', subtitleKey: 'experience.fv.subtitle',
     timeKey: 'experience.fv.time', bodyKey: 'experience.fv.text',
-    startDate: '2021-11', endDate: null,
+    startDate: '2021-11', endDate: '2026-10',
     logo: 'assets/images/FV_w60.webp', url: 'https://www.fundacion.valenciaport.com/',
   },
   {

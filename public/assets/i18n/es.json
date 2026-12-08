@@ -10,7 +10,7 @@
         "toggleTheme": "Cambiar a modo oscuro"
     },
     "author": "Borja Sanz Gresa",
-    "role": "Full Stack Software Engineer",
+    "role": "Product Full Stack Engineer",
     "rights": "Todos los derechos reservados",
     "valueProposition": "Impulso la transformación digital con soluciones innovadoras que optimizan procesos y elevan la experiencia del usuario, garantizando el éxito en cada proyecto",
     "speechBubbles": {
@@ -40,12 +40,20 @@
         "seeLogosRelevantInfo": "Información de uso de los logos"
     },
     "experience": {
+        "eaship": {
+            "title": "Product Full Stack Engineer",
+            "subtitle": "Eaship",
+            "time": "10/2026 - presente",
+            "text": [
+                "Desarrollo fullstack del sistema que coordina las cargas que hacen funcionar la operativa industrial, codo con codo con quienes lo usan cada día."
+            ]
+        },
         "fv": {
             "title": "Full Stack Software Engineer",
             "subtitle": "Fundación Valenciaport",
-            "time": "11/2021 - presente",
+            "time": "11/2021 - 10/2026",
             "text": [
-                "Contribuyo al desarrollo y evolución del Port Community System (ValenciaportPCS), la plataforma tecnológica central que gestiona la operativa logística de más de 1.250 empresas del sector, utilizando un stack tecnológico basado en .NET, Angular y MongoDB bajo metodologías DevOps para la integración y el despliegue continuo (CI/CD).",
+                "Contribuí al desarrollo y evolución del Port Community System (ValenciaportPCS), la plataforma tecnológica central que gestiona la operativa logística de más de 1.250 empresas del sector, utilizando un stack tecnológico basado en .NET, Angular y MongoDB bajo metodologías DevOps para la integración y el despliegue continuo (CI/CD).",
                 "Optimicé la sincronización de datos de las empresas de transporte en la plataforma VIGÍA, integrando la API del Registro de Empresas y Actividades de Transporte (REAT) del Ministerio de Transportes. La verificación documental pasó a ser automática, en tiempo real y sin introducción manual de datos.",
                 "Desarrollé 5 aplicaciones web con el stack MEAN, TypeScript y Bootstrap, diseñando arquitecturas escalables que iban desde módulos de blockchain hasta integraciones vía API con plataformas clave del sector, entre ellas el propio Port Community System."
             ]
@@ -140,7 +148,7 @@
     },
     "aboutMe": {
         "text": [
-            "¡Hola! Soy Borja, Full Stack Software Engineer con una gran vocación por la transformación digital. Me dedico a convertir desafíos operativos complejos en soluciones tecnológicas intuitivas y eficientes, buscando siempre un impacto real y positivo en el día a día de las personas.",
+            "¡Hola! Soy Borja, Product Full Stack Engineer con una gran vocación por la transformación digital. Me dedico a convertir desafíos operativos complejos en soluciones tecnológicas intuitivas y eficientes, buscando siempre un impacto real y positivo en el día a día de las personas.",
             "Mi enfoque como desarrollador nace de una curiosidad innata por la resolución de problemas. Disfruto profundizando en los detalles de cada reto para comprenderlo a fondo y diseñar la solución más acertada y sostenible. Trabajo con SOLID, código limpio y arquitectura limpia como criterio del día a día, no como etiqueta: la revisión de código, las pruebas unitarias automatizadas y Scrum son parte de cómo entrego, no un extra.",
             "También integro agentes de IA autónomos en mi propio flujo de desarrollo, y sobre todo los uso como revisores adversariales: que busquen el fallo en mi diseño antes de que llegue a producción. Es la forma más honesta que he encontrado de sostener la calidad cuando el ritmo aprieta.",
             "Esta pasión por el desarrollo me impulsa a mantenerme actualizado. He completado los certificados profesionales de Google en Diseño UX y en Ciberseguridad, y he complementado mi perfil técnico con un Máster en Gestión Portuaria, lo que me permite tener una visión completa del sector y conectar la tecnología con la estrategia de negocio para crear herramientas que realmente aporten valor.",

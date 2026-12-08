@@ -10,7 +10,7 @@
         "toggleTheme": "Toggle dark mode"
     },
     "author": "Borja Sanz Gresa",
-    "role": "Full Stack Software Engineer",
+    "role": "Product Full Stack Engineer",
     "rights": "All rights reserved",
     "valueProposition": "I drive digital transformation with innovative solutions that optimise processes and enhance user experience, ensuring success in every project",
     "speechBubbles": {
@@ -40,12 +40,20 @@
         "seeLogosRelevantInfo": "Logo usage information"
     },
     "experience": {
+        "eaship": {
+            "title": "Product Full Stack Engineer",
+            "subtitle": "Eaship",
+            "time": "10/2026 - present",
+            "text": [
+                "Full-stack development of the system that coordinates the loads that keep industrial operations running, working side by side with the people who use it every day."
+            ]
+        },
         "fv": {
             "title": "Full Stack Software Engineer",
             "subtitle": "Valenciaport foundation",
-            "time": "11/2021 - present",
+            "time": "11/2021 - 10/2026",
             "text": [
-                "I contribute to the development and evolution of the Port Community System (ValenciaportPCS), the central technology platform that runs the logistics operations of more than 1,250 companies in the sector, on a stack of .NET, Angular and MongoDB with DevOps practices for continuous integration and deployment (CI/CD).",
+                "I contributed to the development and evolution of the Port Community System (ValenciaportPCS), the central technology platform that runs the logistics operations of more than 1,250 companies in the sector, on a stack of .NET, Angular and MongoDB with DevOps practices for continuous integration and deployment (CI/CD).",
                 "I optimised how transport companies’ data is synchronised in the VIGÍA platform by integrating the API of the Ministry of Transport register of transport companies and activities (REAT). Document verification became automatic, real-time and free of manual data entry.",
                 "I built 5 web applications on the MEAN stack with TypeScript and Bootstrap, designing scalable architectures ranging from blockchain modules to API integrations with key platforms in the sector, the Port Community System among them."
             ]
@@ -140,7 +148,7 @@
     },
     "aboutMe": {
         "text": [
-            "Hi! I am Borja, a Full Stack Software Engineer with a strong calling for digital transformation. I turn complex operational challenges into intuitive, efficient technical solutions, always looking for real, positive impact on the way people work day to day.",
+            "Hi! I am Borja, a Product Full Stack Engineer with a strong calling for digital transformation. I turn complex operational challenges into intuitive, efficient technical solutions, always looking for real, positive impact on the way people work day to day.",
             "My approach comes from an innate curiosity for problem solving. I enjoy digging into the details of a challenge to understand it properly and design the soundest, most sustainable solution. SOLID, clean code and clean architecture are everyday criteria for me rather than labels: code review, automated unit testing and Scrum are part of how I deliver, not an extra.",
             "I also integrate autonomous AI agents into my own development pipeline, and I mostly use them as adversarial reviewers: let them find the flaw in my design before it reaches production. It is the most honest way I have found to hold quality when the pace tightens.",
             "That passion keeps me learning. I have completed the Google Professional Certificates in UX Design and in Cybersecurity, and I complemented my technical profile with a Master in Port Management, which gives me a full view of the sector and lets me connect technology with business strategy to build tools that genuinely add value.",
