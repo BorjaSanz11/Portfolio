@@ -7,11 +7,9 @@
         "hooks": [
           {
             "type": "command",
-            "command": "powershell.exe",
+            "command": "bash",
             "args": [
-              "-NoProfile",
-              "-ExecutionPolicy", "Bypass",
-              "-File", "${CLAUDE_PROJECT_DIR}/.claude/hooks/guard-readonly-paths.ps1"
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/guard-readonly-paths.sh"
             ],
             "timeout": 15,
             "statusMessage": "Comprobando rutas protegidas..."
@@ -19,15 +17,13 @@
         ]
       },
       {
-        "matcher": "Bash|PowerShell",
+        "matcher": "Bash",
         "hooks": [
           {
             "type": "command",
-            "command": "powershell.exe",
+            "command": "bash",
             "args": [
-              "-NoProfile",
-              "-ExecutionPolicy", "Bypass",
-              "-File", "${CLAUDE_PROJECT_DIR}/.claude/hooks/gate-build-on-commit.ps1"
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/gate-build-on-commit.sh"
             ],
             "timeout": 600,
             "statusMessage": "Verificando que la build pasa antes de commitear..."

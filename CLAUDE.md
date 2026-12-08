@@ -225,6 +225,8 @@ personales no hay deber de consentimiento. Esta porque cuesta una linea.
   `verificador` (build/tipos/tests), `auditor-visual` (navegador real).
 - **`.claude/hooks/`** → bloqueo de escrituras en `cv-optimizer`; bloqueo de `git commit` con la
   build rota (escape: `[skip-build]` en el mensaje).
+  Son scripts de bash (`.sh`) que necesitan `jq`; la build se lanza con la versión de `.nvmrc` vía
+  `fnm`. Si no pueden verificar (sin `jq`, sin `node_modules`, sin npm), avisan y no bloquean.
 
 ## Reglas de trabajo
 
