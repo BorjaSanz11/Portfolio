@@ -14,8 +14,8 @@
     "rights": "Todos los derechos reservados",
     "valueProposition": "Construyo producto junto a quienes lo usan: entiendo su operativa, convierto sus problemas en software útil y lo mido por el trabajo que les ahorra",
     "speechBubbles": {
-        "1": "Lo que construyo lo usan más de 1.250 empresas todos los días",
-        "2": "Cientos de registros se tecleaban a mano cada semana. Ahora ninguno",
+        "1": "Lo que construí en Valenciaport lo usan más de 1.250 empresas cada día",
+        "2": "Del puerto a la planta industrial: ahora construyo el sistema que coordina sus cargas",
         "3": "Aprendo el dominio antes que el stack: es lo que hace que la herramienta sirva"
     },
     "sections": {
@@ -110,7 +110,7 @@
             "title": "VIGÍA",
             "subtitle": "Validación, Intercambio y Gestión de Información de Actividades logísticas y empresariales",
             "text": [
-                "VIGÍA es una plataforma de control de accesos para instalaciones portuarias y logísticas, construida sobre el stack MEAN y con Hyperledger Fabric para la trazabilidad de la documentación.",
+                "VIGÍA es una plataforma de control de accesos para instalaciones portuarias y logísticas, construida sobre el stack MEAN.",
                 "Desarrollé los módulos de identificación automática de vehículos y de verificación documental. Eso incluyó integrar OCR para leer matrículas de camiones, contenedores y remolques, y reconocimiento facial para autenticar a los conductores en los puntos de control.",
                 "Del lado del servidor, la lógica de cumplimiento se conecta con registros de terceros, como el REAT del Ministerio de Transportes, para validar en tiempo real los papeles de conductores, vehículos y empresas antes de autorizar una entrada. Automatizar esa integración eliminó por completo la introducción manual de cientos de registros semanales."
             ]
@@ -140,7 +140,7 @@
             "subtitle": "Módulo del Port Community System · Autoridad Portuaria de Valencia",
             "text": [
                 "El módulo de Transporte Terrestre del ValenciaportPCS conecta la operativa por carretera con el resto de la cadena logística del puerto: quién entra, con qué mercancía y bajo qué documentación.",
-                "Entré con dos sombreros. Por un lado el de frontend, construyendo la interfaz sobre Angular y TypeScript contra servicios .NET. Por otro el de análisis de negocio: sentarme con la Autoridad Portuaria de Valencia a traducir cómo trabajan de verdad en requisitos que un equipo pueda implementar.",
+                "Mi papel fue el de frontend dentro de un equipo multidisciplinar: construí la interfaz sobre Angular y TypeScript contra servicios .NET, desde el ciclo de vida del documento de control electrónico (DeCA) hasta la gestión de datos maestros por roles y los avisos previos a la entrada en las terminales.",
                 "Entregamos el Milestone 5 trabajando en Scrum sobre Azure DevOps, con integración y despliegue continuos. La mensajería asíncrona entre servicios va con ActiveMQ, que es lo que permite que el módulo hable con el resto de la plataforma sin acoplarse a ella."
             ]
         },

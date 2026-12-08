@@ -14,8 +14,8 @@
     "rights": "All rights reserved",
     "valueProposition": "I build product alongside the people who use it: I learn how they operate, turn their problems into useful software and measure it by the work it saves them",
     "speechBubbles": {
-        "1": "What I build is used by more than 1,250 companies every day",
-        "2": "Hundreds of records were typed by hand every week. Now none are",
+        "1": "What I built at Valenciaport is used by more than 1,250 companies every day",
+        "2": "From the port to the factory floor: now I build the system that coordinates its loads",
         "3": "I learn the domain before the stack: that is what makes the tool useful"
     },
     "sections": {
@@ -110,7 +110,7 @@
             "title": "VIGÍA",
             "subtitle": "Validation, Exchange and Information Management for logistics and business activities",
             "text": [
-                "VIGÍA is an access control platform for port and logistics facilities, built on the MEAN stack with Hyperledger Fabric for document traceability.",
+                "VIGÍA is an access control platform for port and logistics facilities, built on the MEAN stack.",
                 "I developed the automated vehicle identification and document verification modules. That meant integrating OCR to read licence plates on trucks, containers and trailers, and facial recognition to authenticate drivers at port checkpoints.",
                 "On the server side, the compliance logic talks to third-party registries such as the Ministry of Transport REAT database, validating driver, vehicle and company paperwork in real time before authorising entry. Automating that integration removed the manual entry of hundreds of weekly records entirely."
             ]
@@ -140,7 +140,7 @@
             "subtitle": "Port Community System module · Port Authority of Valencia",
             "text": [
                 "The ValenciaportPCS Road Transport module connects road operations with the rest of the port logistics chain: who comes in, carrying what, and under which paperwork.",
-                "I wore two hats here. One was frontend, building the interface in Angular and TypeScript against .NET services. The other was business analysis: sitting down with the Port Authority of Valencia to turn how they actually work into requirements a team can build.",
+                "My role was frontend within a multidisciplinary team: I built the interface in Angular and TypeScript against .NET services, from the lifecycle of the electronic control document (DeCA) to role-based master-data management and pre-gate alerts for the terminals.",
                 "We delivered Milestone 5 working in Scrum on Azure DevOps, with continuous integration and deployment. Asynchronous messaging between services runs on ActiveMQ, which is what lets the module talk to the rest of the platform without being coupled to it."
             ]
         },
