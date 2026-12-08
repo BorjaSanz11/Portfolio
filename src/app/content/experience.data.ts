@@ -1,4 +1,5 @@
-import { TimelineEntry } from './models';
+import { TimelineEntry, YearMonth } from './models';
+import { byMostRecent } from './timeline.util';
 
 /** Experiencia laboral, en orden cronologico inverso. */
 export const EXPERIENCE: readonly TimelineEntry[] = [
@@ -33,12 +34,35 @@ export const EXPERIENCE: readonly TimelineEntry[] = [
 ];
 
 /**
- * Inicio de la carrera profesional: la fecha de la entrada que sigue en curso.
+ * Inicio de la carrera profesional: el de la cadena de empleos sin hueco que llega hasta hoy.
  *
  * Se DERIVA de `EXPERIENCE`. Antes era una constante suelta que decia en su comentario que salia
  * de ahi, pero estaba escrita a mano y podia desincronizarse sin que nada avisara.
+ *
+ * No basta con la entrada en curso: al cambiar de empresa, esa entrada es la nueva y los anos
+ * de experiencia caerian a cero. Se parte de ella y se retrocede mientras el empleo anterior
+ * termine el mismo mes o el anterior al inicio del siguiente. Un hueco mayor corta la cadena,
+ * que es lo que separa la carrera de ingenieria de los trabajos de estudiante.
  */
-export const CAREER_START = EXPERIENCE.find((e) => e.endDate === null)?.startDate ?? '2021-11';
+export const CAREER_START: YearMonth = careerStart(EXPERIENCE) ?? '2021-11';
+
+function careerStart(entries: readonly TimelineEntry[]): YearMonth | undefined {
+  const sorted = byMostRecent(entries);
+  let current = sorted.find((e) => e.endDate === null);
+  if (!current) { return undefined; }
+  for (const previous of sorted.slice(sorted.indexOf(current) + 1)) {
+    if (previous.endDate === null
+      || monthIndex(previous.endDate) < monthIndex(current.startDate) - 1) { break; }
+    current = previous;
+  }
+  return current.startDate;
+}
+
+/** 'YYYY-MM' -> meses absolutos. Un ano suelto cuenta como enero. */
+function monthIndex(date: YearMonth): number {
+  const [year, month] = date.split('-');
+  return Number(year) * 12 + (month ? Number(month) - 1 : 0);
+}
 
 /** Anos completos desde `CAREER_START`. Se calcula: un numero a fuego se desactualiza solo. */
 export function yearsOfExperience(now: Date = new Date()): number {
