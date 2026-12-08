@@ -25,7 +25,8 @@
                              3.800px del inicio, el mas lento 5.487ms) se descargaban en el arranque.
                              Sin [width]/[height]: los escribiria INLINE sobre su placeholder y su
                              iframe. El tamano lo impone la caja .ratio desde styles.scss. -->
-                        <youtube-player [videoId]="media.videoId"></youtube-player>
+                        <youtube-player [videoId]="media.videoId"
+                            [placeholderImageQuality]="media.placeholderQuality ?? 'standard'"></youtube-player>
                     }
                 }
             </div>

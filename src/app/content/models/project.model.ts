@@ -10,7 +10,17 @@ import { TechId } from './tech.model';
  */
 export type ProjectMedia =
   | { readonly kind: 'image'; readonly src: string; readonly altKey: string }
-  | { readonly kind: 'youtube'; readonly videoId: string };
+  | {
+      readonly kind: 'youtube';
+      readonly videoId: string;
+      /**
+       * Miniatura que pide el reproductor antes de cargar el video. Por defecto 'standard'
+       * (`sddefault`), pero YouTube solo genera esa resolucion si el video se subio con calidad
+       * suficiente; si no existe, el reproductor se queda en negro. 'low' (`hqdefault`) existe
+       * siempre. Se comprueba con `curl -I https://i.ytimg.com/vi_webp/<id>/sddefault.webp`.
+       */
+      readonly placeholderQuality?: 'low' | 'standard' | 'high';
+    };
 
 export interface Project {
   readonly id: string;

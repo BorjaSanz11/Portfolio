@@ -45,13 +45,13 @@ export const PROJECTS: readonly Project[] = [
   {
     id: 'bolsa',
     titleKey: 'projects.bolsa.title', subtitleKey: 'projects.bolsa.subtitle', bodyKey: 'projects.bolsa.text',
-    media: { kind: 'youtube', videoId: 'Cw7chxYzoos' },
+    media: { kind: 'youtube', videoId: 'Cw7chxYzoos', placeholderQuality: 'low' },
     tech: ['angular', 'typescript', 'nodejs', 'mongodb', 'jira', 'rancher', 'jenkins'],
   },
   {
     id: 'seamless',
     titleKey: 'projects.seamless.title', subtitleKey: 'projects.seamless.subtitle', bodyKey: 'projects.seamless.text',
-    media: { kind: 'youtube', videoId: 'nRx_toc24nw' },
+    media: { kind: 'youtube', videoId: 'nRx_toc24nw', placeholderQuality: 'low' },
     tech: ['angular', 'typescript', 'nodejs', 'mongodb', 'jira', 'rancher', 'jenkins'],
   },
 ];
