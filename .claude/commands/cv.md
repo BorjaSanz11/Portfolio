@@ -49,10 +49,10 @@ memoria ni a partir de los textos de la web: la web es un derivado, no la fuente
 
 Sin oferta hace falta un criterio editorial fijo, o cada regeneración saldría distinta.
 El lector es un reclutador que acaba de leer el portfolio y quiere el documento formal,
-así que el eje de relevancia es **la amplitud del perfil como Full Stack Software
+así que el eje de relevancia es **la amplitud del perfil como Product Full Stack
 Engineer**, no el encaje con un puesto.
 
-- **Posicionamiento:** Full Stack Software Engineer. El mismo titular que usa la web;
+- **Posicionamiento:** Product Full Stack Engineer (desde 12/2026). El mismo titular que usa la web;
   si divergen, es un fallo.
 - **Logros (A#):** todos los que aporten una capacidad distinta. La skill no pone tope
   y dice que pueden ser los nueve si el perfil es amplio; genérico es el caso más amplio
