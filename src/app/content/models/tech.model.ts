@@ -7,7 +7,8 @@
  */
 export type TechId =
   | 'angular' | 'typescript' | 'nodejs' | 'mongodb' | 'bootstrap'
-  | 'kubernetes' | 'rancher' | 'jenkins' | 'git' | 'jira' | 'dotnet' | 'azureDevops';
+  | 'kubernetes' | 'rancher' | 'jenkins' | 'git' | 'jira' | 'dotnet' | 'azureDevops'
+  | 'react' | 'vue' | 'python';
 
 export interface TechBadge {
   readonly id: TechId;

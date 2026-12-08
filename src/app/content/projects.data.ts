@@ -10,6 +10,14 @@ import { Project } from './models';
  */
 export const PROJECTS: readonly Project[] = [
   {
+    // Sin medio: no hay captura publicable del producto. PostgreSQL,
+    // FastAPI y AWS se nombran en el texto pero no llevan chip: sus politicas de marca no
+    // permiten el logo en este uso sin permiso previo.
+    id: 'eaship',
+    titleKey: 'projects.eaship.title', subtitleKey: 'projects.eaship.subtitle', bodyKey: 'projects.eaship.text',
+    tech: ['react', 'vue', 'typescript', 'python'],
+  },
+  {
     id: 'pcs',
     titleKey: 'projects.pcs.title', subtitleKey: 'projects.pcs.subtitle', bodyKey: 'projects.pcs.text',
     media: { kind: 'image', src: 'assets/images/projects/ValenciaportPCS.png', altKey: 'projects.pcs.title' },

@@ -10,4 +10,5 @@ export const EXPERTISE_TECH: readonly TechId[] = [
 
 export const FURTHER_KNOWLEDGE_TECH: readonly TechId[] = [
   'kubernetes', 'rancher', 'jenkins', 'git', 'jira', 'dotnet', 'azureDevops',
+  'react', 'vue', 'python',
 ];

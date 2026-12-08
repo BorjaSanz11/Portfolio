@@ -109,6 +109,35 @@ export const TECH_CATALOG: Readonly<Record<TechId, TechBadge>> = {
     attribution: 'Azure DevOps logo © Microsoft Corporation, used under Microsoft Trademark & Brand Guidelines.',
     licenseUrl: 'https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks',
   },
+  // React, Vue y Python entran con Eaship (12/2026). Licencias comprobadas ese dia:
+  // - React: la politica de LF Projects solo permite el logo oficial, sin alterar, como enlace a
+  //   la web del proyecto; `url` cumple esa condicion, no la cambies por otra.
+  // - Vue: su licencia permite expresamente el uso en portfolios, CV y webs personales.
+  // - Python: la PSF exige mostrar el simbolo TM junto al logo; va dentro del SVG y en `label`.
+  react: {
+    id: 'react', label: 'React',
+    image: 'assets/images/carousel/React/react-logo.svg',
+    url: 'https://react.dev/',
+    styleClass: 'bg-surface text-primary-emphasis',
+    attribution: 'React logo © React a Series of LF Projects, LLC, used under the LF Projects Trademark Policy.',
+    licenseUrl: 'https://lfprojects.org/policies/trademark-policy/',
+  },
+  vue: {
+    id: 'vue', label: 'Vue.js',
+    image: 'assets/images/carousel/Vue/vue-logo.svg',
+    url: 'https://vuejs.org/',
+    styleClass: 'bg-surface text-success-emphasis',
+    attribution: 'Vue.js logo © Evan You, used under CC BY-NC-SA 4.0.',
+    licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+  },
+  python: {
+    id: 'python', label: 'Python™',
+    image: 'assets/images/carousel/Python/python-logo-tm.svg',
+    url: 'https://www.python.org/',
+    styleClass: 'bg-surface text-primary-emphasis',
+    attribution: 'Python logo © Python Software Foundation, used under the PSF Trademark Usage Policy.',
+    licenseUrl: 'https://www.python.org/psf/trademarks/',
+  },
 };
 
 /** Resuelve una lista de ids a sus fichas del catalogo, en el orden dado. */

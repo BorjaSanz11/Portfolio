@@ -12,7 +12,7 @@
     "author": "Borja Sanz Gresa",
     "role": "Product Full Stack Engineer",
     "rights": "Todos los derechos reservados",
-    "valueProposition": "Impulso la transformación digital con soluciones innovadoras que optimizan procesos y elevan la experiencia del usuario, garantizando el éxito en cada proyecto",
+    "valueProposition": "Construyo producto junto a quienes lo usan: entiendo su operativa, convierto sus problemas en software útil y lo mido por el trabajo que les ahorra",
     "speechBubbles": {
         "1": "Lo que construyo lo usan más de 1.250 empresas todos los días",
         "2": "Cientos de registros se tecleaban a mano cada semana. Ahora ninguno",
@@ -87,6 +87,15 @@
         "visitWebsite": "Visitar web"
     },
     "projects": {
+        "eaship": {
+            "title": "Eaship",
+            "subtitle": "TMS para fabricantes industriales · Product Full Stack Engineer",
+            "text": [
+                "Eaship es el sistema con el que las plantas industriales coordinan sus cargas con sus transportistas habituales: citas de muelle, patio y documentos de transporte, integrado con el ERP de cada fábrica.",
+                "Desarrollo en todo el stack: interfaces en Vue y React con TypeScript, y servicios en Python con FastAPI sobre PostgreSQL, en un monorepo que despliega en AWS.",
+                "Lo que define el puesto es el producto: trabajo codo con codo con quienes usan la herramienta cada día, y cada decisión de flujo o de pantalla se justifica por cómo les cambia el trabajo."
+            ]
+        },
         "pcs": {
             "title": "ValenciaportPCS",
             "subtitle": "Port Community System · Mención Especial de TFM (2025)",
